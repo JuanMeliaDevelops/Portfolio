@@ -19,8 +19,9 @@ cv/             CVs en español e inglés
   `assets/img/` como `.webp` (~1400px de ancho).
 - **Traducciones:** el texto en español va en el HTML y el inglés en `data-en="..."`
   (también `data-en-placeholder` y `data-en-aria-label`). Los links con `data-cv` cambian de CV solos.
-- **Hero 3D:** los videos salen de `../hero-3d` (Blender). Después de re-renderizar, copiá
-  `hero-3d/web/hero-{intro,loop}.{mp4,webm}` y `hero-poster.jpg` a `assets/hero/`.
+- **Hero 3D:** los videos salen de `../hero-3d` (Blender → `encode.ps1`). Después de re-renderizar, copiá
+  `hero-3d/web/hero-{intro,loop}-{d1080,d720,m720}.{av1,h264}.mp4` y `hero-{start,end}-*` a `assets/hero/`.
+  `LAMP_ON` en `js/main.js` es el segundo en que se prende el velador (ahí aparece el texto).
 
 ## Formulario
 

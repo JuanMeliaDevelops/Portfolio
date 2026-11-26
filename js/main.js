@@ -48,7 +48,7 @@
     if (reduceMotion) { applyLang(lang); return; }
     const visible = $$('[data-en]').filter(el => {
       const r = el.getBoundingClientRect();
-      return r.bottom > 0 && r.top < innerHeight && r.width > 0;
+      return r.bottom > 0 && r.top < innerHeight && r.width > 0 && !el.closest('.hero:not(.lit)');
     });
     swapping = true;
     $$('.reveal').forEach(r => r.classList.remove('reveal')); // la intro del hero ya no se repite
@@ -82,22 +82,46 @@
   $$('.nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-  /* ---------- Hero: intro una vez, después loop ---------- */
+  /* ---------- Hero: imagen fija → intro → loop; el texto aparece con la luz ---------- */
   const hero = $('.hero');
   if (hero) {
+    const LAMP_ON = 160 / 30;                 // segundo en que se prende el velador
     const intro = $('.intro', hero);
     const loop = $('.loop', hero);
-    const startLoop = () => {
-      loop.currentTime = 0;
-      loop.play().catch(() => {});
-      hero.classList.add('is-looping');
-      intro?.remove();
+    const still = $('.hero-still', hero);
+    const mobile = matchMedia('(max-width: 820px)').matches;
+    const conn = navigator.connection || {};
+    const lite = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+    const light = () => hero.classList.add('lit');
+    const endStill = () => {
+      $$('picture source', hero).forEach(s => s.remove());
+      still.src = `assets/hero/hero-end-${mobile ? 'm720' : 'd720'}.webp`;
     };
-    if (reduceMotion || !intro) startLoop();
+
+    if (lite || reduceMotion) { endStill(); light(); }
     else {
-      intro.addEventListener('ended', startLoop, { once: true });
-      intro.addEventListener('error', startLoop, { once: true });
-      intro.play().catch(startLoop);
+      const big = !mobile && innerWidth * devicePixelRatio > 1600;
+      const v = mobile ? 'm720' : big ? 'd1080' : 'd720';
+      const av1 = intro.canPlayType('video/mp4; codecs="av01.0.08M.08"') === 'probably';
+      const src = part => `assets/hero/hero-${part}-${v}.${av1 ? 'av1' : 'h264'}.mp4`;
+
+      intro.src = src('intro');
+      intro.play().catch(() => { endStill(); light(); });
+      intro.addEventListener('playing', () => {
+        intro.classList.add('on');
+        loop.src = src('loop');               // el loop se baja recién cuando arranca la intro
+        loop.preload = 'auto';
+      }, { once: true });
+      intro.addEventListener('timeupdate', () => { if (intro.currentTime >= LAMP_ON) light(); });
+      intro.addEventListener('ended', () => {
+        light();
+        loop.play().then(() => { loop.classList.add('on'); intro.remove(); }).catch(() => {});
+      });
+      intro.addEventListener('error', () => { endStill(); light(); });
+      // Red lenta: si en 9 s no se prendió la luz, mostrar el texto igual
+      setTimeout(light, 9000);
+      // Si la persona scrollea antes de que termine la intro, el texto ya está
+      addEventListener('scroll', light, { once: true, passive: true });
     }
   }
 
