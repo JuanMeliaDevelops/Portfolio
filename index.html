@@ -33,6 +33,7 @@
     gtag('js', new Date());
     gtag('config', 'G-J5NZPCWP5F');
   </script>
+  <script>document.documentElement.classList.add("js")</script>
   <script src="js/main.js" defer></script>
 </head>
 
@@ -99,206 +100,118 @@
     </section>
 
     <!-- Trabajos -->
-    <section class="section" id="work" aria-labelledby="work-title">
+    <section class="section work" id="work" aria-labelledby="work-title">
       <div class="wrap">
         <div class="section-head">
           <div>
             <p class="label" data-en="Selected work">Trabajos seleccionados</p>
             <h2 id="work-title" data-en="Things I’ve made">Cosas que hice</h2>
           </div>
-          <div class="filters" data-filters="work" role="group" aria-label="Filtrar por categoría" data-en-aria-label="Filter by category">
-            <button type="button" data-filter="destacado" aria-pressed="true" data-en="Featured">Destacados</button>
-            <button type="button" data-filter="diseno" aria-pressed="false" data-en="Design">Diseño</button>
-            <button type="button" data-filter="desarrollo" aria-pressed="false" data-en="Development">Desarrollo</button>
-            <button type="button" data-filter="marketing" aria-pressed="false">Marketing</button>
-          </div>
+          <p class="section-note" data-en="Digital products, client websites and industrial design — from the sketch to the code.">Productos digitales, sitios para clientes y diseño industrial — del boceto al código.</p>
         </div>
 
-        <div class="work-grid">
+        <!-- Destacados: escenario con capturas reales (desktop + mobile) o pieza enmarcada -->
+        <div class="cases">
 
-          <article class="card" data-category="destacado diseno">
-            <div class="card-media card-media--lcd">
-              <div class="lcd" aria-hidden="true"><strong>CLEANUNIT_1</strong><span>loading</span></div>
-              <span class="tag" data-en="In progress">En proceso</span>
+          <article class="case" style="--stage:#0b1324; --glow:#1f6fd1">
+            <div class="case-info">
+              <p class="case-meta"><span>01</span><span>Web app · 2026</span></p>
+              <h3><a href="https://balance.divadigitaldesign.com/" target="_blank" rel="noopener">Balance</a></h3>
+              <p data-en="Personal-finance web app: fixed expenses, bills and income in any currency, each account with its own budget and no conversions. Product design, UI and full development.">App web de finanzas personales: gastos fijos, facturas e ingresos en cualquier moneda, cada cuenta con su propio presupuesto y sin conversiones. Diseño de producto, UI y desarrollo completo.</p>
+              <ul class="chips"><li data-en="Product">Producto</li><li>UX/UI</li><li data-en="Development">Desarrollo</li></ul>
+              <div class="card-links"><a href="https://balance.divadigitaldesign.com/" target="_blank" rel="noopener" data-en="Open app">Abrir app</a></div>
             </div>
-            <div class="card-body">
-              <span class="card-num">01</span>
-              <h3>CLEANUNIT_1 — Teenage Engineering</h3>
-              <p data-en="Product concept and website for Teenage Engineering.">Concepto de producto y sitio web para Teenage Engineering.</p>
-            </div>
+            <a class="stage" href="https://balance.divadigitaldesign.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <figure class="frame-desk"><i></i><img src="assets/img/shots/balance-desk.webp" width="1600" height="1000" loading="lazy" alt=""></figure>
+              <figure class="frame-phone"><img src="assets/img/shots/balance-mob.webp" width="600" height="1298" loading="lazy" alt=""></figure>
+            </a>
           </article>
 
-          <article class="card" data-category="destacado diseno">
-            <div class="card-media">
-              <img src="assets/img/work-banelco.webp" width="1024" height="768" loading="lazy" alt="Interfaz rediseñada del cajero Banelco">
-              <span class="tag">UX/UI</span>
+          <article class="case" style="--stage:#16122b; --glow:#7a62ff">
+            <div class="case-info">
+              <p class="case-meta"><span>02</span><span>Web app · 2026</span></p>
+              <h3><a href="https://coinverter.divadigitaldesign.com/" target="_blank" rel="noopener">Coinverter</a></h3>
+              <p data-en="Currency converter with live Argentine dollar rates — official, blue, MEP, CCL, card and crypto — plus other currencies and saved history. A full redesign of my first JavaScript project.">Conversor de divisas con cotizaciones del dólar en Argentina en vivo — oficial, blue, MEP, CCL, tarjeta y cripto — otras monedas e historial guardado. Rediseño completo de mi primer proyecto en JavaScript.</p>
+              <ul class="chips"><li>UX/UI</li><li data-en="Development">Desarrollo</li><li>API</li></ul>
+              <div class="card-links">
+                <a href="https://coinverter.divadigitaldesign.com/" target="_blank" rel="noopener" data-en="Open app">Abrir app</a>
+                <a href="https://github.com/JuanMeliaDevelops/Coinverter" target="_blank" rel="noopener" data-en="Code">Código</a>
+              </div>
             </div>
-            <div class="card-body">
-              <span class="card-num">02</span>
-              <h3><a href="https://www.behance.net/gallery/188618437/Rediseno-de-Interfaz-Cajero-Banelco-Deposito-Bancario/modules/1066587007" target="_blank" rel="noopener" data-en="Banelco ATM — interface redesign">Cajero Banelco — rediseño de interfaz</a></h3>
-              <p data-en="UX/UI design of the bank-deposit flow. Final project for Ergonomics I, Universidad de Palermo.">Diseño UX/UI del flujo de depósito bancario. Trabajo final de Ergonomía I, Universidad de Palermo.</p>
+            <a class="stage" href="https://coinverter.divadigitaldesign.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <figure class="frame-desk"><i></i><img src="assets/img/shots/coinverter-desk.webp" width="1600" height="1000" loading="lazy" alt=""></figure>
+              <figure class="frame-phone"><img src="assets/img/shots/coinverter-mob.webp" width="600" height="1298" loading="lazy" alt=""></figure>
+            </a>
+          </article>
+
+          <article class="case" style="--stage:#2a1414; --glow:#b8323a">
+            <div class="case-info">
+              <p class="case-meta"><span>03</span><span data-en="Client website">Sitio para cliente</span></p>
+              <h3><a href="https://www.solariega.com.ar/" target="_blank" rel="noopener">Solariega</a></h3>
+              <p data-en="Website for a senior-care and rehabilitation institute in Canning: a warm, editorial look with clear paths to request information or book a visit.">Sitio para un instituto geriátrico y de rehabilitación en Canning: estética editorial y cálida, con caminos claros para pedir información o agendar una visita.</p>
+              <ul class="chips"><li data-en="Web design">Diseño web</li><li data-en="Development">Desarrollo</li></ul>
+              <div class="card-links"><a href="https://www.solariega.com.ar/" target="_blank" rel="noopener" data-en="Website">Sitio web</a></div>
+            </div>
+            <a class="stage" href="https://www.solariega.com.ar/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <figure class="frame-desk"><i></i><img src="assets/img/shots/solariega-desk.webp" width="1600" height="1000" loading="lazy" alt=""></figure>
+              <figure class="frame-phone"><img src="assets/img/shots/solariega-mob.webp" width="600" height="1298" loading="lazy" alt=""></figure>
+            </a>
+          </article>
+
+          <article class="case" style="--stage:#f1d7de; --glow:#e0567c">
+            <div class="case-info">
+              <p class="case-meta"><span>04</span><span>UX/UI · Universidad de Palermo</span></p>
+              <h3><a href="https://www.behance.net/gallery/188618437/Rediseno-de-Interfaz-Cajero-Banelco-Deposito-Bancario/modules/1066587007" target="_blank" rel="noopener" data-en="Banelco ATM">Cajero Banelco</a></h3>
+              <p data-en="Redesign of the ATM bank-deposit flow, grounded in ergonomics: hierarchy, touch targets and fewer steps. Final project for Ergonomics I.">Rediseño del flujo de depósito del cajero desde la ergonomía: jerarquía, áreas táctiles y menos pasos. Trabajo final de Ergonomía I.</p>
+              <ul class="chips"><li>UX/UI</li><li data-en="Ergonomics">Ergonomía</li><li data-en="Prototype">Prototipo</li></ul>
               <div class="card-links">
                 <a href="https://www.figma.com/proto/nWbzos2GsM3yF8FmS6D22y/Dise%C3%B1o-interfaz-cajero-banco?type=design&amp;node-id=206-71&amp;scaling=scale-down&amp;page-id=0%3A1&amp;starting-point-node-id=16%3A4&amp;hide-ui=1" target="_blank" rel="noopener" data-en="Prototype">Prototipo</a>
                 <a href="https://www.behance.net/gallery/188618437/Rediseno-de-Interfaz-Cajero-Banelco-Deposito-Bancario/modules/1066587007" target="_blank" rel="noopener" data-en="Case study">Presentación</a>
               </div>
             </div>
+            <a class="stage stage--print" href="https://www.behance.net/gallery/188618437/Rediseno-de-Interfaz-Cajero-Banelco-Deposito-Bancario/modules/1066587007" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <figure class="frame-print"><img src="assets/img/work-banelco.webp" width="1024" height="768" loading="lazy" alt=""></figure>
+            </a>
           </article>
 
-          <article class="card" data-category="destacado diseno">
-            <div class="card-media">
-              <img src="assets/img/work-duneChair.webp" width="1400" height="990" loading="lazy" alt="Prototipos de sillas inspirados en Dune">
-              <span class="tag" data-en="Product">Producto</span>
+          <article class="case" style="--stage:#d8c4a2; --glow:#9a6b3c">
+            <div class="case-info">
+              <p class="case-meta"><span>05</span><span data-en="Product · Concept">Producto · Concepto</span></p>
+              <h3><a href="https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design" target="_blank" rel="noopener">Dune Chair</a></h3>
+              <p data-en="Concept chairs for the Fremen and Harkonnen of Dune — two cultures, two materials, two ways of sitting. AI as an exploration tool, with the focus on form and visual narrative.">Sillas conceptuales para los Fremen y los Harkonnen de Dune: dos culturas, dos materialidades, dos formas de sentarse. IA como herramienta de exploración, con foco en la forma y la narrativa visual.</p>
+              <ul class="chips"><li data-en="Industrial design">Diseño industrial</li><li data-en="Concept">Concepto</li><li data-en="AI">IA</li></ul>
+              <div class="card-links"><a href="https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design" target="_blank" rel="noopener" data-en="Case study">Presentación</a></div>
             </div>
-            <div class="card-body">
-              <span class="card-num">03</span>
-              <h3><a href="https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design" target="_blank" rel="noopener">Dune — Chair Concept Design</a></h3>
-              <p data-en="Concept chairs for the Fremen and Harkonnen of Dune, using AI as a tool and focusing on the visual proposal.">Sillas conceptuales para los Fremen y Harkonnen de Dune, con IA como herramienta y foco en la propuesta gráfica.</p>
-              <div class="card-links">
-                <a href="https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design" target="_blank" rel="noopener" data-en="Case study">Presentación</a>
-              </div>
-            </div>
+            <a class="stage stage--print" href="https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <figure class="frame-print"><img src="assets/img/work-duneChair.webp" width="1400" height="990" loading="lazy" alt=""></figure>
+            </a>
           </article>
+        </div>
 
-          <article class="card" data-category="destacado diseno">
-            <div class="card-media">
-              <img src="assets/img/work-costube.webp" width="960" height="540" loading="lazy" alt="Pantallas de la app Costube">
-              <span class="tag">App</span>
-            </div>
-            <div class="card-body">
-              <span class="card-num">04</span>
-              <h3><a href="https://www.figma.com/proto/eJztLEna0YfUboXNtRku6q/Costube?type=design&amp;scaling=min-zoom&amp;page-id=0%3A1&amp;node-id=2-970&amp;starting-point-node-id=2%3A970&amp;hide-ui=1" target="_blank" rel="noopener" data-en="Costube — app for cosplayers">Costube — app para cosplayers</a></h3>
-              <p data-en="UX/UI design of a mobile app for the cosplay community. Final project, Coderhouse UX/UI course.">Diseño UX/UI de una app para la comunidad cosplay. Trabajo final del curso UX/UI de Coderhouse.</p>
-              <div class="card-links">
-                <a href="https://www.figma.com/proto/eJztLEna0YfUboXNtRku6q/Costube?type=design&amp;scaling=min-zoom&amp;page-id=0%3A1&amp;node-id=2-970&amp;starting-point-node-id=2%3A970&amp;hide-ui=1" target="_blank" rel="noopener" data-en="Prototype">Prototipo</a>
-                <a href="https://docs.google.com/presentation/d/1Gh3iLmncrT6RRjgJDohLmC-BTjMF9OSEoxHx6SUl8jw/edit?usp=sharing" target="_blank" rel="noopener" data-en="Case study">Presentación</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card" data-category="destacado desarrollo">
-            <div class="card-media">
-              <img src="assets/img/work-suna.webp" width="1400" height="788" loading="lazy" alt="Landing page de Suna Solutions">
-              <span class="tag">Web</span>
-            </div>
-            <div class="card-body">
-              <span class="card-num">05</span>
-              <h3><a href="https://sunasolutions.com.ar/" target="_blank" rel="noopener">Suna Solutions</a></h3>
-              <p data-en="Landing page design and development.">Diseño y desarrollo de landing page.</p>
-              <div class="card-links">
-                <a href="https://sunasolutions.com.ar/" target="_blank" rel="noopener" data-en="Website">Sitio web</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card" data-category="destacado desarrollo">
-            <div class="card-media">
-              <img src="assets/img/work-coinverter.webp" width="1400" height="788" loading="lazy" alt="App web Coinverter">
-              <span class="tag">Web app</span>
-            </div>
-            <div class="card-body">
-              <span class="card-num">06</span>
-              <h3><a href="https://juanmeliadevelops.github.io/Coinverter/" target="_blank" rel="noopener" data-en="Coinverter — currency converter">Coinverter — conversor de divisas</a></h3>
-              <p data-en="Web app that converts currencies at the official rate through a conversions API. HTML, CSS, JavaScript and jQuery.">App web que convierte divisas al cambio oficial con una API de conversiones. HTML, CSS, JavaScript y jQuery.</p>
-              <div class="card-links">
-                <a href="https://juanmeliadevelops.github.io/Coinverter/" target="_blank" rel="noopener" data-en="Website">Sitio web</a>
-                <a href="https://github.com/JuanMeliaDevelops/Coinverter" target="_blank" rel="noopener" data-en="Code">Código</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card" data-category="diseno">
-            <div class="card-media">
-              <img src="assets/img/work-semaforo.webp" width="1400" height="1024" loading="lazy" alt="Semáforo para bicisendas">
-              <span class="tag" data-en="Product">Producto</span>
-            </div>
-            <div class="card-body">
-              <span class="card-num">07</span>
-              <h3><a href="https://www.behance.net/gallery/208387365/Diseno-de-Semaforo-para-Bicisendas" target="_blank" rel="noopener" data-en="Bike-lane traffic light">Semáforo para bicisendas</a></h3>
-              <p data-en="Traffic light designed for bike lanes. Ergonomics, Universidad de Palermo.">Semáforo diseñado para bicisendas. Materia Ergonomía, Universidad de Palermo.</p>
-              <div class="card-links">
-                <a href="https://www.behance.net/gallery/208387365/Diseno-de-Semaforo-para-Bicisendas" target="_blank" rel="noopener" data-en="Case study">Presentación</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card" data-category="desarrollo">
-            <div class="card-media">
-              <img src="assets/img/work-diagnosticobsas.webp" width="1400" height="788" loading="lazy" alt="Landing page de Diagnóstico Buenos Aires">
-              <span class="tag">Web</span>
-            </div>
-            <div class="card-body">
-              <span class="card-num">08</span>
-              <h3><a href="https://juanmeliadevelops.github.io/diagnosticoBuenosAires/" target="_blank" rel="noopener">Diagnóstico Buenos Aires</a></h3>
-              <p data-en="Landing page design and development.">Diseño y desarrollo de landing page.</p>
-              <div class="card-links"><a href="https://juanmeliadevelops.github.io/diagnosticoBuenosAires/" target="_blank" rel="noopener" data-en="Website">Sitio web</a></div>
-            </div>
-          </article>
-
-          <article class="card" data-category="desarrollo">
-            <div class="card-media">
-              <img src="assets/img/work-hcsa.webp" width="1400" height="788" loading="lazy" alt="Landing page de Hogar Construcciones">
-              <span class="tag">Web</span>
-            </div>
-            <div class="card-body">
-              <span class="card-num">09</span>
-              <h3><a href="https://hc-sa.com.ar/" target="_blank" rel="noopener">Hogar Construcciones</a></h3>
-              <p data-en="Landing page design and development.">Diseño y desarrollo de landing page.</p>
-              <div class="card-links"><a href="https://hc-sa.com.ar/" target="_blank" rel="noopener" data-en="Website">Sitio web</a></div>
-            </div>
-          </article>
-
-          <article class="card" data-category="desarrollo">
-            <div class="card-media">
-              <img src="assets/img/work-solariega.webp" width="1400" height="788" loading="lazy" alt="Landing page de Solariega">
-              <span class="tag">Web</span>
-            </div>
-            <div class="card-body">
-              <span class="card-num">10</span>
-              <h3><a href="https://www.solariega.com.ar/" target="_blank" rel="noopener">Solariega</a></h3>
-              <p data-en="Landing page for a senior-care residence.">Landing page para un instituto geriátrico.</p>
-              <div class="card-links"><a href="https://www.solariega.com.ar/" target="_blank" rel="noopener" data-en="Website">Sitio web</a></div>
-            </div>
-          </article>
-
-          <article class="card" data-category="marketing">
-            <div class="card-media">
-              <img src="assets/img/works-colgate.webp" width="1400" height="788" loading="lazy" alt="Campaña Colgate Everywhere">
-              <span class="tag" data-en="Advertising">Publicidad</span>
-            </div>
-            <div class="card-body">
-              <span class="card-num">11</span>
-              <h3><a href="https://www.behance.net/gallery/207870889/Colgate-Everywhere-by-Publicity-Crew" target="_blank" rel="noopener">Colgate Everywhere</a></h3>
-              <p data-en="Advertising campaign. Final project for Advertising, Universidad de Palermo.">Campaña publicitaria. Trabajo final de Publicidad, Universidad de Palermo.</p>
-              <div class="card-links"><a href="https://www.behance.net/gallery/207870889/Colgate-Everywhere-by-Publicity-Crew" target="_blank" rel="noopener" data-en="Case study">Presentación</a></div>
-            </div>
-          </article>
-
-          <article class="card" data-category="marketing">
-            <div class="card-media">
-              <img src="assets/img/works-reutilizar.webp" width="960" height="540" loading="lazy" alt="Reutilizar, compra y venta de ropa">
-              <span class="tag">Marketing</span>
-            </div>
-            <div class="card-body">
-              <span class="card-num">12</span>
-              <h3><a href="https://docs.google.com/presentation/d/16Z1AVyG7g4X0bvB_Byk893kkDECzFC-pytHkhHk0kEU/edit?usp=sharing" target="_blank" rel="noopener" data-en="Reutilizar — second-hand clothing">Reutilizar — compra y venta de ropa</a></h3>
-              <p data-en="Commercial strategy. Final project for Marketing, Universidad de Palermo.">Estrategia comercial. Trabajo final de Comercialización, Universidad de Palermo.</p>
-              <div class="card-links"><a href="https://docs.google.com/presentation/d/16Z1AVyG7g4X0bvB_Byk893kkDECzFC-pytHkhHk0kEU/edit?usp=sharing" target="_blank" rel="noopener" data-en="Case study">Presentación</a></div>
-            </div>
-          </article>
-
-          <article class="card" data-category="marketing">
-            <div class="card-media">
-              <img src="assets/img/works-enchastre.webp" width="1400" height="990" loading="lazy" alt="Enchastre, cerámicas de autor">
-              <span class="tag">Marketing</span>
-            </div>
-            <div class="card-body">
-              <span class="card-num">13</span>
-              <h3><a href="https://www.behance.net/gallery/207870403/Enchastre-Comercializacion" target="_blank" rel="noopener" data-en="Enchastre — handmade ceramics">Enchastre — cerámicas de autor</a></h3>
-              <p data-en="Commercial strategy. Final project for Marketing II, Universidad de Palermo.">Estrategia comercial. Trabajo final de Comercialización II, Universidad de Palermo.</p>
-              <div class="card-links"><a href="https://www.behance.net/gallery/207870403/Enchastre-Comercializacion" target="_blank" rel="noopener" data-en="Case study">Presentación</a></div>
-            </div>
-          </article>
-
+        <!-- Archivo: lista con preview que sigue al cursor (desktop) o miniatura (mobile) -->
+        <div class="archive">
+          <h3 class="label" data-en="More projects">Más proyectos</h3>
+          <ol class="archive-list">
+            <li><a href="https://www.figma.com/proto/eJztLEna0YfUboXNtRku6q/Costube?type=design&amp;scaling=min-zoom&amp;page-id=0%3A1&amp;node-id=2-970&amp;starting-point-node-id=2%3A970&amp;hide-ui=1" target="_blank" rel="noopener">
+              <img src="assets/img/work-costube.webp" alt="" loading="lazy" width="960" height="540"><span class="a-title">Costube</span><span class="a-desc" data-en="App for cosplayers">App para cosplayers</span><span class="a-cat">UX/UI</span></a></li>
+            <li><a href="https://www.behance.net/gallery/208387365/Diseno-de-Semaforo-para-Bicisendas" target="_blank" rel="noopener">
+              <img src="assets/img/work-semaforo.webp" alt="" loading="lazy" width="1400" height="1024"><span class="a-title" data-en="Bike-lane traffic light">Semáforo para bicisendas</span><span class="a-desc" data-en="Ergonomics, UP">Ergonomía, UP</span><span class="a-cat" data-en="Product">Producto</span></a></li>
+            <li><a href="https://juanmeliadevelops.github.io/diagnosticoBuenosAires/" target="_blank" rel="noopener">
+              <img src="assets/img/shots/diagnostico-desk.webp" alt="" loading="lazy" width="1600" height="1000"><span class="a-title">Diagnóstico Buenos Aires</span><span class="a-desc" data-en="Medical center">Centro médico</span><span class="a-cat">Web</span></a></li>
+            <li><a href="https://hc-sa.com.ar/" target="_blank" rel="noopener">
+              <img src="assets/img/shots/hcsa-desk.webp" alt="" loading="lazy" width="1600" height="1000"><span class="a-title">Hogar Construcciones</span><span class="a-desc" data-en="Construction company">Constructora</span><span class="a-cat">Web</span></a></li>
+            <li><a href="https://sunasolutions.com.ar/" target="_blank" rel="noopener">
+              <img src="assets/img/work-suna.webp" alt="" loading="lazy" width="1400" height="788"><span class="a-title">Suna Solutions</span><span class="a-desc">Landing page</span><span class="a-cat">Web</span></a></li>
+            <li><a href="https://www.behance.net/gallery/207870889/Colgate-Everywhere-by-Publicity-Crew" target="_blank" rel="noopener">
+              <img src="assets/img/works-colgate.webp" alt="" loading="lazy" width="1400" height="788"><span class="a-title">Colgate Everywhere</span><span class="a-desc" data-en="Ad campaign, UP">Campaña publicitaria, UP</span><span class="a-cat" data-en="Advertising">Publicidad</span></a></li>
+            <li><a href="https://www.behance.net/gallery/207870403/Enchastre-Comercializacion" target="_blank" rel="noopener">
+              <img src="assets/img/works-enchastre.webp" alt="" loading="lazy" width="1400" height="990"><span class="a-title">Enchastre</span><span class="a-desc" data-en="Handmade ceramics, UP">Cerámicas de autor, UP</span><span class="a-cat">Marketing</span></a></li>
+            <li><a href="https://docs.google.com/presentation/d/16Z1AVyG7g4X0bvB_Byk893kkDECzFC-pytHkhHk0kEU/edit?usp=sharing" target="_blank" rel="noopener">
+              <img src="assets/img/works-reutilizar.webp" alt="" loading="lazy" width="960" height="540"><span class="a-title">Reutilizar</span><span class="a-desc" data-en="Second-hand clothing, UP">Compra y venta de ropa, UP</span><span class="a-cat">Marketing</span></a></li>
+            <li><div class="is-soon">
+              <span class="a-lcd" aria-hidden="true">CU_1</span><span class="a-title">CLEANUNIT_1</span><span class="a-desc" data-en="Concept for Teenage Engineering">Concepto para Teenage Engineering</span><span class="a-cat" data-en="In progress">En proceso</span></div></li>
+          </ol>
+          <div class="archive-preview" aria-hidden="true"><img alt=""></div>
         </div>
       </div>
     </section>

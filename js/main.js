@@ -76,27 +76,49 @@
     }
   }
 
-  /* ---------- Filtro de trabajos ---------- */
-  const filters = $$('[data-filters="work"] button');
-  const cards = $$('.card[data-category]');
-  filters.forEach(btn => {
-    const count = cards.filter(c => c.dataset.category.split(' ').includes(btn.dataset.filter)).length;
-    const sup = document.createElement('sup');
-    sup.textContent = count;
-    btn.append(sup);
-    btn.addEventListener('click', () => {
-      filters.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-      cards.forEach(c => {
-        const show = c.dataset.category.split(' ').includes(btn.dataset.filter);
-        c.hidden = !show;
-        c.classList.remove('is-entering');
-        if (show && !reduceMotion) { void c.offsetWidth; c.classList.add('is-entering'); }
-      });
+  /* ---------- Aparición al hacer scroll ---------- */
+  const revealables = $$('.case-info, .stage, .archive-list li, .about-band .wrap > *');
+  // Chequeo por posición en cada scroll (más robusto que IntersectionObserver:
+  // todo lo que ya pasó por arriba también se muestra, nunca queda contenido oculto).
+  if (!reduceMotion) {
+    let pending = revealables;
+    pending.forEach((el, i) => {
+      el.classList.add('rv');
+      if (el.matches('.archive-list li')) el.style.transitionDelay = `${(i % 9) * 40}ms`;
     });
-  });
+    const check = () => {
+      const limit = innerHeight * 0.9;
+      pending = pending.filter(el => {
+        if (el.getBoundingClientRect().top < limit) { el.classList.add('in'); return false; }
+        return true;
+      });
+      if (!pending.length) { removeEventListener('scroll', check); removeEventListener('resize', check); }
+    };
+    addEventListener('scroll', check, { passive: true });
+    addEventListener('resize', check);
+    check();
+  }
 
-  const initial = filters.find(b => b.getAttribute('aria-pressed') === 'true')?.dataset.filter;
-  if (initial) cards.forEach(c => { c.hidden = !c.dataset.category.split(' ').includes(initial); });
+  /* ---------- Archivo: preview que sigue al cursor ---------- */
+  const preview = $('.archive-preview');
+  if (preview && matchMedia('(hover: hover) and (min-width: 761px)').matches) {
+    const pimg = $('img', preview);
+    let x = 0, y = 0, px = 0, py = 0, raf = 0;
+    const tick = () => {
+      px += (x - px) * .18; py += (y - py) * .18;
+      preview.style.transform = `translate(${px + 24}px, ${py - 100}px)`;
+      raf = Math.abs(x - px) + Math.abs(y - py) > .5 ? requestAnimationFrame(tick) : 0;
+    };
+    $$('.archive-list a').forEach(a => {
+      a.addEventListener('mouseenter', e => {
+        pimg.src = $('img', a).currentSrc || $('img', a).src;
+        if (!preview.classList.contains('is-on')) { px = x = e.clientX; py = y = e.clientY; tick(); }
+        preview.classList.add('is-on');
+      });
+      a.addEventListener('mouseleave', () => preview.classList.remove('is-on'));
+      a.addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(tick); });
+    });
+  }
 
   /* ---------- Copiar email ---------- */
   $$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
