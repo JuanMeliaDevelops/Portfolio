@@ -1,342 +1,142 @@
+<!doctype html>
 <html lang="es">
-
 <head>
-    <meta charset="utf-8">
-    <title>Sobre Mí - Juan Melia</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre mí — Juani Melia</title>
+  <meta name="description" content="Quién es Juani Melia: diseñador de productos, freelance web, música y arte visual.">
+  <meta name="theme-color" content="#edebe7">
 
-    <!-- Google Analytics tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-J5NZPCWP5F"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-J5NZPCWP5F');
-    </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Juani Melia — Portfolio">
+  <meta property="og:description" content="Diseño de productos, UX/UI y desarrollo web.">
+  <meta property="og:url" content="https://www.juanmeliadesign.com/">
+  <meta property="og:image" content="https://www.juanmeliadesign.com/assets/hero/hero-poster.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta name="twitter:card" content="summary_large_image">
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/normalize.css">
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/animaciones.css">
-    <link rel="stylesheet" href="css/lightbox.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css"
-          integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <link rel="icon" href="assets/img/favicon-48.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
-    <!-- Meta tags -->
-    <meta property="og:title" content="Portfolio - Juan Melia">
-    <meta property="og:description" content="Descubre mi trabajo como diseñador y desarrollador web en mi portafolio personal.">
-    <meta property="og:image" content="https://www.juanmeliadesign.com/imgs/favicon.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:url" content="https://www.juanmeliadesign.com/sobreMi">
-    <meta property="og:type" content="website">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link rel="shortcut icon" href="https://www.juanmeliadesign.com/imgs/favicon.png" type="image/x-icon">
-    
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;700;800&display=swap">
-    </noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-
-    <!-- jQuery -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J5NZPCWP5F"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-J5NZPCWP5F');
+  </script>
+  <script src="js/main.js" defer></script>
 </head>
 
+<body>
+  <a class="skip" href="#main" data-en="Skip to content">Saltar al contenido</a>
 
-<div id="loader" style="display: none;">
-    <div class="loader">
-        <div class="circle"></div>
-        <div class="circle"></div>
-        <div class="circle"></div>
-        <div class="circle"></div>
+  <header class="header">
+    <div class="wrap">
+      <a class="brand" href="./">Juani Melia <span>/ PF-01</span></a>
+
+      <nav class="nav" id="nav" aria-label="Principal" data-en-aria-label="Main">
+        <a href="./#work" data-en="Work">Trabajos</a>
+        <a href="sobreMi.html" aria-current="page" data-en="About">Sobre mí</a>
+        <a href="cv/JuanMelia-CV-es.pdf" data-cv target="_blank" rel="noopener">CV</a>
+        <a href="./#contact" data-en="Contact">Contacto</a>
+      </nav>
+
+      <div class="nav-tools">
+        <div class="lang" role="group" aria-label="Idioma" data-en-aria-label="Language">
+          <button type="button" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menú" data-en-aria-label="Menu"><span></span></button>
+      </div>
     </div>
-</div>
+  </header>
 
-
-<body id="body">
-
-
-    <section id="sobreMi">
-
-        <nav class="navBar">
-
-            <a href="index.html#contact" class="nav-sides contactameButton p-4"
-                data-lang-en="Contact me">Contactame </a>
-        
-            <ul class="home-nav">
-                <li><a href="index.html" data-lang-en="Home">Inicio</a></li>
-                <li><a href="sobreMi.html" data-lang-en="About me">Sobre Mí</a></li>
-                <li><a class="cv" href="cv/JuanMelia-CV-es.pdf" target="_blank" data-lang-en="Resume">Resumen</a></li>
-            </ul>
-        
-            <div class="nav-sides p-4 items-center">
-                <ul class="languages d-flex">
-                    <li class="language" onclick="setLanguage('es')">ES</li>
-                    <p>/</p>
-                    <li class="language" onclick="setLanguage('en')">EN</li>
-                </ul>
-            </div>
-        
-            <div class="hamburger" onclick="toggleMenu()">
-                <span class="line"></span>
-                <span class="line"></span>
-                <span class="line"></span>
-            </div>
-        
-            <div id="mobileNav" class="mobile-nav">
-                <ul>
-                    <li><a href="index.html" data-lang-en="Home">Inicio</a></li>
-                    <li><a href="sobreMi.html" data-lang-en="About me">Sobre Mí</a></li>
-                    <li><a href="cv/JuanMelia-CV-es.pdf" target="_blank" data-lang-en="Resume">Resumen</a></li>
-                    <li><a href="index.html#contact" data-lang-en="Contact me">Contactame</a></li>
-                </ul>
-        
-                <div class="languages">
-                    <ul class="languages d-flex">
-                        <li class="language" onclick="setLanguage('es')">ES</li>
-                        <p>/</p>
-                        <li class="language" onclick="setLanguage('en')">EN</li>
-                    </ul>
-                </div>
-            </div>
-        
-        </nav>
-
-        <div id="home-mainContainer">
-
-            <div class="sobreMi-cats">
-
-                <div class="avatar">
-                    <img src="imgs/avatar.webp" alt="Juan Melia - Desarrollador y Diseñador Portfolio Imagen de perfil">
-                </div>
-
-                <!-- Cada botón debe tener su propio enlace -->
-                <a href="#content" class="smooth-scroll">
-                    <button data-category="visuals" data-lang-en="Visual Art">Arte Visual</button>
-                </a>
-                <a href="#content" class="smooth-scroll">
-                    <button data-category="music" data-lang-en="Music">Música</button>
-                </a>
-                <a href="#content" class="smooth-scroll">
-                    <button data-category="otros" data-lang-en="Other">Otros</button>
-                </a>
-
-            </div>
-
-            <div class="home-info">
-
-                <div class="sobreMi-bio">
-
-                    <h1 class="text-justify" data-lang-en="Hello! My name is Juan Melia.">
-                        Hola! Mi nombre es Juan Melia.
-                    </h1>
-                    <br>
-
-                    <div class="bio-text" data-lang-en="
-                        <p>I am a <b>“Product Designer”</b> student at Universidad de Palermo.
-                        I currently work as a <b>Freelancer</b> in web design and development for clients.</p>
-                        <br>
-                        <p><b>Who am I?</b><br> Passionate about technology and the digital world, in each of my projects I strive to reflect my creativity, originality, and the pursuit of perfection.</p>
-                        <br>
-                        <p>A curious person who loves to learn.</p>
-                        <p>Some of my hobbies include Sports, Music, Video Games, Art, and nature. I share a bit of these to help you get to know me better.</p>
-                    ">
-                        <p>Soy estudiante de <b>“Diseño de Productos”</b> en la Universidad de Palermo.
-                            Actualmente trabajo como <b>Freelancer</b> en el diseño y desarrollo de sitios web para
-                            clientes.
-                        </p>
-                        <br>
-                        <p>
-                            <b>¿Quién soy?</b>
-                            <br>
-                            Apasionado por la tecnología y el mundo digital, en cada uno de mis trabajos trato de
-                            reflejar mi
-                            creatividad, originalidad y la búsqueda de la perfección.
-                        </p>
-                        <br>
-
-                        <p>Una persona curiosa, que le gusta aprender.</p>
-
-                        <p>
-                            Algunos de mis hobbies son los Deportes, la Música, los Videojuegos, el Arte y la
-                            naturaleza.
-                            Dejo algo de ellos para que me conozcan mejor.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
+  <main id="main">
+    <section class="about-hero">
+      <div class="wrap">
+        <img src="assets/img/avatar.webp" width="900" height="1180" alt="Retrato de Juani Melia">
+        <div>
+          <p class="label"><span class="dot"></span><span data-en="About me">Sobre mí</span></p>
+          <h1 data-en="Hi! I’m Juani Melia.">¡Hola! Soy Juani Melia.</h1>
+          <div class="bio">
+            <p data-en="I study <b>Product Design</b> at Universidad de Palermo and work as a <b>freelancer</b>, designing and building websites for clients.">Estudio <b>Diseño de Productos</b> en la Universidad de Palermo y trabajo como <b>freelance</b> diseñando y desarrollando sitios web para clientes.</p>
+            <p data-en="Passionate about technology and the digital world: in every project I try to bring creativity, originality and an eye for detail. I’m curious and I love learning.">Me apasionan la tecnología y el mundo digital: en cada proyecto busco reflejar creatividad, originalidad y cuidado por el detalle. Soy curioso y me gusta aprender.</p>
+            <p data-en="Some of my hobbies are sports, music, video games, art and nature — here’s a bit of each so you can get to know me better.">Algunos de mis hobbies son los deportes, la música, los videojuegos, el arte y la naturaleza. Dejo un poco de cada uno para que me conozcas mejor.</p>
+          </div>
+          <dl class="facts">
+            <div><dt data-en="Studying">Estudio</dt><dd data-en="Product Design · UP">Diseño de Productos · UP</dd></div>
+            <div><dt data-en="Work">Trabajo</dt><dd data-en="Freelance web">Freelance web</dd></div>
+            <div><dt data-en="Based in">Base</dt><dd>Buenos Aires, AR</dd></div>
+          </dl>
+          <div class="hero-actions">
+            <a class="btn" href="cv/JuanMelia-CV-es.pdf" data-cv target="_blank" rel="noopener"><span data-en="Download CV">Descargar CV</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+            <a class="btn btn--ghost" href="./#contact"><span data-en="Get in touch">Escribime</span></a>
+          </div>
         </div>
-
+      </div>
     </section>
 
-    <section id="content" class="sobreMi-cats-container">
-
-        <!-- Visual -->
-        <a class="sobreMi-cats-content animate__animated" data-lightbox="visuals" data-category="visuals"
-            href="imgs/sobreMi/Visual/pexels-juani-melia-10538851.jpg">
-            <img class="" src="imgs/sobreMi/Visual/pexels-juani-melia-10538851.jpg">
-        </a>
-
-        <a class="sobreMi-cats-content animate__animated" data-lightbox="visuals" data-category="visuals"
-            href="imgs/sobreMi/Visual/pexels-juani-melia-11319421.jpg">
-            <img class="" src="imgs/sobreMi/Visual/pexels-juani-melia-11319421.jpg">
-        </a>
-
-        <a class="sobreMi-cats-content animate__animated" data-lightbox="visuals" data-category="visuals"
-            href="imgs/sobreMi/Visual/IMG_8846.JPG">
-            <img class="" src="imgs/sobreMi/Visual/IMG_8846.JPG">
-        </a>
-
-        <a class="sobreMi-cats-content animate__animated" data-lightbox="visuals" data-category="visuals"
-            href="imgs/sobreMi/Visual/IMG_8913.JPG">
-            <img class="" src="imgs/sobreMi/Visual/IMG_8913.JPG">
-        </a>
-
-        <a class="sobreMi-cats-content animate__animated" data-lightbox="visuals" data-category="visuals"
-            href="imgs/sobreMi/Visual/trippyEffect.gif">
-            <img class="" src="imgs/sobreMi/Visual/trippyEffect.gif">
-
-            <!--         https://www.instagram.com/ar/2262892204012278 -->
-
-        </a>
-
-        <a class="sobreMi-cats-content animate__animated" data-lightbox="visuals" data-category="visuals"
-            href="imgs/sobreMi/Visual/fadedEffect.gif">
-            <img class="" src="imgs/sobreMi/Visual/fadedEffect.gif">
-
-            <!--         https://www.instagram.com/ar/2262892204012278 -->
-
-        </a>
-
-        <a class="sobreMi-cats-content animate__animated" data-lightbox="visuals" data-category="visuals"
-            href="imgs/sobreMi/Visual/redEffect.gif">
-            <img class="" src="imgs/sobreMi/Visual/redEffect.gif">
-
-            <!--         https://www.instagram.com/ar/2262892204012278 -->
-
-        </a>
-
-        <a class="sobreMi-cats-content animate__animated" data-lightbox="visuals" data-category="visuals"
-            href="imgs/sobreMi/Visual/visuals1.jpeg">
-            <img class="" src="imgs/sobreMi/Visual/visuals1.jpeg">
-        </a>
-
-        <a class="sobreMi-cats-content animate__animated" data-lightbox="visuals" data-category="visuals"
-            href="imgs/sobreMi/Visual/visuals2.jpeg">
-            <img class="" src="imgs/sobreMi/Visual/visuals2.jpeg">
-        </a>
-
-        <a class="sobreMi-cats-content animate__animated" data-lightbox="visuals" data-category="visuals"
-            href="imgs/sobreMi/Visual/visuals4new.jpg">
-            <img class="" src="imgs/sobreMi/Visual/visuals4new.jpg">
-        </a>
-
-
-        <!-- Music -->
-        <a class="sobreMi-cats-content animate__animated" data-lightbox="music" data-category="music"
-            href="imgs/sobreMi/Visual/3cc781f1-9c0c-485c-b53a-2de312a351ec.jpg">
-            <iframe style="border-radius:12px;"
-                src="https://open.spotify.com/embed/playlist/0kKeMlyuh01eiX8jGENWr6?utm_source=generator&theme=0"
-                width="100%" height="352" frameBorder="0" allowfullscreen=""
-                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                loading="lazy"></iframe>
-        </a>
-        <a class="sobreMi-cats-content animate__animated" data-lightbox="music" data-category="music"
-            href="imgs/sobreMi/Music/music2.jpeg">
-            <img class="" src="imgs/sobreMi/Music/music2.jpeg">
-        </a>
-        <a class="sobreMi-cats-content animate__animated" data-lightbox="music" data-category="music"
-            href="imgs/sobreMi/Music/music1.jpeg">
-            <img class="" src="imgs/sobreMi/Music/music1.jpeg">
-        </a>
-
-
-
-        <!-- Otros -->
-
-        <a class="sobreMi-cats-content animate__animated" data-lightbox="otros" data-category="otros"
-            href="imgs/sobreMi/otros/otros1.jpeg">
-            <img class="" src="imgs/sobreMi/otros/otros1.jpeg">
-        </a>
-        <a class="sobreMi-cats-content animate__animated" data-lightbox="otros" data-category="otros"
-            href="imgs/sobreMi/otros/otros3.jpeg">
-            <img class="" src="imgs/sobreMi/otros/otros3.jpeg">
-        </a>
-
-        <a class="sobreMi-cats-content animate__animated" data-lightbox="otros" data-category="otros"
-            href="imgs/sobreMi/otros/wake1.jpg">
-            <img class="" src="imgs/sobreMi/otros/wake1.jpg">
-        </a>
-
-
-
-    </section>
-
-
-
-    <footer>
-
-        <div class="footer-container">
-
-
-
-            <div class="footer-label">
-                <h6>Juan Melia - Portfolio - 2024</h6>
-                <h6> <i><a href="https://www.figma.com/file/5BBDaWjLmKsmbLaf7kASsb/Portfolio?type=design&node-id=0%3A1&mode=design&t=pudBxH85TLfnISVl-1"
-                            target="_blank" data-lang-en="Design">Diseño</a>
-                        & <a href="https://github.com/JuanMeliaDevelops/Portfolio" target="_blank"
-                            data-lang-en="Code">Código</a></i></h6>
-            </div>
-
-            <div class="footer-socials">
-                <h6 class="p-4">juanimeliausa@gmail.com</h6>
-                <div>
-                    <a href="https://www.linkedin.com/in/juan-melia-592549206/" target="_blank"><img
-                            src="imgs/icons/socials/linkedin.png"></a>
-                    <a href="https://github.com/JuanMeliaDevelops" target="_blank"><img
-                            src="imgs/icons/socials/github.png"></a>
-                    <a href="https://www.behance.net/meliadesigns" target="_blank"><img
-                            src="imgs/icons/socials/behance.png"></a>
-                </div>
-            </div>
-
-            <div class="footer-links">
-                <ul>
-
-                    <li><a href="index.html" data-lang-en="Home">Inicio</a></li>
-                    <li><a href="index.html#work" data-lang-en="Work">Trabajos</a></li>
-                    <li><a href="index.html#contact" data-lang-en="Contact Me">Contacto</a></li>
-                    <li><a href="sobreMi.html" data-lang-en="About me">Sobre Mí</a></li>
-                    <li><a class="cv" href="cv\JuanMelia-CV-es.pdf" target="_blank" data-lang-en="Resume">Resumen</a>
-                    </li>
-
-                </ul>
-            </div>
-
+    <section class="section" style="padding-top:0" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="label" data-en="Outside of work">Fuera del trabajo</p>
+            <h2 id="gallery-title" data-en="Things I enjoy">Lo que me gusta</h2>
+          </div>
+          <div class="filters" data-filters="gallery" role="group" aria-label="Categoría" data-en-aria-label="Category">
+            <button type="button" data-filter="visuals" aria-pressed="true" data-en="Visual art">Arte visual</button>
+            <button type="button" data-filter="music" aria-pressed="false" data-en="Music">Música</button>
+            <button type="button" data-filter="otros" aria-pressed="false" data-en="Other">Otros</button>
+          </div>
         </div>
+        <div class="gallery">
+      <button class="g-item" type="button" data-category="visuals" data-full="assets/img/pexels-juani-melia-10538851.webp"><img src="assets/img/pexels-juani-melia-10538851.webp" width="1600" height="1067" loading="lazy" alt="Fotografía de Juani Melia"></button>
+      <button class="g-item" type="button" data-category="visuals" data-type="video" data-full="assets/video/trippyEffect.mp4" aria-label="Video: trippyEffect"><video src="assets/video/trippyEffect.mp4" muted loop playsinline autoplay preload="none" poster="assets/img/trippyEffect-poster.webp"></video></button>
+      <button class="g-item" type="button" data-category="visuals" data-full="assets/img/IMG_8846.webp"><img src="assets/img/IMG_8846.webp" width="1600" height="1067" loading="lazy" alt="Fotografía"></button>
+      <button class="g-item" type="button" data-category="visuals" data-full="assets/img/visuals1.webp"><img src="assets/img/visuals1.webp" width="1200" height="1600" loading="lazy" alt="Arte visual"></button>
+      <button class="g-item" type="button" data-category="visuals" data-type="video" data-full="assets/video/fadedEffect.mp4" aria-label="Video: fadedEffect"><video src="assets/video/fadedEffect.mp4" muted loop playsinline autoplay preload="none" poster="assets/img/fadedEffect-poster.webp"></video></button>
+      <button class="g-item" type="button" data-category="visuals" data-full="assets/img/pexels-juani-melia-11319421.webp"><img src="assets/img/pexels-juani-melia-11319421.webp" width="1600" height="1067" loading="lazy" alt="Fotografía de Juani Melia"></button>
+      <button class="g-item" type="button" data-category="visuals" data-full="assets/img/IMG_8913.webp"><img src="assets/img/IMG_8913.webp" width="1600" height="1067" loading="lazy" alt="Fotografía"></button>
+      <button class="g-item" type="button" data-category="visuals" data-type="video" data-full="assets/video/redEffect.mp4" aria-label="Video: redEffect"><video src="assets/video/redEffect.mp4" muted loop playsinline autoplay preload="none" poster="assets/img/redEffect-poster.webp"></video></button>
+      <button class="g-item" type="button" data-category="visuals" data-full="assets/img/visuals2.webp"><img src="assets/img/visuals2.webp" width="1600" height="844" loading="lazy" alt="Arte visual"></button>
+      <button class="g-item" type="button" data-category="visuals" data-full="assets/img/visuals4new.webp"><img src="assets/img/visuals4new.webp" width="863" height="484" loading="lazy" alt="Arte visual"></button>
+      <div class="g-embed" data-category="music"><iframe src="https://open.spotify.com/embed/playlist/0kKeMlyuh01eiX8jGENWr6?utm_source=generator&amp;theme=0" title="Playlist en Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+      <button class="g-item" type="button" data-category="music" data-full="assets/img/music2.webp"><img src="assets/img/music2.webp" width="472" height="629" loading="lazy" alt="Música"></button>
+      <button class="g-item" type="button" data-category="music" data-full="assets/img/music1.webp"><img src="assets/img/music1.webp" width="1280" height="852" loading="lazy" alt="Música"></button>
+      <button class="g-item" type="button" data-category="otros" data-full="assets/img/otros1.webp"><img src="assets/img/otros1.webp" width="1200" height="1600" loading="lazy" alt="Otros"></button>
+      <button class="g-item" type="button" data-category="otros" data-full="assets/img/otros3.webp"><img src="assets/img/otros3.webp" width="1200" height="1600" loading="lazy" alt="Otros"></button>
+      <button class="g-item" type="button" data-category="otros" data-full="assets/img/wake1.webp"><img src="assets/img/wake1.webp" width="768" height="1024" loading="lazy" alt="Wakeboard"></button>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    </footer>
+  <dialog class="lightbox" aria-label="Galería" data-en-aria-label="Gallery">
+    <figure></figure>
+    <button class="lb-btn lb-close" type="button" aria-label="Cerrar" data-en-aria-label="Close">✕</button>
+    <button class="lb-btn lb-prev" type="button" aria-label="Anterior" data-en-aria-label="Previous">←</button>
+    <button class="lb-btn lb-next" type="button" aria-label="Siguiente" data-en-aria-label="Next">→</button>
+    <span class="lb-count"></span>
+  </dialog>
 
-    <script src="js/smoothScroll.js"></script>
-    <script src="js/responsiveNavBar.js"></script>
-    <script src="js/cats-content.js"></script>
-    <script src="js/lightbox-plus-jquery.js"></script>
-    <script src="js/languageSwap.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
-        crossorigin="anonymous"></script>
-
+  <footer class="footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> Juani Melia</span>
+      <nav aria-label="Pie" data-en-aria-label="Footer">
+        <a href="https://www.figma.com/file/5BBDaWjLmKsmbLaf7kASsb/Portfolio" target="_blank" rel="noopener" data-en="Design">Diseño</a>
+        <a href="https://github.com/JuanMeliaDevelops/Portfolio" target="_blank" rel="noopener" data-en="Code">Código</a>
+        <a href="#main" data-en="Back to top ↑">Volver arriba ↑</a>
+      </nav>
+    </div>
+  </footer>
 </body>
-
 </html>

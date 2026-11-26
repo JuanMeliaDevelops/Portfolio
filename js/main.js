@@ -1,16 +1,195 @@
-/* Scroll Down a trabajos  Animacion */
+/* Juani Melia — Portfolio. JS sin dependencias. */
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const scrollDown = document.getElementById("scroll-down");
+  /* ---------- Idioma (ES por defecto, EN desde data-en*) ----------
+     data-en="..."               reemplaza el innerHTML
+     data-en-placeholder="..."   reemplaza el placeholder
+     data-en-aria-label="..."    reemplaza el aria-label
+     data-cv                     link al CV del idioma activo        */
+  const LANG_KEY = 'selectedLanguage';
+  const CV = { es: 'cv/JuanMelia-CV-es.pdf', en: 'cv/JuanMelia-CV-en.pdf' };
+  const ATTRS = [['en', null], ['enPlaceholder', 'placeholder'], ['enAriaLabel', 'aria-label']];
+  const originals = new WeakMap();
 
-scrollDown.addEventListener('mouseenter', function (event) {
-    scrollDown.classList.add("animate__animated", "animate__bounce");
-});
+  function applyLang(lang) {
+    document.documentElement.lang = lang;
+    $$('[data-en], [data-en-placeholder], [data-en-aria-label]').forEach(el => {
+      if (!originals.has(el)) {
+        originals.set(el, {
+          en: el.innerHTML,
+          enPlaceholder: el.getAttribute('placeholder'),
+          enAriaLabel: el.getAttribute('aria-label'),
+        });
+      }
+      const orig = originals.get(el);
+      for (const [key, attr] of ATTRS) {
+        if (!(key in el.dataset)) continue;
+        const value = lang === 'en' ? el.dataset[key] : orig[key];
+        if (attr) el.setAttribute(attr, value ?? ''); else el.innerHTML = value;
+      }
+    });
+    $$('[data-cv]').forEach(a => { a.href = CV[lang]; });
+    $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    try { localStorage.setItem(LANG_KEY, lang); } catch {}
+  }
 
-scrollDown.addEventListener('mouseleave', function (event) {
+  let lang = 'es';
+  try { lang = localStorage.getItem(LANG_KEY) || (navigator.language.startsWith('es') ? 'es' : 'en'); } catch {}
+  applyLang(lang);
+  $$('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; applyLang(lang); }));
+  const t = (es, en) => (lang === 'en' ? en : es);
 
-    setTimeout(function () {
-        scrollDown.classList.remove("animate__animated", "animate__bounce");
-    }, 1200);
-});
+  /* ---------- Header y menú móvil ---------- */
+  const header = $('.header');
+  const onScroll = () => header?.classList.toggle('is-scrolled', scrollY > 24);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
+  const menuBtn = $('.menu-btn');
+  const setMenu = open => {
+    document.body.classList.toggle('menu-open', open);
+    menuBtn?.setAttribute('aria-expanded', String(open));
+  };
+  menuBtn?.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  $$('.nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
+  /* ---------- Hero: intro una vez, después loop ---------- */
+  const hero = $('.hero');
+  if (hero) {
+    const intro = $('.intro', hero);
+    const loop = $('.loop', hero);
+    const startLoop = () => {
+      loop.currentTime = 0;
+      loop.play().catch(() => {});
+      hero.classList.add('is-looping');
+      intro?.remove();
+    };
+    if (reduceMotion || !intro) startLoop();
+    else {
+      intro.addEventListener('ended', startLoop, { once: true });
+      intro.addEventListener('error', startLoop, { once: true });
+      intro.play().catch(startLoop);
+    }
+  }
+
+  /* ---------- Filtro de trabajos ---------- */
+  const filters = $$('[data-filters="work"] button');
+  const cards = $$('.card[data-category]');
+  filters.forEach(btn => {
+    const count = cards.filter(c => c.dataset.category.split(' ').includes(btn.dataset.filter)).length;
+    const sup = document.createElement('sup');
+    sup.textContent = count;
+    btn.append(sup);
+    btn.addEventListener('click', () => {
+      filters.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      cards.forEach(c => {
+        const show = c.dataset.category.split(' ').includes(btn.dataset.filter);
+        c.hidden = !show;
+        c.classList.remove('is-entering');
+        if (show && !reduceMotion) { void c.offsetWidth; c.classList.add('is-entering'); }
+      });
+    });
+  });
+
+  const initial = filters.find(b => b.getAttribute('aria-pressed') === 'true')?.dataset.filter;
+  if (initial) cards.forEach(c => { c.hidden = !c.dataset.category.split(' ').includes(initial); });
+
+  /* ---------- Copiar email ---------- */
+  $$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      const prev = btn.innerHTML;
+      btn.textContent = t('Copiado ✓', 'Copied ✓');
+      setTimeout(() => { btn.innerHTML = prev; }, 1600);
+    } catch {}
+  }));
+
+  /* ---------- Formulario de contacto ---------- */
+  const form = $('#contact-form');
+  if (form) {
+    const status = $('.form-status', form);
+    const submit = $('button[type="submit"]', form);
+    const email = form.dataset.email;
+    const say = (msg, cls) => { status.className = 'form-status ' + cls; status.innerHTML = msg; };
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      submit.disabled = true;
+      say(t('Enviando…', 'Sending…'), '');
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        const body = (await res.text()).trim();
+        if (!res.ok || body !== '1') throw new Error(body);
+        form.reset();
+        say(t('¡Gracias! Te respondo pronto.', 'Thanks! I’ll get back to you soon.'), 'ok');
+      } catch {
+        // Sin PHP (p. ej. GitHub Pages) o error del servidor: ofrecer el mail directo.
+        const d = new FormData(form);
+        const href = `mailto:${email}?subject=${encodeURIComponent(d.get('subject') || 'Portfolio')}&body=${encodeURIComponent(`${d.get('message') || ''}\n\n— ${d.get('name') || ''}`)}`;
+        say(t(`No se pudo enviar desde acá. <a href="${href}">Mandalo por mail</a>.`,
+              `Couldn’t send from here. <a href="${href}">Send it by email</a>.`), 'err');
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  }
+
+  /* ---------- Galería (Sobre mí): filtro + lightbox ---------- */
+  const gallery = $('.gallery');
+  if (gallery) {
+    const tabs = $$('[data-filters="gallery"] button');
+    const items = $$('.gallery > [data-category]');
+    const show = cat => items.forEach(i => { i.hidden = i.dataset.category !== cat; });
+    tabs.forEach(b => b.addEventListener('click', () => {
+      tabs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      show(b.dataset.filter);
+    }));
+    show(tabs.find(b => b.getAttribute('aria-pressed') === 'true')?.dataset.filter);
+
+    const lb = $('.lightbox');
+    const fig = $('figure', lb);
+    const counter = $('.lb-count', lb);
+    let list = [], idx = 0;
+
+    const render = () => {
+      const el = list[idx];
+      const src = el.dataset.full;
+      fig.replaceChildren();
+      let media;
+      if (el.dataset.type === 'video') {
+        media = Object.assign(document.createElement('video'), { src, autoplay: true, loop: true, muted: true, playsInline: true });
+      } else {
+        media = Object.assign(document.createElement('img'), { src, alt: el.querySelector('img')?.alt || '' });
+      }
+      fig.append(media);
+      counter.textContent = `${idx + 1} / ${list.length}`;
+    };
+    const step = d => { idx = (idx + d + list.length) % list.length; render(); };
+
+    gallery.addEventListener('click', e => {
+      const btn = e.target.closest('.g-item');
+      if (!btn) return;
+      list = items.filter(i => !i.hidden && i.classList.contains('g-item'));
+      idx = list.indexOf(btn);
+      render();
+      lb.showModal();
+    });
+    $('.lb-close', lb).addEventListener('click', () => lb.close());
+    $('.lb-prev', lb).addEventListener('click', () => step(-1));
+    $('.lb-next', lb).addEventListener('click', () => step(1));
+    lb.addEventListener('click', e => { if (e.target === lb || e.target === fig) lb.close(); });
+    lb.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
+    });
+    lb.addEventListener('close', () => fig.replaceChildren());
+  }
+
+  /* Año del footer */
+  $$('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
+})();

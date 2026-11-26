@@ -1,350 +1,383 @@
+<!doctype html>
 <html lang="es">
-
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juani Melia — Diseño de productos y experiencias digitales</title>
+  <meta name="description" content="Portfolio de Juani Melia: diseño de productos, UX/UI y desarrollo web. Buenos Aires, Argentina.">
+  <meta name="theme-color" content="#edebe7">
 
-    <meta charset="utf-8">
-    <title>Portfolio - Juan Melia</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Juani Melia — Portfolio">
+  <meta property="og:description" content="Diseño de productos, UX/UI y desarrollo web.">
+  <meta property="og:url" content="https://www.juanmeliadesign.com/">
+  <meta property="og:image" content="https://www.juanmeliadesign.com/assets/hero/hero-poster.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-J5NZPCWP5F"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
+  <link rel="icon" href="assets/img/favicon-48.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
-        gtag('config', 'G-J5NZPCWP5F');
-    </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="preload" as="image" href="assets/hero/hero-poster.jpg">
+  <link rel="stylesheet" href="css/styles.css">
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/normalize.css">
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/animaciones.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css"
-        integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
-
-    <!-- jQuery -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-    <meta property="og:title" content="Portfolio - Juan Melia">
-    <meta property="og:description" content="Descubre mi trabajo como diseñador y desarrollador web en mi portafolio personal.">
-    <meta property="og:image" content="https://www.juanmeliadesign.com/imgs/favicon.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:url" content="https://www.juanmeliadesign.com">
-    <meta property="og:type" content="website">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link rel="shortcut icon" href="https://www.juanmeliadesign.com/imgs/favicon.png" type="image/x-icon">
-    
-    <!-- Fonts -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;700;800&display=swap" as="style"
-        onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;700;800&display=swap">
-    </noscript>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J5NZPCWP5F"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-J5NZPCWP5F');
+  </script>
+  <script src="js/main.js" defer></script>
 </head>
 
-<!-- Loader -->
+<body>
+  <a class="skip" href="#main" data-en="Skip to content">Saltar al contenido</a>
 
-<div id="loader" style="display: none;">
-    <div class="loader">
-        <div class="circle"></div>
-        <div class="circle"></div>
-        <div class="circle"></div>
-        <div class="circle"></div>
+  <header class="header">
+    <div class="wrap">
+      <a class="brand" href="./">Juani Melia <span>/ PF-01</span></a>
+
+      <nav class="nav" id="nav" aria-label="Principal" data-en-aria-label="Main">
+        <a href="#work" data-en="Work">Trabajos</a>
+        <a href="sobreMi.html" data-en="About">Sobre mí</a>
+        <a href="cv/JuanMelia-CV-es.pdf" data-cv target="_blank" rel="noopener">CV</a>
+        <a href="#contact" data-en="Contact">Contacto</a>
+      </nav>
+
+      <div class="nav-tools">
+        <div class="lang" role="group" aria-label="Idioma" data-en-aria-label="Language">
+          <button type="button" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menú" data-en-aria-label="Menu"><span></span></button>
+      </div>
     </div>
-</div>
+  </header>
 
-<!-- Loader END -->
+  <main id="main">
+    <!-- Hero: render 3D de Blender (../hero-3d). La intro corre una vez y pasa al loop. -->
+    <section class="hero" aria-labelledby="hero-title">
+      <video class="loop" muted playsinline loop preload="auto" poster="assets/hero/hero-poster.jpg" aria-hidden="true">
+        <source src="assets/hero/hero-loop.webm" type="video/webm">
+        <source src="assets/hero/hero-loop.mp4" type="video/mp4">
+      </video>
+      <video class="intro" muted playsinline autoplay preload="auto" poster="assets/hero/hero-poster.jpg" aria-hidden="true">
+        <source src="assets/hero/hero-intro.webm" type="video/webm">
+        <source src="assets/hero/hero-intro.mp4" type="video/mp4">
+      </video>
 
-<body id="body">
-
-    <section id="home">
-
-        <nav class="navBar">
-
-            <a href="#contact" class="nav-sides contactameButton hoverAll p-4 smooth-scroll"
-                data-lang-en="Contact me">Contactame</a>
-        
-            <ul class="home-nav">
-                <li><a href="index.html" data-lang-en="Home">Inicio</a></li>
-                <li><a href="sobreMi.html" data-lang-en="About me">Sobre Mí</a></li>
-                <li><a class="cv" href="cv/JuanMelia-CV-es.pdf" target="_blank" data-lang-en="Resume">Resumen</a></li>
-            </ul>
-        
-            <div class="nav-sides p-4 items-center">
-                <ul class="languages d-flex">
-                    <li class="language" onclick="setLanguage('es')">ES</li>
-                    <p>/</p>
-                    <li class="language" onclick="setLanguage('en')">EN</li>
-                </ul>
-            </div>
-        
-            <div class="hamburger" onclick="toggleMenu()">
-                <span class="line"></span>
-                <span class="line"></span>
-                <span class="line"></span>
-            </div>
-        
-            <div id="mobileNav" class="mobile-nav">
-                <ul>
-                    <li><a href="index.html" data-lang-en="Home">Inicio</a></li>
-                    <li><a href="sobreMi.html" data-lang-en="About me">Sobre Mí</a></li>
-                    <li><a href="cv/JuanMelia-CV-es.pdf" target="_blank" data-lang-en="Resume">Resumen</a></li>
-                    <li><a href="#contact" class="smooth-scroll" data-lang-en="Contact me">Contactame</a></li>
-                </ul>
-        
-                <div>
-                    <ul class="languages d-flex">
-                        <li class="language" onclick="setLanguage('es')">ES</li>
-                        <p>/</p>
-                        <li class="language" onclick="setLanguage('en')">EN</li>
-                    </ul>
-                </div>
-            </div>
-        
-        </nav>
-
-        <div id="home-mainContainer">
-
-            <div class="avatar">
-                <img src="imgs/avatar.webp" alt="Juan Melia - Desarrollador y Diseñador Portfolio Imagen de perfil">
-
-            </div>
-
-            <div class="home-info">
-
-                <h1 class="text-justify" data-lang-en="Hello! My name is Juan Melia.">Hola! Mi nombre es Juan Melia.
-                </h1>
-                <br>
-                <h2 class="text-justify"
-                    data-lang-en="This is my <b>digital portfolio</b>, <br> I am a Designer and Web Developer.">Este es
-                    mi <b>portfolio digital</b>, <br> soy Diseñador y Desarrollador web.</h2>
-
-                <div class="home-socials pt-4 pb-4">
-                    <a href="https://www.linkedin.com/in/juan-melia-592549206/" target="_blank"><img
-                            src="imgs/icons/socials/linkedin.png"></a>
-                    <a href="https://github.com/JuanMeliaDevelops" target="_blank"><img
-                            src="imgs/icons/socials/github.png"></a>
-                    <a href="https://www.behance.net/meliadesigns" target="_blank"><img
-                            src="imgs/icons/socials/behance.png"></a>
-                </div>
-
-
-                <a class="cv" href="cv/JuanMelia-CV-es.pdf" target="_blank" download="JuanMelia-CV">
-                    <button class="home-btn mt-4 hoverAll">
-                        <div class="d-flex align-items-center justify-content-center">
-                            <p id="cvLabel" class="m-0 ml-4">CV</p>
-                            <div class="ml-3">
-                                <img class="w-75 img-fluid" src="imgs/icons/downloads.png">
-                            </div>
-                        </div>
-                    </button>
-                </a>
-
-
-            </div>
-
-
+      <div class="hero-copy reveal">
+        <p class="label"><span class="dot"></span><span data-en="Available for work · 2026">Disponible para trabajar · 2026</span></p>
+        <h1 id="hero-title" data-en="I design products <em>and digital experiences.</em>">Diseño productos <em>y experiencias digitales.</em></h1>
+        <p data-en="I’m Juani Melia, a Product Design student at Universidad de Palermo. I design objects, interfaces and websites — and I build them too.">
+          Soy Juani Melia, estudiante de Diseño de Productos en la Universidad de Palermo. Diseño objetos, interfaces y sitios web — y también los desarrollo.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#work"><span data-en="See work">Ver trabajos</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          <a class="btn btn--ghost" href="cv/JuanMelia-CV-es.pdf" data-cv target="_blank" rel="noopener"><span data-en="Download CV">Descargar CV</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
         </div>
+      </div>
 
-
+      <div class="hero-foot wrap">
+        <p class="label">Buenos Aires, AR</p>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/juan-melia-592549206/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg></a>
+          <a href="https://github.com/JuanMeliaDevelops" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
+          <a href="https://www.behance.net/meliadesigns" target="_blank" rel="noopener" aria-label="Behance">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 11.4c.9-.43 1.38-1.1 1.38-2.15C9.58 7.17 8.03 6.5 6.24 6.5H1.5v11h4.87c1.83 0 3.54-.88 3.54-2.92 0-1.26-.6-2.2-1.71-2.18zM3.65 8.38h2.07c.8 0 1.51.22 1.51 1.14 0 .85-.56 1.19-1.34 1.19H3.65zm2.36 7.24H3.65v-3.03h2.4c.97 0 1.58.4 1.58 1.43 0 1.01-.73 1.6-1.62 1.6zM16.7 8.9c-2.66 0-4.47 2-4.47 4.62 0 2.72 1.71 4.58 4.47 4.58 2.09 0 3.44-.94 4.09-2.94h-2.12c-.23.75-1.17 1.14-1.9 1.14-1.41 0-2.15-.83-2.15-2.23h6.3c.1-2.83-1.48-5.17-4.22-5.17zm-2.07 3.67c.08-1.15.84-1.86 1.98-1.86 1.2 0 1.8.7 1.9 1.86zM14.3 7.1h4.86V8.3H14.3z"/></svg></a>
         </div>
-
-        <a href="#work" class="smooth-scroll">
-            <div id="scroll-down">
-                <p data-lang-en="Check out my work">Mira mis trabajos</p>
-                <img src="imgs/icons/down-arrow.png">
-            </div>
-        </a>
-
+      </div>
     </section>
 
-    <section id="work">
+    <!-- Trabajos -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="label" data-en="Selected work">Trabajos seleccionados</p>
+            <h2 id="work-title" data-en="Things I’ve made">Cosas que hice</h2>
+          </div>
+          <div class="filters" data-filters="work" role="group" aria-label="Filtrar por categoría" data-en-aria-label="Filter by category">
+            <button type="button" data-filter="destacado" aria-pressed="true" data-en="Featured">Destacados</button>
+            <button type="button" data-filter="diseno" aria-pressed="false" data-en="Design">Diseño</button>
+            <button type="button" data-filter="desarrollo" aria-pressed="false" data-en="Development">Desarrollo</button>
+            <button type="button" data-filter="marketing" aria-pressed="false">Marketing</button>
+          </div>
+        </div>
 
-        <ul class="work-categories">
-            <li id="categoryDestacados" data-category="destacado" data-lang-en="Featured">Destacado</li>
-            <li data-category="desarrollo" data-lang-en="Developement">Desarrollo</li>
-            <li data-category="diseño" data-lang-en="Design">Diseño</li>
-            <li data-category="marketing" data-lang-en="Marketing">Marketing</li>
-        </ul>
+        <div class="work-grid">
 
-        <div class="work-container">
-
-            <!-- Destacados Work-Cards  data-category= DESTACADO-->
-
-         <!--    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path d="M10 20A10 10 0 1 0 0 10a10 10 0 0 0 10 10zM8.711 4.3l5.7 5.766L8.7 15.711l-1.4-1.422 4.289-4.242-4.3-4.347z"/></svg>
- -->
-            <!-- Desarrollo Work-Cards -->
-<!-- 
-            <div class="work-cards animate__animated" data-category="desarrollo destacado">
-                <a target="_blank" href="https://juanmeliadevelops.github.io/Coinverter/"></a>
-                <div class="work-cards-main"
-                    style="background-image: url('imgs/works/desarrollo/work-coinverter.jpg');">
-                    <div class="work-cards-content">
-
-                        <p>Trabajo final para curso de Javascript en Coderhouse. <br>
-                            App web desarrollada en Html, Css,
-                            Javascript y Jquery. <br>
-                            Convertor de divisas al cambio oficial utilizando una
-                            API de conversiones.</p>
-                        <div>
-                            <a target="_blank" href="https://juanmeliadevelops.github.io/Coinverter/">
-                                <button>Ver Sitio Web</button>
-                            </a>
-                            <a target="_blank" href="https://github.com/JuanMeliaDevelops/Coinverter">
-                                <button> Ver Código</button>
-                            </a>
-                        </div>
-
-                    </div>
-                </div>
-                <h6>Coinverter - Conversor de divisas web</h6>
+          <article class="card" data-category="destacado diseno">
+            <div class="card-media card-media--lcd">
+              <div class="lcd" aria-hidden="true"><strong>CLEANUNIT_1</strong><span>loading</span></div>
+              <span class="tag" data-en="In progress">En proceso</span>
             </div>
+            <div class="card-body">
+              <span class="card-num">01</span>
+              <h3>CLEANUNIT_1 — Teenage Engineering</h3>
+              <p data-en="Product concept and website for Teenage Engineering.">Concepto de producto y sitio web para Teenage Engineering.</p>
+            </div>
+          </article>
 
- -->
+          <article class="card" data-category="destacado diseno">
+            <div class="card-media">
+              <img src="assets/img/work-banelco.webp" width="1024" height="768" loading="lazy" alt="Interfaz rediseñada del cajero Banelco">
+              <span class="tag">UX/UI</span>
+            </div>
+            <div class="card-body">
+              <span class="card-num">02</span>
+              <h3><a href="https://www.behance.net/gallery/188618437/Rediseno-de-Interfaz-Cajero-Banelco-Deposito-Bancario/modules/1066587007" target="_blank" rel="noopener" data-en="Banelco ATM — interface redesign">Cajero Banelco — rediseño de interfaz</a></h3>
+              <p data-en="UX/UI design of the bank-deposit flow. Final project for Ergonomics I, Universidad de Palermo.">Diseño UX/UI del flujo de depósito bancario. Trabajo final de Ergonomía I, Universidad de Palermo.</p>
+              <div class="card-links">
+                <a href="https://www.figma.com/proto/nWbzos2GsM3yF8FmS6D22y/Dise%C3%B1o-interfaz-cajero-banco?type=design&amp;node-id=206-71&amp;scaling=scale-down&amp;page-id=0%3A1&amp;starting-point-node-id=16%3A4&amp;hide-ui=1" target="_blank" rel="noopener" data-en="Prototype">Prototipo</a>
+                <a href="https://www.behance.net/gallery/188618437/Rediseno-de-Interfaz-Cajero-Banelco-Deposito-Bancario/modules/1066587007" target="_blank" rel="noopener" data-en="Case study">Presentación</a>
+              </div>
+            </div>
+          </article>
 
+          <article class="card" data-category="destacado diseno">
+            <div class="card-media">
+              <img src="assets/img/work-duneChair.webp" width="1400" height="990" loading="lazy" alt="Prototipos de sillas inspirados en Dune">
+              <span class="tag" data-en="Product">Producto</span>
+            </div>
+            <div class="card-body">
+              <span class="card-num">03</span>
+              <h3><a href="https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design" target="_blank" rel="noopener">Dune — Chair Concept Design</a></h3>
+              <p data-en="Concept chairs for the Fremen and Harkonnen of Dune, using AI as a tool and focusing on the visual proposal.">Sillas conceptuales para los Fremen y Harkonnen de Dune, con IA como herramienta y foco en la propuesta gráfica.</p>
+              <div class="card-links">
+                <a href="https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design" target="_blank" rel="noopener" data-en="Case study">Presentación</a>
+              </div>
+            </div>
+          </article>
 
-<div class="new_WorkCard animate__animated" data-category="desarrollo destacado">
+          <article class="card" data-category="destacado diseno">
+            <div class="card-media">
+              <img src="assets/img/work-costube.webp" width="960" height="540" loading="lazy" alt="Pantallas de la app Costube">
+              <span class="tag">App</span>
+            </div>
+            <div class="card-body">
+              <span class="card-num">04</span>
+              <h3><a href="https://www.figma.com/proto/eJztLEna0YfUboXNtRku6q/Costube?type=design&amp;scaling=min-zoom&amp;page-id=0%3A1&amp;node-id=2-970&amp;starting-point-node-id=2%3A970&amp;hide-ui=1" target="_blank" rel="noopener" data-en="Costube — app for cosplayers">Costube — app para cosplayers</a></h3>
+              <p data-en="UX/UI design of a mobile app for the cosplay community. Final project, Coderhouse UX/UI course.">Diseño UX/UI de una app para la comunidad cosplay. Trabajo final del curso UX/UI de Coderhouse.</p>
+              <div class="card-links">
+                <a href="https://www.figma.com/proto/eJztLEna0YfUboXNtRku6q/Costube?type=design&amp;scaling=min-zoom&amp;page-id=0%3A1&amp;node-id=2-970&amp;starting-point-node-id=2%3A970&amp;hide-ui=1" target="_blank" rel="noopener" data-en="Prototype">Prototipo</a>
+                <a href="https://docs.google.com/presentation/d/1Gh3iLmncrT6RRjgJDohLmC-BTjMF9OSEoxHx6SUl8jw/edit?usp=sharing" target="_blank" rel="noopener" data-en="Case study">Presentación</a>
+              </div>
+            </div>
+          </article>
 
-    <div>
-        <h4>CLEANUNIT_1 for Teenage Engineering</h4>
-        <p>Product concept Design and website for teenage engineering.</p>
-        <button>></button>
+          <article class="card" data-category="destacado desarrollo">
+            <div class="card-media">
+              <img src="assets/img/work-suna.webp" width="1400" height="788" loading="lazy" alt="Landing page de Suna Solutions">
+              <span class="tag">Web</span>
+            </div>
+            <div class="card-body">
+              <span class="card-num">05</span>
+              <h3><a href="https://sunasolutions.com.ar/" target="_blank" rel="noopener">Suna Solutions</a></h3>
+              <p data-en="Landing page design and development.">Diseño y desarrollo de landing page.</p>
+              <div class="card-links">
+                <a href="https://sunasolutions.com.ar/" target="_blank" rel="noopener" data-en="Website">Sitio web</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="destacado desarrollo">
+            <div class="card-media">
+              <img src="assets/img/work-coinverter.webp" width="1400" height="788" loading="lazy" alt="App web Coinverter">
+              <span class="tag">Web app</span>
+            </div>
+            <div class="card-body">
+              <span class="card-num">06</span>
+              <h3><a href="https://juanmeliadevelops.github.io/Coinverter/" target="_blank" rel="noopener" data-en="Coinverter — currency converter">Coinverter — conversor de divisas</a></h3>
+              <p data-en="Web app that converts currencies at the official rate through a conversions API. HTML, CSS, JavaScript and jQuery.">App web que convierte divisas al cambio oficial con una API de conversiones. HTML, CSS, JavaScript y jQuery.</p>
+              <div class="card-links">
+                <a href="https://juanmeliadevelops.github.io/Coinverter/" target="_blank" rel="noopener" data-en="Website">Sitio web</a>
+                <a href="https://github.com/JuanMeliaDevelops/Coinverter" target="_blank" rel="noopener" data-en="Code">Código</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="diseno">
+            <div class="card-media">
+              <img src="assets/img/work-semaforo.webp" width="1400" height="1024" loading="lazy" alt="Semáforo para bicisendas">
+              <span class="tag" data-en="Product">Producto</span>
+            </div>
+            <div class="card-body">
+              <span class="card-num">07</span>
+              <h3><a href="https://www.behance.net/gallery/208387365/Diseno-de-Semaforo-para-Bicisendas" target="_blank" rel="noopener" data-en="Bike-lane traffic light">Semáforo para bicisendas</a></h3>
+              <p data-en="Traffic light designed for bike lanes. Ergonomics, Universidad de Palermo.">Semáforo diseñado para bicisendas. Materia Ergonomía, Universidad de Palermo.</p>
+              <div class="card-links">
+                <a href="https://www.behance.net/gallery/208387365/Diseno-de-Semaforo-para-Bicisendas" target="_blank" rel="noopener" data-en="Case study">Presentación</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="desarrollo">
+            <div class="card-media">
+              <img src="assets/img/work-diagnosticobsas.webp" width="1400" height="788" loading="lazy" alt="Landing page de Diagnóstico Buenos Aires">
+              <span class="tag">Web</span>
+            </div>
+            <div class="card-body">
+              <span class="card-num">08</span>
+              <h3><a href="https://juanmeliadevelops.github.io/diagnosticoBuenosAires/" target="_blank" rel="noopener">Diagnóstico Buenos Aires</a></h3>
+              <p data-en="Landing page design and development.">Diseño y desarrollo de landing page.</p>
+              <div class="card-links"><a href="https://juanmeliadevelops.github.io/diagnosticoBuenosAires/" target="_blank" rel="noopener" data-en="Website">Sitio web</a></div>
+            </div>
+          </article>
+
+          <article class="card" data-category="desarrollo">
+            <div class="card-media">
+              <img src="assets/img/work-hcsa.webp" width="1400" height="788" loading="lazy" alt="Landing page de Hogar Construcciones">
+              <span class="tag">Web</span>
+            </div>
+            <div class="card-body">
+              <span class="card-num">09</span>
+              <h3><a href="https://hc-sa.com.ar/" target="_blank" rel="noopener">Hogar Construcciones</a></h3>
+              <p data-en="Landing page design and development.">Diseño y desarrollo de landing page.</p>
+              <div class="card-links"><a href="https://hc-sa.com.ar/" target="_blank" rel="noopener" data-en="Website">Sitio web</a></div>
+            </div>
+          </article>
+
+          <article class="card" data-category="desarrollo">
+            <div class="card-media">
+              <img src="assets/img/work-solariega.webp" width="1400" height="788" loading="lazy" alt="Landing page de Solariega">
+              <span class="tag">Web</span>
+            </div>
+            <div class="card-body">
+              <span class="card-num">10</span>
+              <h3><a href="https://www.solariega.com.ar/" target="_blank" rel="noopener">Solariega</a></h3>
+              <p data-en="Landing page for a senior-care residence.">Landing page para un instituto geriátrico.</p>
+              <div class="card-links"><a href="https://www.solariega.com.ar/" target="_blank" rel="noopener" data-en="Website">Sitio web</a></div>
+            </div>
+          </article>
+
+          <article class="card" data-category="marketing">
+            <div class="card-media">
+              <img src="assets/img/works-colgate.webp" width="1400" height="788" loading="lazy" alt="Campaña Colgate Everywhere">
+              <span class="tag" data-en="Advertising">Publicidad</span>
+            </div>
+            <div class="card-body">
+              <span class="card-num">11</span>
+              <h3><a href="https://www.behance.net/gallery/207870889/Colgate-Everywhere-by-Publicity-Crew" target="_blank" rel="noopener">Colgate Everywhere</a></h3>
+              <p data-en="Advertising campaign. Final project for Advertising, Universidad de Palermo.">Campaña publicitaria. Trabajo final de Publicidad, Universidad de Palermo.</p>
+              <div class="card-links"><a href="https://www.behance.net/gallery/207870889/Colgate-Everywhere-by-Publicity-Crew" target="_blank" rel="noopener" data-en="Case study">Presentación</a></div>
+            </div>
+          </article>
+
+          <article class="card" data-category="marketing">
+            <div class="card-media">
+              <img src="assets/img/works-reutilizar.webp" width="960" height="540" loading="lazy" alt="Reutilizar, compra y venta de ropa">
+              <span class="tag">Marketing</span>
+            </div>
+            <div class="card-body">
+              <span class="card-num">12</span>
+              <h3><a href="https://docs.google.com/presentation/d/16Z1AVyG7g4X0bvB_Byk893kkDECzFC-pytHkhHk0kEU/edit?usp=sharing" target="_blank" rel="noopener" data-en="Reutilizar — second-hand clothing">Reutilizar — compra y venta de ropa</a></h3>
+              <p data-en="Commercial strategy. Final project for Marketing, Universidad de Palermo.">Estrategia comercial. Trabajo final de Comercialización, Universidad de Palermo.</p>
+              <div class="card-links"><a href="https://docs.google.com/presentation/d/16Z1AVyG7g4X0bvB_Byk893kkDECzFC-pytHkhHk0kEU/edit?usp=sharing" target="_blank" rel="noopener" data-en="Case study">Presentación</a></div>
+            </div>
+          </article>
+
+          <article class="card" data-category="marketing">
+            <div class="card-media">
+              <img src="assets/img/works-enchastre.webp" width="1400" height="990" loading="lazy" alt="Enchastre, cerámicas de autor">
+              <span class="tag">Marketing</span>
+            </div>
+            <div class="card-body">
+              <span class="card-num">13</span>
+              <h3><a href="https://www.behance.net/gallery/207870403/Enchastre-Comercializacion" target="_blank" rel="noopener" data-en="Enchastre — handmade ceramics">Enchastre — cerámicas de autor</a></h3>
+              <p data-en="Commercial strategy. Final project for Marketing II, Universidad de Palermo.">Estrategia comercial. Trabajo final de Comercialización II, Universidad de Palermo.</p>
+              <div class="card-links"><a href="https://www.behance.net/gallery/207870403/Enchastre-Comercializacion" target="_blank" rel="noopener" data-en="Case study">Presentación</a></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre mí (resumen) -->
+    <section class="section about-band" aria-labelledby="about-title">
+      <div class="wrap">
+        <img src="assets/img/avatar.webp" width="900" height="1180" loading="lazy" alt="Retrato de Juani Melia">
+        <div>
+          <p class="label" data-en="About">Sobre mí</p>
+          <h2 id="about-title" data-en="Curious about technology, obsessed with the details.">Curioso por la tecnología, obsesivo con los detalles.</h2>
+          <p data-en="I study Product Design at Universidad de Palermo and work as a freelancer designing and building websites. Outside of work: music, visual art, sports, video games and nature.">
+            Estudio Diseño de Productos en la Universidad de Palermo y trabajo como freelance diseñando y desarrollando sitios web. Fuera del trabajo: música, arte visual, deportes, videojuegos y naturaleza.</p>
+          <a class="btn btn--ghost" href="sobreMi.html"><span data-en="More about me">Más sobre mí</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div class="contact-info">
+          <p class="label"><span class="dot"></span><span data-en="Contact">Contacto</span></p>
+          <h2 id="contact-title" data-en="Let’s work together.">¿Trabajamos juntos?</h2>
+          <p data-en="Got a product, an interface or a website in mind? Write to me and I’ll get back to you.">¿Tenés un producto, una interfaz o un sitio en mente? Escribime y te respondo.</p>
+          <div class="email-row">
+            <a href="mailto:juanimeliausa@gmail.com">juanimeliausa@gmail.com</a>
+            <button class="copy-btn" type="button" data-copy="juanimeliausa@gmail.com" data-en="Copy">Copiar</button>
+          </div>
+          <p class="meta">Buenos Aires, Argentina · GMT−3</p>
+          <div class="socials">
+          <a href="https://www.linkedin.com/in/juan-melia-592549206/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg></a>
+          <a href="https://github.com/JuanMeliaDevelops" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
+          <a href="https://www.behance.net/meliadesigns" target="_blank" rel="noopener" aria-label="Behance">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 11.4c.9-.43 1.38-1.1 1.38-2.15C9.58 7.17 8.03 6.5 6.24 6.5H1.5v11h4.87c1.83 0 3.54-.88 3.54-2.92 0-1.26-.6-2.2-1.71-2.18zM3.65 8.38h2.07c.8 0 1.51.22 1.51 1.14 0 .85-.56 1.19-1.34 1.19H3.65zm2.36 7.24H3.65v-3.03h2.4c.97 0 1.58.4 1.58 1.43 0 1.01-.73 1.6-1.62 1.6zM16.7 8.9c-2.66 0-4.47 2-4.47 4.62 0 2.72 1.71 4.58 4.47 4.58 2.09 0 3.44-.94 4.09-2.94h-2.12c-.23.75-1.17 1.14-1.9 1.14-1.41 0-2.15-.83-2.15-2.23h6.3c.1-2.83-1.48-5.17-4.22-5.17zm-2.07 3.67c.08-1.15.84-1.86 1.98-1.86 1.2 0 1.8.7 1.9 1.86zM14.3 7.1h4.86V8.3H14.3z"/></svg></a>
+        </div>
+        </div>
+
+        <form class="form" id="contact-form" action="correo.php" method="post" data-email="juanimeliausa@gmail.com" novalidate>
+          <div class="field">
+            <label for="f-name" data-en="Name / Company">Nombre / Empresa</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="120">
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160">
+          </div>
+          <div class="field">
+            <label for="f-subject" data-en="Subject">Asunto</label>
+            <input id="f-subject" name="subject" type="text" required minlength="3" maxlength="160">
+          </div>
+          <div class="field">
+            <label for="f-message" data-en="Message">Mensaje</label>
+            <textarea id="f-message" name="message" rows="5" required minlength="10" maxlength="5000"></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="f-website">Website</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn" type="submit"><span data-en="Send message">Enviar mensaje</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> Juani Melia</span>
+      <nav aria-label="Pie" data-en-aria-label="Footer">
+        <a href="https://www.figma.com/file/5BBDaWjLmKsmbLaf7kASsb/Portfolio" target="_blank" rel="noopener" data-en="Design">Diseño</a>
+        <a href="https://github.com/JuanMeliaDevelops/Portfolio" target="_blank" rel="noopener" data-en="Code">Código</a>
+        <a href="#main" data-en="Back to top ↑">Volver arriba ↑</a>
+      </nav>
     </div>
-
-    <div class="new_WorkCardBanner">
-
- </div>
-
-</div>
-
-
-
-
-        </div>
-
-
-
-
-    </section>
-
-    <section id="contact">
-
-        <h4 data-lang-en="Contact Me">Contactame</h4>
-
-
-        <div class="container-contact">
-
-            <div class="containerContact-background">
-                <div class="container-datos">
-
-
-                    <div class="contact-datos"> <img src="imgs/icons/socials/email.png">
-                        <h6 class="p-4">juanimeliausa@gmail.com</h6>
-                    </div>
-                    <div class="contact-datos"> <img src="imgs/icons/socials/map.png">
-                        <h6 class="p-4">Buenos Aires, Argentina</h6>
-                    </div>
-
-                    <div class="contact-socials pt-4 pb-4">
-                        <a href="https://www.linkedin.com/in/juan-melia-592549206/" target="_blank"><img
-                                src="imgs/icons/socials/linkedin.png"></a>
-                        <a href="https://github.com/JuanMeliaDevelops" target="_blank"><img
-                                src="imgs/icons/socials/github.png"></a>
-                        <a href="https://www.behance.net/meliadesigns" target="_blank"><img
-                                src="imgs/icons/socials/behance.png"></a>
-                    </div>
-
-                </div>
-
-
-                <div class="container-form">
-
-                    <h5 data-lang-en="Let's work together!">¡Trabajemos juntos!</h5>
-
-                    <form id="form">
-                        <input type="text" name="name" id="name" placeholder="Nombre \ Empresa" required
-                            data-lang-en="Name \ Company">
-                        <input type="text" name="email" id="email" placeholder="Email" required data-lang-en="Email">
-                        <input type="text" name="asunto" id="msg_subject" placeholder="Asunto" required
-                            data-lang-en="Subject">
-                        <textarea name="mensaje" id="message" required placeholder="Mensaje"
-                            data-lang-en="Message"></textarea>
-
-                        <button type="button" id="submit" data-lang-en="Send">Enviar</button>
-                        <div id="msgSubmit" class="h4 pt-3"></div>
-                    </form>
-
-                </div>
-
-
-            </div>
-
-        </div>
-    </section>
-
-    
-    <footer>
-
-        <div class="footer-container">
-
-
-
-            <div class="footer-label">
-                <h6>Juan Melia - Portfolio - 2024</h6>
-                <h6> <i><a href="https://www.figma.com/file/5BBDaWjLmKsmbLaf7kASsb/Portfolio?type=design&node-id=0%3A1&mode=design&t=pudBxH85TLfnISVl-1"
-                            target="_blank" data-lang-en="Design">Diseño</a>
-                        & <a href="https://github.com/JuanMeliaDevelops/Portfolio" target="_blank"
-                            data-lang-en="Code">Código</a></i></h6>
-            </div>
-
-            <div class="footer-socials">
-                <h6 class="p-4">juanimeliausa@gmail.com</h6>
-                <div>
-                    <a href="https://www.linkedin.com/in/juan-melia-592549206/" target="_blank"><img
-                            src="imgs/icons/socials/linkedin.png"></a>
-                    <a href="https://github.com/JuanMeliaDevelops" target="_blank"><img
-                            src="imgs/icons/socials/github.png"></a>
-                    <a href="https://www.behance.net/meliadesigns" target="_blank"><img
-                            src="imgs/icons/socials/behance.png"></a>
-                </div>
-            </div>
-
-            <div class="footer-links">
-                <ul>
-
-                    <li><a href="index.html" data-lang-en="Home">Inicio</a></li>
-                    <li><a href="index.html#work" data-lang-en="Work">Trabajos</a></li>
-                    <li><a href="index.html#contact" data-lang-en="Contact Me">Contacto</a></li>
-                    <li><a href="sobreMi.html" data-lang-en="About me">Sobre Mí</a></li>
-                    <li><a class="cv" href="cv\JuanMelia-CV-es.pdf" target="_blank" data-lang-en="Resume">Resumen</a>
-                    </li>
-
-                </ul>
-            </div>
-
-        </div>
-
-    </footer>
-
-
-
-    <script src="js/main.js"></script>
-    <script src="js/responsiveNavBar.js"></script>
-    <script src="js/smoothScroll.js"></script>
-    <script src="js/work-cards.js"></script>
-    <script src="js/envioFormulario.js"></script>
-    <script src="js/languageSwap.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
-        crossorigin="anonymous" async></script>
+  </footer>
 </body>
-
 </html>
