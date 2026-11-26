@@ -39,7 +39,32 @@
   let lang = 'es';
   try { lang = localStorage.getItem(LANG_KEY) || (navigator.language.startsWith('es') ? 'es' : 'en'); } catch {}
   applyLang(lang);
-  $$('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; applyLang(lang); }));
+  // Cambio de idioma animado: los textos visibles se desvanecen con un leve blur,
+  // se reemplazan y vuelven a aparecer escalonados.
+  let swapping = false;
+  function switchLang(next) {
+    if (next === lang || swapping) return;
+    lang = next;
+    if (reduceMotion) { applyLang(lang); return; }
+    const visible = $$('[data-en]').filter(el => {
+      const r = el.getBoundingClientRect();
+      return r.bottom > 0 && r.top < innerHeight && r.width > 0;
+    });
+    swapping = true;
+    $$('.reveal').forEach(r => r.classList.remove('reveal')); // la intro del hero ya no se repite
+    visible.forEach(el => el.classList.add('lang-out'));
+    setTimeout(() => {
+      applyLang(lang);
+      visible.forEach((el, i) => {
+        el.classList.remove('lang-out');
+        el.style.animationDelay = `${Math.min(i, 12) * 25}ms`;
+        el.classList.add('lang-in');
+        setTimeout(() => { el.classList.remove('lang-in'); el.style.animationDelay = ''; }, 900);
+      });
+      swapping = false;
+    }, 180);
+  }
+  $$('.lang button').forEach(b => b.addEventListener('click', () => switchLang(b.dataset.lang)));
   const t = (es, en) => (lang === 'en' ? en : es);
 
   /* ---------- Header y menú móvil ---------- */
