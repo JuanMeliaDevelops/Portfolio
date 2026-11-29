@@ -151,8 +151,8 @@ ul { padding: 0; list-style: none; }
 }
 
 /* ---------- Hero (render 3D) ---------- */
-/* Pared del render: #a19b95 en sombra, ~#fef8f0 en el haz del velador */
-.hero { position: relative; height: 100svh; min-height: 620px; overflow: hidden; background: #a19b95; }
+/* Pared del render: #78727a en penumbra, ~#f5f1e9 en el haz del velador */
+.hero { position: relative; height: 100svh; min-height: 620px; overflow: hidden; background: #78727a; }
 .hero-media, .hero-media picture, .hero-media img, .hero-media video {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: 50% 50%; display: block;
@@ -162,7 +162,7 @@ ul { padding: 0; list-style: none; }
 
 /* El texto cae dentro del haz de luz del velador */
 .hero-copy {
-  position: absolute; left: 43%; top: 47%; transform: translateY(-50%);
+  position: absolute; left: 46%; top: 47%; transform: translateY(-50%);
   width: min(34rem, 36vw); color: var(--ink);
 }
 .hero-copy > * {
@@ -173,32 +173,44 @@ ul { padding: 0; list-style: none; }
 .hero.lit .hero-copy > :nth-child(2) { transition-delay: .1s; }
 .hero.lit .hero-copy > :nth-child(3) { transition-delay: .22s; }
 .hero.lit .hero-copy > :nth-child(4) { transition-delay: .34s; }
-.hero-copy .label { color: #3b3732; }
+.hero-copy .label { color: #26221f; }
 .hero-copy h1 {
   font-size: clamp(2.2rem, 4vw, 4rem);
   line-height: 1; letter-spacing: -.045em; font-weight: 500;
   margin: 16px 0 20px; text-wrap: balance;
 }
-.hero-copy h1 em { font-style: normal; color: #6b655d; }
-.hero-copy p { font-size: 1.05rem; color: #3b3732; max-width: 30rem; text-wrap: pretty; }
+.hero-copy h1 em { font-style: normal; color: #5f5952; }
+.hero-copy p { font-size: 1.05rem; color: #26221f; max-width: 30rem; text-wrap: pretty; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .hero .btn--ghost { border-color: rgba(20,20,20,.5); }
 
-/* Header sobre la pared: sin línea, tinta oscura */
-.header:not(.is-scrolled) .nav a { color: #2e2b27; }
-.header:not(.is-scrolled) .brand span { color: #4d4842; }
-.header:not(.is-scrolled) .lang { border-color: rgba(20,20,20,.25); }
-.header:not(.is-scrolled) .lang button:not([aria-pressed="true"]) { color: #3b3732; }
-.header:not(.is-scrolled) .menu-btn { border-color: rgba(20,20,20,.25); }
+/* Header sobre el render (pared en penumbra, con papeles claros): vidrio oscuro y tinta clara */
+body:has(.hero):not(.menu-open) .header:not(.is-scrolled) {
+  background: linear-gradient(rgba(28,24,30,.72), rgba(28,24,30,.38) 60%, rgba(28,24,30,0));
+  padding-bottom: 28px; text-shadow: 0 1px 10px rgba(20,16,22,.55);
+}
+body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .brand { color: #f6f2ec; }
+body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .brand span { color: rgba(246,242,236,.7); }
+body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .lang { border-color: rgba(246,242,236,.4); }
+body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .lang button:not([aria-pressed="true"]) { color: rgba(246,242,236,.85); }
+body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .lang button[aria-pressed="true"] { background: #f6f2ec; color: var(--ink); }
+body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn { border-color: rgba(246,242,236,.5); }
+body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span,
+body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before { background: #f6f2ec; }
+@media (min-width: 821px) {
+  body:has(.hero) .header:not(.is-scrolled) .nav a { color: rgba(246,242,236,.88); }
+  body:has(.hero) .header:not(.is-scrolled) .nav a:hover,
+  body:has(.hero) .header:not(.is-scrolled) .nav a[aria-current="page"] { color: #fff; }
+}
 
 @media (max-width: 1100px) and (min-width: 821px) {
-  .hero-copy { left: 46%; width: 44vw; }
+  .hero-copy { left: 47%; width: 44vw; }
 }
 
 /* Celular: video cuadrado arriba (dispositivo + borde del haz), texto debajo */
 @media (max-width: 820px) {
   .hero { height: auto; min-height: 0; background: var(--bg); }
-  .hero-media { position: relative; inset: auto; width: 100%; aspect-ratio: 1; background: #a19b95; }
+  .hero-media { position: relative; inset: auto; width: 100%; aspect-ratio: 1; background: #78727a; }
   .hero-copy { position: static; transform: none; width: auto; padding: 28px var(--gutter) 56px; }
   .hero-copy h1 { font-size: clamp(2.2rem, 10vw, 3rem); }
   .hero-copy h1 em { color: var(--ink-3); }
