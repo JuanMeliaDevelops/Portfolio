@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
-  <link rel="preload" as="image" type="image/avif" href="assets/hero/hero-start-d720.avif" media="(min-width: 821px)" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/hero/hero-start-m720.webp" media="(max-width: 820px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/hero/hero-start-d720.avif 1280w, assets/hero/hero-start-d1080.avif 1920w" imagesizes="100vw" media="(min-width: 821px)" fetchpriority="high">
+  <link rel="preload" as="image" imagesrcset="assets/hero/hero-start-m720.webp 720w, assets/hero/hero-start-m1080.webp 1080w" imagesizes="100vw" media="(max-width: 820px)" fetchpriority="high">
   <link rel="stylesheet" href="css/styles.css">
 
   <!-- Google Analytics -->
@@ -65,13 +65,13 @@
   <main id="main">
     <!-- Hero: render 3D de Blender (../hero-3d). Imagen fija al instante, después la intro
          (cae el dispositivo, escribe el nombre, se prende el velador) y queda en loop.
-         El texto aparece cuando se prende la luz. Variantes: d1080 / d720 / m720 (cuadrado, celular). -->
+         El texto aparece cuando se prende la luz. Variantes: d1080 / d720 (escritorio) y m1080 / m720 (cuadrado, celular). -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
       <div class="hero-media">
         <picture>
-          <source media="(max-width: 820px)" srcset="assets/hero/hero-start-m720.webp">
-          <source type="image/avif" srcset="assets/hero/hero-start-d720.avif">
-          <img class="hero-still" src="assets/hero/hero-start-d720.webp" width="1280" height="720" fetchpriority="high"
+          <source media="(max-width: 820px)" srcset="assets/hero/hero-start-m720.webp 720w, assets/hero/hero-start-m1080.webp 1080w" sizes="100vw">
+          <source type="image/avif" srcset="assets/hero/hero-start-d720.avif 1280w, assets/hero/hero-start-d1080.avif 1920w" sizes="100vw">
+          <img class="hero-still" src="assets/hero/hero-start-d720.webp" srcset="assets/hero/hero-start-d720.webp 1280w, assets/hero/hero-start-d1080.webp 1920w" sizes="100vw" width="1280" height="720" fetchpriority="high"
                alt="Dispositivo cromado colgando de una cadena sobre un escritorio, junto a un velador">
         </picture>
         <video class="intro" muted playsinline preload="auto" aria-hidden="true"></video>

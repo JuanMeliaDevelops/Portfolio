@@ -92,16 +92,18 @@
     const mobile = matchMedia('(max-width: 820px)').matches;
     const conn = navigator.connection || {};
     const lite = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+    // La variante más chica que no haya que estirar en esta pantalla (píxeles reales)
+    const px = innerWidth * devicePixelRatio;
+    const v = mobile ? (px > 800 ? 'm1080' : 'm720') : (px > 1400 ? 'd1080' : 'd720');
     const light = () => hero.classList.add('lit');
     const endStill = () => {
       $$('picture source', hero).forEach(s => s.remove());
-      still.src = `assets/hero/hero-end-${mobile ? 'm720' : 'd720'}.webp`;
+      still.removeAttribute('srcset');
+      still.src = `assets/hero/hero-end-${v}.webp`;
     };
 
     if (lite || reduceMotion) { endStill(); light(); }
     else {
-      const big = !mobile && innerWidth * devicePixelRatio > 1600;
-      const v = mobile ? 'm720' : big ? 'd1080' : 'd720';
       const av1 = intro.canPlayType('video/mp4; codecs="av01.0.08M.08"') === 'probably';
       const src = part => `assets/hero/hero-${part}-${v}.${av1 ? 'av1' : 'h264'}.mp4`;
 
