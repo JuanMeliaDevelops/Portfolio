@@ -26,11 +26,11 @@ $asunto  = '=?UTF-8?B?' . base64_encode("Portfolio: $name — $subject") . '?=';
 $cuerpo  = "Nuevo mensaje desde el portfolio\n\n"
          . "Nombre: $name\nEmail: $email\nAsunto: $subject\n\n$message\n";
 $headers = implode("\r\n", [
-  'From: Portfolio <no-reply@bymeliadesign.com>',
+  'From: Portfolio <contact@bymeliadesign.com>',   // el remitente tiene que ser una casilla real del dominio
   "Reply-To: $email",
   'MIME-Version: 1.0',
   'Content-Type: text/plain; charset=UTF-8',
   'X-Mailer: PHP/' . phpversion(),
 ]);
 
-echo mail($to, $asunto, $cuerpo, $headers) ? '1' : '0';
+echo mail($to, $asunto, $cuerpo, $headers, '-fcontact@bymeliadesign.com') ? '1' : '0';
