@@ -22,12 +22,14 @@ if (!in_array($host, ['bymeliadesign.com', 'www.bymeliadesign.com'], true)) { ht
 if (!empty($_POST['website'])) { exit('1'); }
 
 // 3. Validación
-$clean = fn($v, $max) => trim(mb_substr(str_replace(["\r", "\n"], ' ', (string)($v ?? '')), 0, $max));
+// Si el texto no llega en UTF-8 (clientes viejos), se convierte: si no, la ñ y los acentos salen como "?".
+$utf8  = fn($v) => mb_check_encoding((string)$v, 'UTF-8') ? (string)$v : mb_convert_encoding((string)$v, 'UTF-8', 'Windows-1252');
+$clean = fn($v, $max) => trim(mb_substr(str_replace(["\r", "\n"], ' ', $utf8($v ?? '')), 0, $max));
 
 $name    = $clean($_POST['name'] ?? '', 120);
 $email   = filter_var(trim($_POST['email'] ?? ''), FILTER_VALIDATE_EMAIL);
 $subject = $clean($_POST['subject'] ?? '', 160);
-$message = trim(mb_substr((string)($_POST['message'] ?? ''), 0, 5000));
+$message = trim(mb_substr($utf8($_POST['message'] ?? ''), 0, 5000));
 
 if (mb_strlen($name) < 2 || !$email || mb_strlen($subject) < 3 || mb_strlen($message) < 10) {
   http_response_code(422);
