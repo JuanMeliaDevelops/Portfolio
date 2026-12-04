@@ -21,7 +21,7 @@ if ($name === '' || !$email || $subject === '' || mb_strlen($message) < 10) {
   exit('0');
 }
 
-$to      = 'juanimeliausa@gmail.com';
+$to      = 'contact@bymeliadesign.com';   // casilla del dominio; Hostinger la reenvía al mail personal
 $asunto  = '=?UTF-8?B?' . base64_encode("Portfolio: $name — $subject") . '?=';
 $cuerpo  = "Nuevo mensaje desde el portfolio\n\n"
          . "Nombre: $name\nEmail: $email\nAsunto: $subject\n\n$message\n";
