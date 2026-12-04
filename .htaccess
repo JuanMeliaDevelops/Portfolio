@@ -14,3 +14,6 @@ RewriteRule ^(.*)\.html$ /$1 [R=301,L]
 # Permitir URLs limpias sin la extensión .html
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^([^/]+)/?$ $1.html [L]
+
+# No servir los archivos internos del repositorio (el hosting despliega desde Git)
+RedirectMatch 404 /\.git(/|$)
