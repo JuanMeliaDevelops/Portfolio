@@ -78,6 +78,9 @@ $html      = $plantilla ? strtr($plantilla, [
 $base = [
   'From: Portfolio <contact@bymeliadesign.com>',   // el remitente tiene que ser una casilla real del dominio
   "Reply-To: $email",
+  // Copia directa al mail personal: el filtro de entrada de la casilla a veces rechaza estos
+  // avisos como spam (5.7.1) y entonces el reenvío nunca sale. Con la copia no se pierde ninguno.
+  'Bcc: juanimeliausa@gmail.com',
   'MIME-Version: 1.0',
 ];
 if ($html) {
