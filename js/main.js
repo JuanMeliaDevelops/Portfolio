@@ -94,7 +94,7 @@
     const lite = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
     // La variante más chica que no haya que estirar en esta pantalla (píxeles reales)
     const px = innerWidth * devicePixelRatio;
-    const v = mobile ? (px > 800 ? 'm1080' : 'm720') : (px > 1400 ? 'd1080' : 'd720');
+    const v = mobile ? (px > 800 ? 'm1080' : 'm720') : (px > 1920 ? 'd1440' : px > 1280 ? 'd1080' : 'd720');
     const light = () => hero.classList.add('lit');
     const endStill = () => {
       $$('picture source', hero).forEach(s => s.remove());
