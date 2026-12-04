@@ -1,14 +1,27 @@
 <?php
 // Formulario de contacto del portfolio. Responde "1" si se envió, "0" si no.
 // Necesita un hosting con PHP + mail(); en GitHub Pages no corre (el JS ofrece mailto).
+//
+// Protecciones, en orden:
+//   1. Solo POST y solo desde el propio sitio (encabezado Origin/Referer).
+//   2. Honeypot: campo "website" oculto que solo completan los bots.
+//   3. Validación de cada campo y limpieza de saltos de línea (evita inyectar encabezados).
+//   4. Mensajes con muchos links se descartan (el spam típico).
+//   5. Límite de envíos por hora, por IP y en total.
 
 header('Content-Type: text/plain; charset=utf-8');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); exit('0'); }
 
-// Honeypot: los bots completan este campo, las personas no lo ven.
+// 1. Los bots que le pegan directo al archivo no mandan el encabezado del sitio.
+$origen = $_SERVER['HTTP_ORIGIN'] ?? $_SERVER['HTTP_REFERER'] ?? '';
+$host   = strtolower((string)(parse_url($origen, PHP_URL_HOST) ?: ''));
+if (!in_array($host, ['bymeliadesign.com', 'www.bymeliadesign.com'], true)) { http_response_code(403); exit('0'); }
+
+// 2. Honeypot: se responde "1" para que el bot crea que funcionó.
 if (!empty($_POST['website'])) { exit('1'); }
 
+// 3. Validación
 $clean = fn($v, $max) => trim(mb_substr(str_replace(["\r", "\n"], ' ', (string)($v ?? '')), 0, $max));
 
 $name    = $clean($_POST['name'] ?? '', 120);
@@ -16,9 +29,31 @@ $email   = filter_var(trim($_POST['email'] ?? ''), FILTER_VALIDATE_EMAIL);
 $subject = $clean($_POST['subject'] ?? '', 160);
 $message = trim(mb_substr((string)($_POST['message'] ?? ''), 0, 5000));
 
-if ($name === '' || !$email || $subject === '' || mb_strlen($message) < 10) {
+if (mb_strlen($name) < 2 || !$email || mb_strlen($subject) < 3 || mb_strlen($message) < 10) {
   http_response_code(422);
   exit('0');
+}
+
+// 4. Más de tres links en un mensaje de contacto es spam casi siempre.
+if (preg_match_all('~https?://|www\.~i', "$name $subject $message") > 3) { http_response_code(422); exit('0'); }
+
+// 5. Límite por hora: 5 por IP y 40 en total. Se guarda fuera de la carpeta pública.
+$ip      = trim(explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '0')[0]);
+$archivo = sys_get_temp_dir() . '/portfolio-contacto-' . md5(__DIR__) . '.json';
+$ahora   = time();
+$fh      = @fopen($archivo, 'c+');
+if ($fh && flock($fh, LOCK_EX)) {
+  $envios = json_decode(stream_get_contents($fh) ?: '[]', true) ?: [];
+  $envios = array_values(array_filter($envios, fn($e) => $ahora - ($e[0] ?? 0) < 3600));
+  $deEstaIp = count(array_filter($envios, fn($e) => ($e[1] ?? '') === md5($ip)));
+  if ($deEstaIp >= 5 || count($envios) >= 40) {
+    flock($fh, LOCK_UN); fclose($fh);
+    http_response_code(429);
+    exit('0');
+  }
+  $envios[] = [$ahora, md5($ip)];
+  ftruncate($fh, 0); rewind($fh); fwrite($fh, json_encode($envios));
+  flock($fh, LOCK_UN); fclose($fh);
 }
 
 $to      = 'contact@bymeliadesign.com';   // casilla del dominio; Hostinger la reenvía al mail personal
@@ -30,7 +65,6 @@ $headers = implode("\r\n", [
   "Reply-To: $email",
   'MIME-Version: 1.0',
   'Content-Type: text/plain; charset=UTF-8',
-  'X-Mailer: PHP/' . phpversion(),
 ]);
 
 echo mail($to, $asunto, $cuerpo, $headers, '-fcontact@bymeliadesign.com') ? '1' : '0';
