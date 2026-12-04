@@ -386,7 +386,7 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
 .clips { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; margin-top: 28px; }
 .clip { display: grid; gap: 8px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .clip-thumb {
-  position: relative; display: block; height: 116px; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden;
+  position: relative; display: block; height: 150px; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden;
   background: #111; box-shadow: 0 0 0 1px var(--line), 0 14px 28px -18px rgba(0,0,0,.45);
   transition: transform .45s var(--ease), box-shadow .3s;
 }
@@ -401,6 +401,20 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
 .clip-label b { font-weight: 400; }
 .clip-label i { font-style: normal; color: var(--ink-3); }
 .clip:focus-visible .clip-thumb, .clip-pill:focus-visible, .clip-close:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* Video vertical en loop dentro del escenario, al lado de la lámina */
+.frame-clip {
+  right: 6%; bottom: -5%; width: 24%; aspect-ratio: 9 / 16; z-index: 2;
+  border-radius: 16px; overflow: hidden; background: #111;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.14);
+}
+.frame-clip video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.stage--print:has(.frame-clip) .frame-print { width: 64%; translate: -11% -2%; }
+.stage:hover .frame-clip { transform: translateY(-5%) rotate(1.5deg); }
+@media (max-width: 600px) {
+  .frame-clip { width: 28%; right: 5%; border-radius: 12px; }
+  .clip-thumb { height: 132px; }
+}
 
 /* En "Más proyectos": pastilla al costado de la fila */
 .archive-list li { position: relative; }

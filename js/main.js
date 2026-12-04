@@ -173,8 +173,8 @@
 
   /* ---------- Clips de video: miniatura → reproductor en grande ----------
      <button data-video="archivo.mp4" data-ratio="16/9" [data-loop]>
-     El video grande recién se baja al abrirlo. Las miniaturas con <video data-src>
-     se reproducen solas (mudas, en loop) mientras están a la vista. */
+     El video grande recién se baja al abrirlo. Los <video data-src> (miniaturas y escenarios)
+     se reproducen solos (mudas, en loop) mientras están a la vista. */
   const clipBtns = $$('[data-video]');
   if (clipBtns.length) {
     const dlg = document.createElement('dialog');
@@ -196,7 +196,7 @@
       dv.play().catch(() => {});
     }));
 
-    const minis = $$('.clip-thumb video[data-src]');
+    const minis = $$('video[data-src]');
     if (minis.length && !reduceMotion && 'IntersectionObserver' in window && !(navigator.connection || {}).saveData) {
       const io = new IntersectionObserver(entries => entries.forEach(e => {
         const v = e.target;
