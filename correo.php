@@ -60,11 +60,32 @@ $to      = 'contact@bymeliadesign.com';   // casilla del dominio; Hostinger la r
 $asunto  = '=?UTF-8?B?' . base64_encode("Portfolio: $name — $subject") . '?=';
 $cuerpo  = "Nuevo mensaje desde el portfolio\n\n"
          . "Nombre: $name\nEmail: $email\nAsunto: $subject\n\n$message\n";
-$headers = implode("\r\n", [
+
+// Versión con diseño (mail/contacto.html). Si la plantilla no está, sale solo el texto.
+$esc       = fn($v) => htmlspecialchars($v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$plantilla = @file_get_contents(__DIR__ . '/mail/contacto.html');
+$html      = $plantilla ? strtr($plantilla, [
+  '{{name}}'    => $esc($name),
+  '{{email}}'   => $esc($email),
+  '{{subject}}' => $esc($subject),
+  '{{message}}' => nl2br($esc($message)),
+  '{{date}}'    => (new DateTime('now', new DateTimeZone('America/Argentina/Buenos_Aires')))->format('d/m/Y · H:i'),
+  '{{reply}}'   => $esc('mailto:' . $email . '?subject=' . rawurlencode('Re: ' . $subject)),
+]) : '';
+
+$base = [
   'From: Portfolio <contact@bymeliadesign.com>',   // el remitente tiene que ser una casilla real del dominio
   "Reply-To: $email",
   'MIME-Version: 1.0',
-  'Content-Type: text/plain; charset=UTF-8',
-]);
+];
+if ($html) {
+  $sep     = 'pf-' . bin2hex(random_bytes(12));
+  $parte   = fn($tipo, $contenido) => "--$sep\r\nContent-Type: $tipo; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+                                    . chunk_split(base64_encode($contenido));
+  $headers = implode("\r\n", array_merge($base, ["Content-Type: multipart/alternative; boundary=\"$sep\""]));
+  $cuerpo  = $parte('text/plain', $cuerpo) . $parte('text/html', $html) . "--$sep--\r\n";
+} else {
+  $headers = implode("\r\n", array_merge($base, ['Content-Type: text/plain; charset=UTF-8']));
+}
 
 echo mail($to, $asunto, $cuerpo, $headers, '-fcontact@bymeliadesign.com') ? '1' : '0';
