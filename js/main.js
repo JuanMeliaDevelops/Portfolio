@@ -171,6 +171,42 @@
     });
   }
 
+  /* ---------- Clips de video: miniatura → reproductor en grande ----------
+     <button data-video="archivo.mp4" data-ratio="16/9" [data-loop]>
+     El video grande recién se baja al abrirlo. Las miniaturas con <video data-src>
+     se reproducen solas (mudas, en loop) mientras están a la vista. */
+  const clipBtns = $$('[data-video]');
+  if (clipBtns.length) {
+    const dlg = document.createElement('dialog');
+    dlg.className = 'clip-dialog';
+    dlg.innerHTML = '<button class="clip-close" type="button">×</button><video controls playsinline preload="none"></video>';
+    document.body.append(dlg);
+    const dv = $('video', dlg);
+    const closeBtn = $('.clip-close', dlg);
+    closeBtn.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });   // clic en el fondo
+    dlg.addEventListener('close', () => { dv.pause(); dv.removeAttribute('src'); dv.load(); });
+    clipBtns.forEach(b => b.addEventListener('click', () => {
+      const [w, h] = (b.dataset.ratio || '16/9').split('/').map(Number);
+      dv.style.setProperty('--r', (w / h).toFixed(4));
+      dv.loop = 'loop' in b.dataset;
+      dv.src = b.dataset.video;
+      closeBtn.setAttribute('aria-label', t('Cerrar video', 'Close video'));
+      dlg.showModal();
+      dv.play().catch(() => {});
+    }));
+
+    const minis = $$('.clip-thumb video[data-src]');
+    if (minis.length && !reduceMotion && 'IntersectionObserver' in window && !(navigator.connection || {}).saveData) {
+      const io = new IntersectionObserver(entries => entries.forEach(e => {
+        const v = e.target;
+        if (e.isIntersecting) { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(() => {}); }
+        else v.pause();
+      }), { threshold: .4 });
+      minis.forEach(v => io.observe(v));
+    }
+  }
+
   /* ---------- Copiar email ---------- */
   $$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
     try {

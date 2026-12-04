@@ -382,6 +382,61 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
   .archive-list:hover li:not(:hover) a { opacity: 1; }
 }
 
+/* ---------- Clips de video: miniatura chica al costado, se abre en grande al tocarla ---------- */
+.clips { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; margin-top: 28px; }
+.clip { display: grid; gap: 8px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.clip-thumb {
+  position: relative; display: block; height: 116px; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden;
+  background: #111; box-shadow: 0 0 0 1px var(--line), 0 14px 28px -18px rgba(0,0,0,.45);
+  transition: transform .45s var(--ease), box-shadow .3s;
+}
+.clip--tall .clip-thumb { aspect-ratio: 9 / 16; }
+.clip-thumb img, .clip-thumb video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.clip-thumb::after { /* botón de play */
+  content: ""; position: absolute; left: 6px; bottom: 6px; width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(14,13,12,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M8.6 6.6v8.8l7-4.4z' fill='%23fff'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+.clip:hover .clip-thumb { transform: translateY(-3px) rotate(-1.2deg); box-shadow: 0 0 0 1px var(--ink-3), 0 20px 34px -18px rgba(0,0,0,.5); }
+.clip-label { display: flex; gap: 8px; align-items: baseline; font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; }
+.clip-label b { font-weight: 400; }
+.clip-label i { font-style: normal; color: var(--ink-3); }
+.clip:focus-visible .clip-thumb, .clip-pill:focus-visible, .clip-close:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* En "Más proyectos": pastilla al costado de la fila */
+.archive-list li { position: relative; }
+.clip-pill {
+  position: absolute; top: 50%; right: 8.5rem; translate: 0 -50%; z-index: 2;
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 5px 9px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink-2); cursor: pointer;
+  font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap;
+  transition: border-color .2s, color .2s;
+}
+.clip-pill::before { content: "▶"; font-size: .58rem; }
+.clip-pill:hover { border-color: var(--ink); color: var(--ink); }
+.has-clip .a-desc { padding-right: 9.5rem; }
+@media (max-width: 760px) {
+  .clip-pill { right: 0; }
+  .clip-pill span { display: none; }
+  .has-clip > a { padding-right: 4.8rem; }
+  .has-clip .a-desc { padding-right: 0; }
+}
+
+/* Reproductor en grande */
+.clip-dialog { position: fixed; inset: 0; margin: auto; width: fit-content; height: fit-content; padding: 0; border: 0; background: none; max-width: none; max-height: none; overflow: visible; }
+.clip-dialog::backdrop { background: rgba(14,13,12,.84); backdrop-filter: blur(6px); }
+.clip-dialog[open] { animation: clip-in .4s var(--ease); }
+.clip-dialog video {
+  display: block; width: min(92vw, 1100px, calc(82vh * var(--r, 1.7778))); height: auto; aspect-ratio: var(--r, 1.7778);
+  border-radius: 14px; background: #000; box-shadow: 0 40px 90px -30px rgba(0,0,0,.8);
+}
+.clip-close {
+  position: absolute; right: 0; top: -44px; width: 36px; height: 36px; border: 0; border-radius: 50%;
+  background: rgba(255,255,255,.14); color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer; transition: background .2s;
+}
+.clip-close:hover { background: rgba(255,255,255,.28); }
+@keyframes clip-in { from { opacity: 0; transform: scale(.96) translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .clip-dialog[open] { animation: none; } .clip-thumb { transition: none; } }
+
 /* ---------- Aparición al hacer scroll ---------- */
 .js .rv { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform 1s var(--ease); }
 .js .rv.in { opacity: 1; transform: none; }
