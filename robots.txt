@@ -1,0 +1,8 @@
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /correo.php
+Disallow: /mail/
+Disallow: /tools/
+
+Sitemap: https://bymeliadesign.com/sitemap.xml

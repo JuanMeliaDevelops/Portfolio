@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "name": "com.bymeliadesign/portfolio",
+  "title": "Juani Melia — Portfolio",
+  "version": "1.0.0",
+  "description": "Public, read-only information about Juani Melia, a product designer and web developer in Buenos Aires, Argentina: profile, projects and contact details, in English and Spanish.",
+  "websiteUrl": "https://bymeliadesign.com/",
+  "repository": { "url": "https://github.com/JuanMeliaDevelops/Portfolio", "source": "github" },
+  "icons": [{ "src": "https://bymeliadesign.com/assets/img/favicon-192.png", "mimeType": "image/png", "sizes": ["192x192"] }],
+  "serverInfo": { "name": "bymeliadesign-portfolio", "title": "Juani Melia — Portfolio", "version": "1.0.0" },
+  "protocolVersion": "2025-11-25",
+  "supportedProtocolVersions": ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"],
+  "transport": { "type": "streamable-http", "endpoint": "https://bymeliadesign.com/mcp" },
+  "remotes": [{ "type": "streamable-http", "url": "https://bymeliadesign.com/mcp", "supportedProtocolVersions": ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"] }],
+  "capabilities": { "tools": { "listChanged": false } },
+  "authentication": { "required": false, "schemes": [] },
+  "tools": [
+    { "name": "get_profile", "description": "Who Juani Melia is: role, summary, services, skills, availability, location, CV and profile links." },
+    { "name": "list_projects", "description": "Projects (web apps, client websites, UX/UI and industrial design) with type, year, description and link." },
+    { "name": "get_contact_info", "description": "How to contact Juani Melia for a project or a job offer." }
+  ],
+  "documentationUrl": "https://bymeliadesign.com/llms.txt"
+}

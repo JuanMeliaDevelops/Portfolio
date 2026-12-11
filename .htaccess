@@ -1,19 +1,50 @@
 RewriteEngine On
 
-# Redirigir index.html o index.php a la raíz sin mostrar "index"
-RewriteRule ^index\.html?$ / [R=301,L]
-RewriteRule ^index\.php?$ / [R=301,L]
+AddType text/markdown .md
+AddDefaultCharset utf-8
+
+# Agentes: si piden "Accept: text/markdown", la portada se sirve en Markdown (es / en)
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteRule ^(en/)?(index\.html)?$ /$1index.md [L]
+
+# Servidor MCP de solo lectura (mcp.php) y su tarjeta
+RewriteRule ^mcp/?$ mcp.php [L]
+RewriteRule ^mcp/server-card(\.json)?$ .well-known/mcp/server-card.json [L]
+
+# Redirigir index.html o index.php a la raíz sin mostrar "index" (también en /en/)
+RewriteCond %{THE_REQUEST} \s/(en/)?index\.(html?|php)[\s?] [NC]
+RewriteRule ^(en/)?index\.(html?|php)$ /$1 [R=301,L]
 
 # Redirigir cualquier solicitud de "index" a la raíz
 RewriteRule ^index/?$ / [R=301,L]
+RewriteRule ^en/index/?$ /en/ [R=301,L]
 
 # Redirigir solicitudes de .html a la URL sin la extensión
 RewriteCond %{THE_REQUEST} \s/([^.]+)\.html\s [NC]
 RewriteRule ^(.*)\.html$ /$1 [R=301,L]
 
-# Permitir URLs limpias sin la extensión .html
+# Permitir URLs limpias sin la extensión .html (también /en/sobreMi, /en/terminos...)
 RewriteCond %{REQUEST_FILENAME}.html -f
-RewriteRule ^([^/]+)/?$ $1.html [L]
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.md$">
+    Header set Content-Type "text/markdown; charset=utf-8"
+  </FilesMatch>
+  # La portada cambia según Accept (HTML o Markdown)
+  <FilesMatch "^index\.(html|md)$">
+    Header merge Vary Accept
+  </FilesMatch>
+  # RFC 8288: recursos para agentes desde la portada (en /en/ lo pisa en/.htaccess)
+  <FilesMatch "^index\.html$">
+    Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown", </en/>; rel="alternate"; hreflang="en", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"'
+  </FilesMatch>
+  # Datos públicos de solo lectura: se pueden leer desde cualquier origen
+  <FilesMatch "^(server-card\.json|sitio\.json|llms\.txt|index\.md)$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+</IfModule>
 
 # No servir los archivos internos del repositorio (el hosting despliega desde Git)
 RedirectMatch 404 /\.git(/|$)
+RedirectMatch 404 ^/tools(/|$)

@@ -1,0 +1,6 @@
+# Solo encabezados: las reglas de reescritura se heredan de la raíz.
+<IfModule mod_headers.c>
+  <FilesMatch "^index\.html$">
+    Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </en/index.md>; rel="alternate"; type="text/markdown", </>; rel="alternate"; hreflang="es", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"'
+  </FilesMatch>
+</IfModule>

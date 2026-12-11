@@ -8,6 +8,7 @@
 //   3. Validación de cada campo y limpieza de saltos de línea (evita inyectar encabezados).
 //   4. Mensajes con muchos links se descartan (el spam típico).
 //   5. Límite de envíos por hora, por IP y en total.
+//   6. Después del aviso, confirmación automática a quien escribió (mail/respuesta.php).
 
 header('Content-Type: text/plain; charset=utf-8');
 
@@ -93,4 +94,15 @@ if ($html) {
   $headers = implode("\r\n", array_merge($base, ['Content-Type: text/plain; charset=UTF-8']));
 }
 
-echo mail($to, $asunto, $cuerpo, $headers, '-fcontact@bymeliadesign.com') ? '1' : '0';
+$ok = mail($to, $asunto, $cuerpo, $headers, '-fcontact@bymeliadesign.com');
+
+// 6. Confirmación automática a quien escribió (mail/respuesta.php), en el idioma en que veía el sitio.
+//    Solo si el aviso salió; si algo falla acá, el formulario igual responde bien.
+if ($ok) {
+  try {
+    require_once __DIR__ . '/mail/respuesta.php';
+    pf_respuesta(($_POST['lang'] ?? '') === 'en' ? 'en' : 'es', $name, $email, $subject, $message);
+  } catch (Throwable $e) {}
+}
+
+echo $ok ? '1' : '0';

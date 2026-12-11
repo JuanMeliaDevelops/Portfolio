@@ -593,3 +593,13 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
 .lb-prev { left: 16px; top: 50%; translate: 0 -50%; }
 .lb-next { right: 16px; top: 50%; translate: 0 -50%; }
 .lb-count { position: fixed; bottom: 20px; left: 50%; translate: -50% 0; color: #aaa; font-family: var(--mono); font-size: .75rem; }
+
+/* ---------- Páginas legales (términos, privacidad) ---------- */
+.legal { padding-top: calc(68px + clamp(48px, 8vw, 110px)); padding-bottom: clamp(64px, 10vw, 130px); }
+.legal .wrap { max-width: 760px; }
+.legal h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1; letter-spacing: -.045em; font-weight: 500; margin: 16px 0 14px; }
+.legal-date { font-family: var(--mono); font-size: .78rem; color: var(--ink-3); margin-bottom: clamp(32px, 5vw, 56px); }
+.legal h2 { font-size: 1.15rem; font-weight: 500; letter-spacing: -.01em; margin: 40px 0 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+.legal p { color: var(--ink-2); line-height: 1.65; margin: 0 0 14px; max-width: 68ch; }
+.legal a { color: var(--ink); text-underline-offset: 3px; }
+.legal code { font-family: var(--mono); font-size: .85em; background: color-mix(in srgb, var(--ink) 7%, transparent); padding: 1px 5px; border-radius: 4px; }

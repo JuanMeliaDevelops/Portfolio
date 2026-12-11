@@ -4,40 +4,62 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Idioma (ES por defecto, EN desde data-en*) ----------
-     data-en="..."               reemplaza el innerHTML
-     data-en-placeholder="..."   reemplaza el placeholder
-     data-en-aria-label="..."    reemplaza el aria-label
-     data-cv                     link al CV del idioma activo        */
+  /* ---------- Idioma: /  = español, /en/ = inglés ----------
+     Cada URL trae el HTML completo en su idioma (lo genera tools/build-i18n.js), así Google
+     indexa las dos. El botón ES/EN cambia los textos en el momento y mueve la URL a la otra
+     versión sin recargar. Atributos:
+       data-en / data-es              innerHTML en cada idioma (si falta data-es, es el original)
+       data-en-placeholder, data-en-aria-label, data-en-alt, data-en-content (+ sus data-es-*)
+       data-cv                        link al CV del idioma activo        */
   const LANG_KEY = 'selectedLanguage';
-  const CV = { es: 'cv/JuanMelia-CV-es.pdf', en: 'cv/JuanMelia-CV-en.pdf' };
-  const ATTRS = [['en', null], ['enPlaceholder', 'placeholder'], ['enAriaLabel', 'aria-label']];
+  const CV = { es: '/cv/JuanMelia-CV-es.pdf', en: '/cv/JuanMelia-CV-en.pdf' };
+  const ATTRS = [['', null], ['Placeholder', 'placeholder'], ['AriaLabel', 'aria-label'], ['Alt', 'alt'], ['Content', 'content']];
+  const SEL = '[data-en], [data-en-placeholder], [data-en-aria-label], [data-en-alt], [data-en-content]';
+  const pageLang = document.documentElement.lang === 'en' ? 'en' : 'es';
   const originals = new WeakMap();
 
   function applyLang(lang) {
     document.documentElement.lang = lang;
-    $$('[data-en], [data-en-placeholder], [data-en-aria-label]').forEach(el => {
+    $$(SEL).forEach(el => {
       if (!originals.has(el)) {
         originals.set(el, {
-          en: el.innerHTML,
-          enPlaceholder: el.getAttribute('placeholder'),
-          enAriaLabel: el.getAttribute('aria-label'),
+          '': el.innerHTML,
+          Placeholder: el.getAttribute('placeholder'),
+          AriaLabel: el.getAttribute('aria-label'),
+          Alt: el.getAttribute('alt'),
+          Content: el.getAttribute('content'),
         });
       }
       const orig = originals.get(el);
       for (const [key, attr] of ATTRS) {
-        if (!(key in el.dataset)) continue;
-        const value = lang === 'en' ? el.dataset[key] : orig[key];
+        if (!(('en' + key) in el.dataset)) continue;
+        const own = lang === pageLang ? orig[key] : el.dataset[lang + key];
+        const value = own ?? orig[key];
         if (attr) el.setAttribute(attr, value ?? ''); else el.innerHTML = value;
       }
     });
     $$('[data-cv]').forEach(a => { a.href = CV[lang]; });
     $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    try { localStorage.setItem(LANG_KEY, lang); } catch {}
+    $$('input[name="lang"]').forEach(i => { i.value = lang; });
+    // La URL pasa a la versión del idioma (los links relativos del menú la siguen)
+    const alt = $(`link[rel="alternate"][hreflang="${lang}"]`);
+    if (alt && /(^|\.)bymeliadesign\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) {
+      try {
+        const path = new URL(alt.href).pathname;
+        if (path !== location.pathname) history.replaceState(history.state, '', path + location.search + location.hash);
+      } catch {}
+    }
   }
 
-  let lang = 'es';
-  try { lang = localStorage.getItem(LANG_KEY) || (navigator.language.startsWith('es') ? 'es' : 'en'); } catch {}
+  // Idioma inicial: el que la persona eligió antes; si nunca eligió, el de su navegador.
+  // A los buscadores no se les cambia: ven el idioma de cada URL.
+  const bot = /bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent);
+  let lang = pageLang;
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    lang = saved === 'es' || saved === 'en' ? saved
+         : bot ? pageLang : (navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en';
+  } catch {}
   applyLang(lang);
   // Cambio de idioma animado: los textos visibles se desvanecen con un leve blur,
   // se reemplazan y vuelven a aparecer escalonados.
@@ -64,7 +86,10 @@
       swapping = false;
     }, 180);
   }
-  $$('.lang button').forEach(b => b.addEventListener('click', () => switchLang(b.dataset.lang)));
+  $$('.lang button').forEach(b => b.addEventListener('click', () => {
+    try { localStorage.setItem(LANG_KEY, b.dataset.lang); } catch {}
+    switchLang(b.dataset.lang);
+  }));
   const t = (es, en) => (lang === 'en' ? en : es);
 
   /* ---------- Header y menú móvil ---------- */
@@ -99,13 +124,13 @@
     const endStill = () => {
       $$('picture source', hero).forEach(s => s.remove());
       still.removeAttribute('srcset');
-      still.src = `assets/hero/hero-end-${v}.webp`;
+      still.src = `/assets/hero/hero-end-${v}.webp`;
     };
 
     if (lite || reduceMotion) { endStill(); light(); }
     else {
       const av1 = intro.canPlayType('video/mp4; codecs="av01.0.08M.08"') === 'probably';
-      const src = part => `assets/hero/hero-${part}-${v}.${av1 ? 'av1' : 'h264'}.mp4`;
+      const src = part => `/assets/hero/hero-${part}-${v}.${av1 ? 'av1' : 'h264'}.mp4`;
 
       intro.src = src('intro');
       intro.play().catch(() => { endStill(); light(); });
@@ -227,7 +252,13 @@
 
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        if (e.agentInvoked && e.respondWith) e.respondWith(Promise.resolve('Some fields are missing or invalid: name (2+ chars), a valid email, subject (3+ chars) and message (10+ chars).'));
+        return;
+      }
+      let done;
+      if (e.agentInvoked && e.respondWith) e.respondWith(new Promise(r => { done = r; }));
       submit.disabled = true;
       say(t('Enviando…', 'Sending…'), '');
       try {
@@ -236,10 +267,12 @@
         if (!res.ok || body !== '1') throw new Error(body);
         form.reset();
         say(t('¡Gracias! Te respondo pronto.', 'Thanks! I’ll get back to you soon.'), 'ok');
+        done?.('Message sent. Juani will reply by email; the sender also gets an automatic confirmation.');
       } catch {
         // Sin PHP (p. ej. GitHub Pages) o error del servidor: ofrecer el mail directo.
         const d = new FormData(form);
         const href = `mailto:${email}?subject=${encodeURIComponent(d.get('subject') || 'Portfolio')}&body=${encodeURIComponent(`${d.get('message') || ''}\n\n— ${d.get('name') || ''}`)}`;
+        done?.('The message could not be sent from the site. Write to ' + email + ' instead.');
         say(t(`No se pudo enviar desde acá. <a href="${href}">Mandalo por mail</a>.`,
               `Couldn’t send from here. <a href="${href}">Send it by email</a>.`), 'err');
       } finally {
@@ -297,6 +330,53 @@
       if (e.key === 'ArrowRight') step(1);
     });
     lb.addEventListener('close', () => fig.replaceChildren());
+  }
+
+  /* ---------- WebMCP: herramientas para asistentes de IA dentro del navegador ----------
+     Solo lectura, más una que completa el formulario sin enviarlo (la persona aprieta Enviar).
+     Los datos salen de /data/sitio.json, la misma fuente del JSON-LD, llms.txt y el servidor MCP. */
+  const mc = document.modelContext || navigator.modelContext;
+  if (mc && typeof mc.registerTool === 'function') {
+    let data;
+    const load = async () => (data ??= await fetch('/data/sitio.json').then(r => r.json()));
+    const pick = (v, l) => (v && typeof v === 'object' && !Array.isArray(v) ? v[l] ?? v.es : v);
+    const out = obj => ({ content: [{ type: 'text', text: typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2) }] });
+    const langProp = { lang: { type: 'string', enum: ['es', 'en'], description: 'Answer language (default: the page language)' } };
+    const L = a => (a && (a.lang === 'es' || a.lang === 'en') ? a.lang : lang);
+    const tools = [
+      { name: 'get_profile', description: 'Who Juani Melia is: product designer and web developer in Buenos Aires, Argentina. Role, summary, services, skills, availability and profile links.',
+        inputSchema: { type: 'object', properties: langProp, additionalProperties: false },
+        annotations: { readOnlyHint: true },
+        execute: async a => { const d = await load(), p = d.person, l = L(a);
+          return out({ name: p.name, ...p[l], location: `${p.city}, ${p.country}`, email: p.email, cv: d.site + p.cv[l], profiles: p.sameAs, site: d.site + (l === 'en' ? '/en/' : '/') }); } },
+      { name: 'list_projects', description: 'List Juani Melia’s projects (web apps, client websites, UX/UI and industrial design) with type, year, description and link.',
+        inputSchema: { type: 'object', properties: { ...langProp, featured_only: { type: 'boolean', description: 'Only the featured case studies' } }, additionalProperties: false },
+        annotations: { readOnlyHint: true },
+        execute: async a => { const d = await load(), l = L(a);
+          return out(d.projects.filter(p => !(a && a.featured_only) || p.featured).map(p => ({
+            name: pick(p.name, l), type: pick(p.type, l), year: p.year, description: pick(p.description, l), url: p.url, ...(p.code ? { code: p.code } : {}) }))); } },
+      { name: 'get_contact_info', description: 'How to contact Juani Melia for a project or a job offer.',
+        inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+        annotations: { readOnlyHint: true },
+        execute: async () => { const d = await load();
+          return out({ email: d.person.email, contactForm: d.site + (lang === 'en' ? '/en/' : '/') + '#contact', linkedin: d.person.sameAs[0], timezone: d.person.timezone }); } },
+      { name: 'prepare_contact_message', description: 'Fill in the contact form on this page with a message for Juani Melia and scroll to it. It does NOT send it: the person reviews it and presses Send.',
+        inputSchema: { type: 'object', additionalProperties: false, required: ['name', 'email', 'message'], properties: {
+          name: { type: 'string', description: 'Sender name or company' }, email: { type: 'string', description: 'Sender email (where the reply goes)' },
+          subject: { type: 'string', description: 'Short subject' }, message: { type: 'string', description: 'The message (10+ characters)' } } },
+        execute: async a => { const f = $('#contact-form');
+          if (!f) return out('The contact form is on the homepage: ' + location.origin + (lang === 'en' ? '/en/' : '/') + '#contact');
+          for (const k of ['name', 'email', 'subject', 'message']) if (a && a[k] != null && f.elements[k]) f.elements[k].value = String(a[k]);
+          f.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+          return out('The form is filled in. Ask the person to review it and press Send.'); } },
+      { name: 'go_to_section', description: 'Scroll this page to a section so the person can see it.',
+        inputSchema: { type: 'object', additionalProperties: false, required: ['section'], properties: { section: { type: 'string', enum: ['work', 'about', 'contact'] } } },
+        execute: async a => { const sec = a && a.section;
+          const el = sec === 'about' ? $('.about-band, .about-hero') : document.getElementById(sec || '');
+          if (!el) { location.href = (lang === 'en' ? '/en/' : '/') + (sec === 'about' ? 'sobreMi' : '#' + sec); return out('Opening ' + sec + '.'); }
+          el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); return out('Scrolled to ' + sec + '.'); } },
+    ];
+    for (const tool of tools) { try { Promise.resolve(mc.registerTool(tool)).catch(() => {}); } catch {} }
   }
 
   /* Año del footer */
