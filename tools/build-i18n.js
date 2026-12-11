@@ -49,7 +49,7 @@ function graph(page, lang, title) {
     knowsAbout: L.knowsAbout, knowsLanguage: ['es', 'en'], sameAs: P.sameAs,
   };
   const business = {
-    '@type': 'ProfessionalService', '@id': S + '/#business',
+    '@type': ['Organization', 'ProfessionalService'], '@id': S + '/#business',
     name: 'Juani Melia — ' + (lang === 'en' ? 'Product design & web development' : 'Diseño de productos y desarrollo web'),
     url: home, logo: S + '/assets/img/favicon-192.png', image: S + '/assets/hero/og.jpg',
     description: L.summary + ' ' + L.availability, email: P.email,
