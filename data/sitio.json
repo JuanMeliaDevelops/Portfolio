@@ -62,6 +62,23 @@
       }
     },
     {
+      "id": "hogar-construcciones",
+      "featured": true,
+      "year": 2026,
+      "name": "HCSA · Hogar Construcciones",
+      "type": { "es": "Sitio para cliente", "en": "Client website" },
+      "url": "https://hc-sa.com.ar/",
+      "image": "/assets/img/shots/hcsa-desk.webp",
+      "tags": {
+        "es": ["Diseño web", "Desarrollo"],
+        "en": ["Web design", "Development"]
+      },
+      "description": {
+        "es": "Rediseño del sitio de una constructora con más de 25 años en obra pública y privada: portada con las obras en curso, portfolio por sector (viviendas, hospitales, edificios administrativos y escuelas) con ficha y fotos de cada obra, clientes y un formulario de contacto protegido contra spam.",
+        "en": "Redesign of the website for a construction company with 25+ years in public and private works: a homepage with works in progress, a portfolio by sector (housing, hospitals, office buildings and schools) with a sheet and photos for each project, clients and a spam-protected contact form."
+      }
+    },
+    {
       "id": "quintas-del-sol", "featured": true, "year": 2026,
       "name": "Quintas del Sol",
       "type": { "es": "Sitio para cliente", "en": "Client website" },
@@ -137,7 +154,6 @@
     { "id": "costube", "name": "Costube", "type": { "es": "UX/UI", "en": "UX/UI" }, "url": "https://www.figma.com/proto/eJztLEna0YfUboXNtRku6q/Costube?type=design&scaling=min-zoom&page-id=0%3A1&node-id=2-970&starting-point-node-id=2%3A970&hide-ui=1", "image": "/assets/img/work-costube.webp", "description": { "es": "App para cosplayers.", "en": "App for cosplayers." } },
     { "id": "semaforo", "name": { "es": "Semáforo para bicisendas", "en": "Bike-lane traffic light" }, "type": { "es": "Producto", "en": "Product" }, "url": "https://www.behance.net/gallery/208387365/Diseno-de-Semaforo-para-Bicisendas", "image": "/assets/img/work-semaforo.webp", "description": { "es": "Ergonomía, Universidad de Palermo.", "en": "Ergonomics, Universidad de Palermo." } },
     { "id": "diagnostico-buenos-aires", "name": "Diagnóstico Buenos Aires", "type": { "es": "Web", "en": "Web" }, "url": "https://juanmeliadevelops.github.io/diagnosticoBuenosAires/", "image": "/assets/img/shots/diagnostico-desk.webp", "description": { "es": "Sitio para un centro médico.", "en": "Website for a medical center." } },
-    { "id": "hogar-construcciones", "name": "Hogar Construcciones", "type": { "es": "Web", "en": "Web" }, "url": "https://hc-sa.com.ar/", "image": "/assets/img/shots/hcsa-desk.webp", "description": { "es": "Sitio para una constructora.", "en": "Website for a construction company." } },
     { "id": "suna-solutions", "name": "Suna Solutions", "type": { "es": "Web", "en": "Web" }, "url": "https://sunasolutions.com.ar/", "image": "/assets/img/work-suna.webp", "description": { "es": "Landing page.", "en": "Landing page." } },
     { "id": "colgate-everywhere", "name": "Colgate Everywhere", "type": { "es": "Publicidad", "en": "Advertising" }, "url": "https://www.behance.net/gallery/207870889/Colgate-Everywhere-by-Publicity-Crew", "image": "/assets/img/works-colgate.webp", "description": { "es": "Campaña publicitaria, Universidad de Palermo.", "en": "Ad campaign, Universidad de Palermo." } },
     { "id": "enchastre", "name": "Enchastre", "type": { "es": "Marketing", "en": "Marketing" }, "url": "https://www.behance.net/gallery/207870403/Enchastre-Comercializacion", "image": "/assets/img/works-enchastre.webp", "description": { "es": "Cerámicas de autor, Universidad de Palermo.", "en": "Handmade ceramics, Universidad de Palermo." } },

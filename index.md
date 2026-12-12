@@ -29,6 +29,12 @@ Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, 
 
 Link: https://coinverter.divadigitaldesign.com/ · Código: https://github.com/JuanMeliaDevelops/Coinverter
 
+### HCSA · Hogar Construcciones — Sitio para cliente · 2026
+
+Rediseño del sitio de una constructora con más de 25 años en obra pública y privada: portada con las obras en curso, portfolio por sector (viviendas, hospitales, edificios administrativos y escuelas) con ficha y fotos de cada obra, clientes y un formulario de contacto protegido contra spam.
+
+Link: https://hc-sa.com.ar/
+
 ### Quintas del Sol — Sitio para cliente · 2026
 
 Sitio para un barrio privado en Ezeiza: video aéreo de entrada, masterplan, amenities, modelos de casas llave en mano y un contacto que separa a quien quiere construir de quien quiere invertir.
@@ -71,7 +77,6 @@ Link: https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design
 - [Costube](https://www.figma.com/proto/eJztLEna0YfUboXNtRku6q/Costube?type=design&scaling=min-zoom&page-id=0%3A1&node-id=2-970&starting-point-node-id=2%3A970&hide-ui=1) — UX/UI: App para cosplayers.
 - [Semáforo para bicisendas](https://www.behance.net/gallery/208387365/Diseno-de-Semaforo-para-Bicisendas) — Producto: Ergonomía, Universidad de Palermo.
 - [Diagnóstico Buenos Aires](https://juanmeliadevelops.github.io/diagnosticoBuenosAires/) — Web: Sitio para un centro médico.
-- [Hogar Construcciones](https://hc-sa.com.ar/) — Web: Sitio para una constructora.
 - [Suna Solutions](https://sunasolutions.com.ar/) — Web: Landing page.
 - [Colgate Everywhere](https://www.behance.net/gallery/207870889/Colgate-Everywhere-by-Publicity-Crew) — Publicidad: Campaña publicitaria, Universidad de Palermo.
 - [Enchastre](https://www.behance.net/gallery/207870403/Enchastre-Comercializacion) — Marketing: Cerámicas de autor, Universidad de Palermo.
