@@ -93,6 +93,34 @@
   }));
   const t = (es, en) => (lang === 'en' ? en : es);
 
+  /* ---------- "Ver trabajos": baja animado hasta los trabajos ----------
+     Solo este botón; los links del menú siguen saltando directo. Curva suave de entrada y
+     salida, con la duración según la distancia; la rueda o un toque cortan la animación. */
+  $$('.hero a.btn[href="#work"]').forEach(btn => btn.addEventListener('click', e => {
+    const target = document.getElementById('work');
+    if (!target || reduceMotion) return;
+    e.preventDefault();
+    const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const from = scrollY, to = Math.max(0, target.getBoundingClientRect().top + scrollY - pad);
+    const dist = to - from, dur = Math.min(1300, Math.max(650, Math.abs(dist) * 0.55));
+    const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    let start = null, stop = false;
+    const cancel = () => { stop = true; };
+    ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, cancel, { once: true, passive: true }));
+    const step = now => {
+      if (stop) return;
+      start ??= now;
+      const t = Math.min(1, (now - start) / dur);
+      scrollTo(0, from + dist * ease(t));
+      if (t < 1) requestAnimationFrame(step);
+      else {
+        ['wheel', 'touchstart', 'keydown'].forEach(ev => removeEventListener(ev, cancel));
+        history.replaceState(history.state, '', '#work');
+      }
+    };
+    requestAnimationFrame(step);
+  }));
+
   /* ---------- Header y menú móvil ---------- */
   const header = $('.header');
   const onScroll = () => header?.classList.toggle('is-scrolled', scrollY > 24);
