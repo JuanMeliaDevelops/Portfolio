@@ -17,51 +17,67 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://bymeliadesign.com/sobreMi</loc>
+    <loc>https://bymeliadesign.com/about</loc>
     <lastmod>2026-12-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/sobreMi"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/sobreMi"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/sobreMi"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/about"/>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bymeliadesign.com/en/sobreMi</loc>
+    <loc>https://bymeliadesign.com/en/about</loc>
     <lastmod>2026-12-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/sobreMi"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/sobreMi"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/sobreMi"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/about"/>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bymeliadesign.com/terminos</loc>
+    <loc>https://bymeliadesign.com/contact</loc>
     <lastmod>2026-12-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/terminos"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/terminos"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/terminos"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/contact"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bymeliadesign.com/en/contact</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/contact"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bymeliadesign.com/terms</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/terms"/>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://bymeliadesign.com/en/terminos</loc>
+    <loc>https://bymeliadesign.com/en/terms</loc>
     <lastmod>2026-12-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/terminos"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/terminos"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/terminos"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/terms"/>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://bymeliadesign.com/privacidad</loc>
+    <loc>https://bymeliadesign.com/privacy</loc>
     <lastmod>2026-12-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/privacidad"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/privacidad"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/privacidad"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/privacy"/>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://bymeliadesign.com/en/privacidad</loc>
+    <loc>https://bymeliadesign.com/en/privacy</loc>
     <lastmod>2026-12-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/privacidad"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/privacidad"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/privacidad"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/privacy"/>
     <priority>0.3</priority>
   </url>
 </urlset>

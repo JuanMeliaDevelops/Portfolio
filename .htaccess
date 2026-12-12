@@ -23,7 +23,7 @@ RewriteRule ^en/index/?$ /en/ [R=301,L]
 RewriteCond %{THE_REQUEST} \s/([^.]+)\.html\s [NC]
 RewriteRule ^(.*)\.html$ /$1 [R=301,L]
 
-# Permitir URLs limpias sin la extensión .html (también /en/sobreMi, /en/terminos...)
+# Permitir URLs limpias sin la extensión .html (también /en/about, /en/terms...)
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+?)/?$ $1.html [L]
 

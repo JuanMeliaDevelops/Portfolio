@@ -4,8 +4,8 @@
  *
  *   node tools/build-i18n.js
  *
- * Se editan SOLO las páginas en español de la raíz (index.html, sobreMi.html, terminos.html,
- * privacidad.html) y data/sitio.json. Los textos en inglés viven en los atributos data-en*.
+ * Se editan SOLO las páginas en español de la raíz (index.html, about.html, contact.html,
+ * terms.html, privacy.html) y data/sitio.json. Los textos en inglés viven en los atributos data-en*.
  * El script:
  *   - inserta el JSON-LD de cada página entre <!-- jsonld:start --> y <!-- jsonld:end -->
  *     (reescribe las páginas en español; correrlo dos veces no cambia nada),
@@ -22,9 +22,10 @@ const P = data.person;
 
 const PAGES = [
   { file: 'index.html',      es: '/',           en: '/en/',           kind: 'home' },
-  { file: 'sobreMi.html',    es: '/sobreMi',    en: '/en/sobreMi',    kind: 'about', crumb: { es: 'Sobre mí', en: 'About me' } },
-  { file: 'terminos.html',   es: '/terminos',   en: '/en/terminos',   kind: 'legal', crumb: { es: 'Términos de uso', en: 'Terms of use' } },
-  { file: 'privacidad.html', es: '/privacidad', en: '/en/privacidad', kind: 'legal', crumb: { es: 'Política de privacidad', en: 'Privacy policy' } },
+  { file: 'about.html',   es: '/about',   en: '/en/about',   kind: 'about',   crumb: { es: 'Sobre mí', en: 'About me' } },
+  { file: 'contact.html', es: '/contact', en: '/en/contact', kind: 'contact', crumb: { es: 'Contacto', en: 'Contact' } },
+  { file: 'terms.html',   es: '/terms',   en: '/en/terms',   kind: 'legal',   crumb: { es: 'Términos de uso', en: 'Terms of use' } },
+  { file: 'privacy.html', es: '/privacy', en: '/en/privacy', kind: 'legal',   crumb: { es: 'Política de privacidad', en: 'Privacy policy' } },
 ];
 
 const pick = (v, l) => (v && typeof v === 'object' && !Array.isArray(v) ? v[l] ?? v.es : v);
@@ -59,7 +60,7 @@ function graph(page, lang, title) {
     knowsLanguage: ['es', 'en'], sameAs: P.sameAs,
     contactPoint: {
       '@type': 'ContactPoint', contactType: lang === 'en' ? 'Projects and job offers' : 'Proyectos y propuestas de trabajo',
-      email: P.email, url: home + '#contact', availableLanguage: ['Spanish', 'English'],
+      email: P.email, url: home + 'contact', availableLanguage: ['Spanish', 'English'],
     },
     hasOfferCatalog: {
       '@type': 'OfferCatalog', name: lang === 'en' ? 'Services' : 'Servicios',
@@ -71,13 +72,14 @@ function graph(page, lang, title) {
     inLanguage: ['es', 'en'], author: { '@id': S + '/#person' }, publisher: { '@id': S + '/#person' },
   };
   const webpage = {
-    '@type': page.kind === 'about' ? 'ProfilePage' : 'WebPage', '@id': url + '#webpage', url, name: title,
+    '@type': { about: 'ProfilePage', contact: 'ContactPage' }[page.kind] ?? 'WebPage', '@id': url + '#webpage', url, name: title,
     inLanguage: lang, isPartOf: { '@id': S + '/#website' },
     about: { '@id': S + '/#person' },
     primaryImageOfPage: { '@type': 'ImageObject', url: S + '/assets/hero/og.jpg', width: 1200, height: 630 },
   };
   const nodes = [person, business, website, webpage];
   if (page.kind === 'about') webpage.mainEntity = { '@id': S + '/#person' };
+  if (page.kind === 'contact') webpage.mainEntity = { '@id': S + '/#business' };
   if (page.kind === 'home') {
     webpage.mainEntity = { '@id': S + '/#work' };
     nodes.push({
@@ -219,9 +221,9 @@ function markdown(lang) {
   }
   lines.push(`## ${T.more}`, '');
   for (const p of data.projects.filter(p => !p.featured)) lines.push(`- [${pick(p.name, lang)}](${p.url}) — ${pick(p.type, lang)}: ${pick(p.description, lang)}`);
-  lines.push('', `## ${T.about}`, '', T.aboutTxt, '', `[${T.more2}](${S + pre}/sobreMi)`, '',
-    `## ${T.contact}`, '', `${T.contactTxt} ${home}#contact`, '',
-    `## ${T.pages}`, '', `- [${T.terms}](${S + pre}/terminos)`, `- [${T.privacy}](${S + pre}/privacidad)`, `- [llms.txt](${S}/llms.txt)`, '');
+  lines.push('', `## ${T.about}`, '', T.aboutTxt, '', `[${T.more2}](${S + pre}/about)`, '',
+    `## ${T.contact}`, '', `${T.contactTxt} ${home}#contact (${S + pre}/contact)`, '',
+    `## ${T.pages}`, '', `- [${T.terms}](${S + pre}/terms)`, `- [${T.privacy}](${S + pre}/privacy)`, `- [llms.txt](${S}/llms.txt)`, '');
   return lines.join('\n');
 }
 console.log('Agentes y buscadores:');
@@ -238,8 +240,8 @@ write('llms.txt', [
   `- [Home (English)](${S}/en/): intro, selected work and contact form`,
   `- [Home (Spanish)](${S}/): same content in Spanish`,
   `- [Home as Markdown](${S}/en/index.md): compact version for agents (Spanish: ${S}/index.md)`,
-  `- [About](${S}/en/sobreMi): who ${P.name} is, studies and interests`,
-  `- [Contact](${S}/en/#contact): contact form; or email ${P.email}`,
+  `- [About](${S}/en/about): who ${P.name} is, studies and interests`,
+  `- [Contact](${S}/en/contact): email, profiles and a link to the contact form (${S}/en/#contact)`,
   `- [CV (PDF)](${S}${P.cv.en}): résumé in English (Spanish: ${S}${P.cv.es})`, '',
   '## Featured work', '',
   ...data.projects.filter(p => p.featured).map(p => `- [${pick(p.name, 'en')}](${p.url}): ${pick(p.type, 'en')}. ${pick(p.description, 'en')}`), '',
@@ -249,7 +251,7 @@ write('llms.txt', [
   `- [Structured data (JSON)](${S}/data/sitio.json): profile and every project, in Spanish and English`,
   `- [MCP server](${S}/mcp): Streamable HTTP, read-only tools get_profile, list_projects, get_contact_info (card: ${S}/.well-known/mcp/server-card.json)`, '',
   '## Optional', '',
-  `- [Terms of use](${S}/en/terminos)`, `- [Privacy policy](${S}/en/privacidad)`, `- [Sitemap](${S}/sitemap.xml)`, '',
+  `- [Terms of use](${S}/en/terms)`, `- [Privacy policy](${S}/en/privacy)`, `- [Sitemap](${S}/sitemap.xml)`, '',
 ].join('\n'));
 
 /* ---------- robots.txt ---------- */
@@ -273,7 +275,7 @@ const urls = PAGES.flatMap(p => ['es', 'en'].map(l => [
   `    <xhtml:link rel="alternate" hreflang="es" href="${S + p.es}"/>`,
   `    <xhtml:link rel="alternate" hreflang="en" href="${S + p.en}"/>`,
   `    <xhtml:link rel="alternate" hreflang="x-default" href="${S + p.es}"/>`,
-  `    <priority>${p.kind === 'home' ? '1.0' : p.kind === 'about' ? '0.8' : '0.3'}</priority>`,
+  `    <priority>${p.kind === 'home' ? '1.0' : p.kind === 'about' ? '0.8' : p.kind === 'contact' ? '0.6' : '0.3'}</priority>`,
   '  </url>',
 ].join('\n')));
 write('sitemap.xml', [

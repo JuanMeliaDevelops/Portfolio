@@ -81,14 +81,14 @@ Link: https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design
 
 Estudiante de Diseño de Productos en la Universidad de Palermo, freelance web. Fuera del trabajo: música, arte visual, deportes, videojuegos y naturaleza.
 
-[Más sobre mí](https://bymeliadesign.com/sobreMi)
+[Más sobre mí](https://bymeliadesign.com/about)
 
 ## Contacto
 
-Escribile a contact@bymeliadesign.com o usá el formulario en https://bymeliadesign.com/#contact
+Escribile a contact@bymeliadesign.com o usá el formulario en https://bymeliadesign.com/#contact (https://bymeliadesign.com/contact)
 
 ## Páginas
 
-- [Términos de uso](https://bymeliadesign.com/terminos)
-- [Política de privacidad](https://bymeliadesign.com/privacidad)
+- [Términos de uso](https://bymeliadesign.com/terms)
+- [Política de privacidad](https://bymeliadesign.com/privacy)
 - [llms.txt](https://bymeliadesign.com/llms.txt)

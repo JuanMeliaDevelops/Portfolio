@@ -4,7 +4,9 @@ Sitio estático (HTML + CSS + JS, sin dependencias). Abrí `index.html` o serví
 
 ```
 index.html      Inicio: hero 3D, trabajos, contacto
-sobreMi.html    Bio + galería con lightbox
+about.html      Bio + galería con lightbox
+contact.html    Contacto: mail, perfiles y link al formulario
+terms.html, privacy.html  Términos y privacidad
 css/styles.css  Todo el estilo (tokens en :root)
 js/main.js      Idioma ES/EN, menú, filtros, hero, formulario, lightbox
 correo.php      Envío del formulario (requiere hosting con PHP)

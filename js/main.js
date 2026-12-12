@@ -103,7 +103,7 @@
         inputSchema: { type: 'object', additionalProperties: false, required: ['section'], properties: { section: { type: 'string', enum: ['work', 'about', 'contact'] } } },
         execute: async a => { const sec = a && a.section;
           const el = sec === 'about' ? $('.about-band, .about-hero') : document.getElementById(sec || '');
-          if (!el) { location.href = (lang === 'en' ? '/en/' : '/') + (sec === 'about' ? 'sobreMi' : '#' + sec); return out('Opening ' + sec + '.'); }
+          if (!el) { location.href = (lang === 'en' ? '/en/' : '/') + (sec === 'about' ? 'about' : '#' + sec); return out('Opening ' + sec + '.'); }
           el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); return out('Scrolled to ' + sec + '.'); } },
     ];
     for (const tool of tools) { try { Promise.resolve(mc.registerTool(tool)).catch(() => {}); } catch {} }
