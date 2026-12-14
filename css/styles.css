@@ -402,6 +402,9 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
 .clip-label { display: flex; gap: 8px; align-items: baseline; font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; }
 .clip-label b { font-weight: 400; }
 .clip-label i { font-style: normal; color: var(--ink-3); }
+/* Par de videos que llenan el ancho de la columna (CLEANUNIT_1): las miniaturas corren solas */
+.clips--pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; max-width: 540px; }
+.clips--pair .clip-thumb { height: auto; width: 100%; background: #0b0b0c; }
 .clip:focus-visible .clip-thumb, .clip-pill:focus-visible, .clip-close:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* Video vertical en loop dentro del escenario, al lado de la lámina */
