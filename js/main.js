@@ -93,16 +93,16 @@
   }));
   const t = (es, en) => (lang === 'en' ? en : es);
 
-  /* ---------- "Ver trabajos": baja animado hasta los trabajos ----------
-     Solo este botón; los links del menú siguen saltando directo. Curva suave de entrada y
-     salida, con la duración según la distancia; la rueda o un toque cortan la animación. */
-  $$('.hero a.btn[href="#work"]').forEach(btn => btn.addEventListener('click', e => {
-    const target = document.getElementById('work');
+  /* ---------- Bajada animada: "Ver trabajos" y "Contacto" en el home ----------
+     Curva suave de entrada y salida, con la duración según la distancia; la rueda o un toque
+     cortan la animación. El resto de los links de secciones sigue saltando directo. */
+  const smoothTo = (e, id) => {
+    const target = document.getElementById(id);
     if (!target || reduceMotion) return;
     e.preventDefault();
     const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-    const from = scrollY, to = Math.max(0, target.getBoundingClientRect().top + scrollY - pad);
-    const dist = to - from, dur = Math.min(1300, Math.max(650, Math.abs(dist) * 0.55));
+    const from = scrollY, to = Math.max(0, Math.min(target.getBoundingClientRect().top + scrollY - pad, document.documentElement.scrollHeight - innerHeight));
+    const dist = to - from, dur = Math.min(1700, Math.max(650, Math.abs(dist) * 0.55));
     const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     let start = null, stop = false;
     const cancel = () => { stop = true; };
@@ -115,11 +115,13 @@
       if (t < 1) requestAnimationFrame(step);
       else {
         ['wheel', 'touchstart', 'keydown'].forEach(ev => removeEventListener(ev, cancel));
-        history.replaceState(history.state, '', '#work');
+        history.replaceState(history.state, '', '#' + id);
       }
     };
     requestAnimationFrame(step);
-  }));
+  };
+  $$('.hero a.btn[href="#work"]').forEach(a => a.addEventListener('click', e => smoothTo(e, 'work')));
+  $$('a[href="#contact"]').forEach(a => a.addEventListener('click', e => smoothTo(e, 'contact')));
 
   /* ---------- Header y menú móvil ---------- */
   const header = $('.header');
