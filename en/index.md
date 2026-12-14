@@ -37,9 +37,9 @@ Link: https://balance.divadigitaldesign.com/
 
 ### CLEANUNIT_1 — Product · Concept
 
-A gel dispenser for creative studios, designed in the language of Teenage Engineering: three swappable gel capsules, a control panel with an LED display, a wheel to eject the capsules and a microfiber mat to clean your gear.
+A gel dispenser for creative studios, designed in the language of Teenage Engineering: three swappable capsules, a control panel with an LED display, a wheel to eject them and a microfiber mat. It has its own website: a scroll-driven tour of the product, KeyShot renders and a display you can play with, sound included.
 
-Link: https://www.behance.net/gallery/219585231/CLEANUNIT_1-Teenage-Engineering
+Link: https://cleanunit.bymeliadesign.com/
 
 ### Solariega — Client website
 

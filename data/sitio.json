@@ -124,23 +124,23 @@
         "es": "Producto · Concepto",
         "en": "Product · Concept"
       },
-      "url": "https://www.behance.net/gallery/219585231/CLEANUNIT_1-Teenage-Engineering",
-      "image": "/assets/img/work-cleanunit.webp",
+      "url": "https://cleanunit.bymeliadesign.com/",
+      "image": "/assets/img/shots/cleanunit-desk.webp",
       "tags": {
         "es": [
           "Diseño industrial",
-          "Concepto",
-          "Modelado 3D"
+          "Render 3D",
+          "Sitio interactivo"
         ],
         "en": [
           "Industrial design",
-          "Concept",
-          "3D modeling"
+          "3D render",
+          "Interactive site"
         ]
       },
       "description": {
-        "es": "Dispensador de gel para estudios creativos, diseñado con el lenguaje de Teenage Engineering: tres cápsulas de gel intercambiables, panel de control con display LED, rueda para expulsar las cápsulas y base de microfibra para limpiar el equipo.",
-        "en": "A gel dispenser for creative studios, designed in the language of Teenage Engineering: three swappable gel capsules, a control panel with an LED display, a wheel to eject the capsules and a microfiber mat to clean your gear."
+        "es": "Dispensador de gel para estudios creativos, diseñado con el lenguaje de Teenage Engineering: tres cápsulas intercambiables, panel con display LED, rueda para expulsarlas y base de microfibra. Lo presento con un sitio propio: un recorrido por el producto que avanza con el scroll, renders de KeyShot y un display que se puede tocar, con sonido.",
+        "en": "A gel dispenser for creative studios, designed in the language of Teenage Engineering: three swappable capsules, a control panel with an LED display, a wheel to eject them and a microfiber mat. It has its own website: a scroll-driven tour of the product, KeyShot renders and a display you can play with, sound included."
       }
     },
     {
