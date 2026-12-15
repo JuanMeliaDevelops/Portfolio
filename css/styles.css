@@ -608,19 +608,25 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
 .legal code { font-family: var(--mono); font-size: .85em; background: color-mix(in srgb, var(--ink) 7%, transparent); padding: 1px 5px; border-radius: 4px; }
 
 /* ---------- Redes en la barra ---------- */
-/* Escritorio: íconos chicos y grises después de Contacto, separados por una línea fina.
+/* Escritorio: íconos chicos y grises a mitad de camino entre el menú y el selector de idioma
+   (la barra pasa a grilla 1fr · auto · 1fr para que el menú quede centrado).
    Celular: van al final del menú desplegable, en una fila de círculos. */
-.nav-social { display: flex; align-items: center; gap: 14px; padding-left: 22px; margin-left: -4px; border-left: 1px solid var(--line); }
-.nav .nav-social a { display: grid; place-items: center; color: var(--ink-3); }
-.nav .nav-social a:hover { color: var(--ink); }
+.nav-social { display: flex; align-items: center; gap: 14px; }
+.nav-social a { display: grid; place-items: center; color: var(--ink-3); transition: color .2s; }
+.nav-social a:hover { color: var(--ink); }
 .nav-social svg { width: 16px; height: 16px; }
+.nav-social--menu { display: none; }
 @media (min-width: 821px) {
-  body:has(.hero) .header:not(.is-scrolled) .nav-social { border-left-color: rgba(246,242,236,.3); }
-  body:has(.hero) .header:not(.is-scrolled) .nav .nav-social a { color: rgba(246,242,236,.7); }
-  body:has(.hero) .header:not(.is-scrolled) .nav .nav-social a:hover { color: #fff; }
+  .header .wrap { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .brand { justify-self: start; }
+  .nav-tools { justify-self: stretch; }
+  .nav-social--bar { margin: 0 auto; }
+  body:has(.hero) .header:not(.is-scrolled) .nav-social a { color: rgba(246,242,236,.7); }
+  body:has(.hero) .header:not(.is-scrolled) .nav-social a:hover { color: #fff; }
 }
 @media (max-width: 820px) {
-  .nav-social { border-left: 0; padding: 20px 0 0; margin: 0; gap: 10px; }
+  .nav-social--bar { display: none; }
+  .nav-social--menu { display: flex; padding-top: 20px; gap: 10px; }
   .nav .nav-social a { width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; color: var(--ink-2); font-size: 0; }
   .nav-social svg { width: 18px; height: 18px; }
 }
