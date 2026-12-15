@@ -1,51 +1,27 @@
 # Juani Melia — Product designer and web developer
 
-> Product Design student at Universidad de Palermo and freelance web designer. Designs objects, interfaces and websites, and builds them too. Available for work and open to job offers (2026).
+> Product designer from Universidad de Palermo, finishing a Bachelor’s in Design, and freelance web designer with Diva Digital Design. Designs objects, interfaces and websites, and builds them too. Available for work and open to job offers (2026).
 
 - Site: https://bymeliadesign.com/en/ (Español: https://bymeliadesign.com/)
 - Email: contact@bymeliadesign.com
 - Based in: Buenos Aires, Argentina (America/Argentina/Buenos_Aires (GMT-3))
 - CV: https://bymeliadesign.com/cv/JuanMelia-CV-en.pdf
-- Profiles: https://www.linkedin.com/in/juan-melia-592549206/ · https://github.com/JuanMeliaDevelops · https://www.behance.net/meliadesigns
+- Profiles: https://www.linkedin.com/in/juanmelia/ · https://github.com/JuanMeliaDevelops · https://www.behance.net/meliadesigns
 
 ## Services
 
 - Website design and development
 - Web apps and digital products
 - UX/UI design
-- Industrial design and 3D modeling
+- Product design, 3D rendering and prototyping
 
 ## Featured work
-
-### Quintas del Sol — Client website · 2026
-
-Website for a gated community in Ezeiza: an aerial video up front, the masterplan, amenities, turnkey house models and a contact form that splits those who want to build from those who want to invest.
-
-Link: https://quintasdelsol.com/
-
-### HCSA · Hogar Construcciones — Client website · 2026
-
-Redesign of the website for a construction company with 25+ years in public and private works: a homepage with works in progress, a portfolio by sector (housing, hospitals, office buildings and schools) with a sheet and photos for each project, clients and a spam-protected contact form.
-
-Link: https://hc-sa.com.ar/
-
-### Balance — Web app · 2026
-
-Personal-finance web app: fixed expenses, bills and income in any currency, each account with its own budget and no conversions. Product design, UI and full development.
-
-Link: https://balance.divadigitaldesign.com/
 
 ### CLEANUNIT_1 — Product · Concept
 
 A gel dispenser for creative studios, designed in the language of Teenage Engineering: three swappable capsules, a control panel with an LED display, a wheel to eject them and a microfiber mat. It has its own website: a scroll-driven tour of the product, KeyShot renders and a display you can play with, sound included.
 
 Link: https://cleanunit.bymeliadesign.com/
-
-### Solariega — Client website
-
-Website for a senior-care and rehabilitation institute in Canning: a warm, editorial look with clear paths to request information or book a visit.
-
-Link: https://www.solariega.com.ar/
 
 ### C03 coat rack — Product · Universidad de Palermo
 
@@ -59,9 +35,33 @@ Redesign of the ATM bank-deposit flow, grounded in ergonomics: hierarchy, touch 
 
 Link: https://www.behance.net/gallery/219725699/Rediseno-interfaz-Cajero-Banelco-depositos
 
+### Coinverter — Web app · 2026
+
+Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. A full redesign of my first JavaScript project.
+
+Link: https://coinverter.divadigitaldesign.com/ · Code: https://github.com/JuanMeliaDevelops/Coinverter
+
+### Quintas del Sol — Client website · 2026
+
+Website for a gated community in Ezeiza: an aerial video up front, the masterplan, amenities, turnkey house models and a contact form that splits those who want to build from those who want to invest.
+
+Link: https://quintasdelsol.com/
+
+### HCSA · Hogar Construcciones — Client website · 2026
+
+Redesign of the website for a construction company with 25+ years in public and private works: a homepage with works in progress, a portfolio by sector (housing, hospitals, office buildings and schools) with a sheet and photos for each project, clients and a spam-protected contact form.
+
+Link: https://hc-sa.com.ar/
+
+### Solariega — Client website
+
+Website for a senior-care and rehabilitation institute in Canning: a warm, editorial look with clear paths to request information or book a visit.
+
+Link: https://www.solariega.com.ar/
+
 ## More projects
 
-- [Coinverter](https://coinverter.divadigitaldesign.com/) — Web app: Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. A full redesign of his first JavaScript project.
+- [Balance](https://balance.divadigitaldesign.com/) — Web app: Personal-finance web app: fixed expenses, bills and income in any currency, each account with its own budget and no conversions. Product design, UI and full development.
 - [Dune Chair](https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design) — Product · Concept: Concept chairs for the Fremen and Harkonnen of Dune: two cultures, two materials, two ways of sitting. AI as an exploration tool, with the focus on form and visual narrative.
 - [Arcor ready-made sauces](https://www.behance.net/gallery/227927715/Rediseno-Salsa-Arcor-Packaging) — Packaging: Packaging redesign.
 - [Costube](https://www.figma.com/proto/eJztLEna0YfUboXNtRku6q/Costube?type=design&scaling=min-zoom&page-id=0%3A1&node-id=2-970&starting-point-node-id=2%3A970&hide-ui=1) — UX/UI: App for cosplayers.
@@ -71,7 +71,7 @@ Link: https://www.behance.net/gallery/219725699/Rediseno-interfaz-Cajero-Banelco
 
 ## About
 
-Product Design student at Universidad de Palermo, freelance web designer. Outside of work: music, visual art, sports, video games and nature.
+Product designer from Universidad de Palermo, freelance web designer with Diva Digital Design. Outside of work: music, visual art, sports, video games and nature.
 
 [More about me](https://bymeliadesign.com/en/about)
 

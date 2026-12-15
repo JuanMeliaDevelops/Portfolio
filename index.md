@@ -1,51 +1,27 @@
-# Juani Melia — Diseñador de productos y desarrollador web
+# Juani Melia — Diseñador de producto y desarrollador web
 
-> Estudiante de Diseño de Productos en la Universidad de Palermo y freelance web. Diseña objetos, interfaces y sitios web, y también los desarrolla. Disponible para trabajar y abierto a propuestas laborales (2026).
+> Diseñador de producto de la Universidad de Palermo, terminando la Licenciatura en Diseño, y freelance web con Diva Digital Design. Diseña objetos, interfaces y sitios web, y también los desarrolla. Disponible para trabajar y abierto a propuestas laborales (2026).
 
 - Sitio: https://bymeliadesign.com/ (English: https://bymeliadesign.com/en/)
 - Email: contact@bymeliadesign.com
 - Base: Buenos Aires, Argentina (America/Argentina/Buenos_Aires (GMT-3))
 - CV: https://bymeliadesign.com/cv/JuanMelia-CV-es.pdf
-- Perfiles: https://www.linkedin.com/in/juan-melia-592549206/ · https://github.com/JuanMeliaDevelops · https://www.behance.net/meliadesigns
+- Perfiles: https://www.linkedin.com/in/juanmelia/ · https://github.com/JuanMeliaDevelops · https://www.behance.net/meliadesigns
 
 ## Servicios
 
 - Diseño y desarrollo de sitios web
 - Apps web y productos digitales
 - Diseño UX/UI
-- Diseño industrial y modelado 3D
+- Diseño de producto, render 3D y prototipado
 
 ## Trabajos destacados
-
-### Quintas del Sol — Sitio para cliente · 2026
-
-Sitio para un barrio privado en Ezeiza: video aéreo de entrada, masterplan, amenities, modelos de casas llave en mano y un contacto que separa a quien quiere construir de quien quiere invertir.
-
-Link: https://quintasdelsol.com/
-
-### HCSA · Hogar Construcciones — Sitio para cliente · 2026
-
-Rediseño del sitio de una constructora con más de 25 años en obra pública y privada: portada con las obras en curso, portfolio por sector (viviendas, hospitales, edificios administrativos y escuelas) con ficha y fotos de cada obra, clientes y un formulario de contacto protegido contra spam.
-
-Link: https://hc-sa.com.ar/
-
-### Balance — App web · 2026
-
-App web de finanzas personales: gastos fijos, facturas e ingresos en cualquier moneda, cada cuenta con su propio presupuesto y sin conversiones. Diseño de producto, UI y desarrollo completo.
-
-Link: https://balance.divadigitaldesign.com/
 
 ### CLEANUNIT_1 — Producto · Concepto
 
 Dispensador de gel para estudios creativos, diseñado con el lenguaje de Teenage Engineering: tres cápsulas intercambiables, panel con display LED, rueda para expulsarlas y base de microfibra. Lo presento con un sitio propio: un recorrido por el producto que avanza con el scroll, renders de KeyShot y un display que se puede tocar, con sonido.
 
 Link: https://cleanunit.bymeliadesign.com/
-
-### Solariega — Sitio para cliente
-
-Sitio para un instituto geriátrico y de rehabilitación en Canning: estética editorial y cálida, con caminos claros para pedir información o agendar una visita.
-
-Link: https://www.solariega.com.ar/
 
 ### Perchero C03 — Producto · Universidad de Palermo
 
@@ -59,9 +35,33 @@ Rediseño del flujo de depósito del cajero desde la ergonomía: jerarquía, ár
 
 Link: https://www.behance.net/gallery/219725699/Rediseno-interfaz-Cajero-Banelco-depositos
 
+### Coinverter — App web · 2026
+
+Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, blue, MEP, CCL, tarjeta y cripto), otras monedas e historial guardado. Rediseño completo de mi primer proyecto en JavaScript.
+
+Link: https://coinverter.divadigitaldesign.com/ · Código: https://github.com/JuanMeliaDevelops/Coinverter
+
+### Quintas del Sol — Sitio para cliente · 2026
+
+Sitio para un barrio privado en Ezeiza: video aéreo de entrada, masterplan, amenities, modelos de casas llave en mano y un contacto que separa a quien quiere construir de quien quiere invertir.
+
+Link: https://quintasdelsol.com/
+
+### HCSA · Hogar Construcciones — Sitio para cliente · 2026
+
+Rediseño del sitio de una constructora con más de 25 años en obra pública y privada: portada con las obras en curso, portfolio por sector (viviendas, hospitales, edificios administrativos y escuelas) con ficha y fotos de cada obra, clientes y un formulario de contacto protegido contra spam.
+
+Link: https://hc-sa.com.ar/
+
+### Solariega — Sitio para cliente
+
+Sitio para un instituto geriátrico y de rehabilitación en Canning: estética editorial y cálida, con caminos claros para pedir información o agendar una visita.
+
+Link: https://www.solariega.com.ar/
+
 ## Más proyectos
 
-- [Coinverter](https://coinverter.divadigitaldesign.com/) — App web: Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, blue, MEP, CCL, tarjeta y cripto), otras monedas e historial guardado. Rediseño completo de su primer proyecto en JavaScript.
+- [Balance](https://balance.divadigitaldesign.com/) — App web: App web de finanzas personales: gastos fijos, facturas e ingresos en cualquier moneda, cada cuenta con su propio presupuesto y sin conversiones. Diseño de producto, UI y desarrollo completo.
 - [Dune Chair](https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design) — Producto · Concepto: Sillas conceptuales para los Fremen y los Harkonnen de Dune: dos culturas, dos materialidades, dos formas de sentarse. IA como herramienta de exploración, con foco en la forma y la narrativa visual.
 - [Salsas Listas Arcor](https://www.behance.net/gallery/227927715/Rediseno-Salsa-Arcor-Packaging) — Packaging: Rediseño de packaging.
 - [Costube](https://www.figma.com/proto/eJztLEna0YfUboXNtRku6q/Costube?type=design&scaling=min-zoom&page-id=0%3A1&node-id=2-970&starting-point-node-id=2%3A970&hide-ui=1) — UX/UI: App para cosplayers.
@@ -71,7 +71,7 @@ Link: https://www.behance.net/gallery/219725699/Rediseno-interfaz-Cajero-Banelco
 
 ## Sobre mí
 
-Estudiante de Diseño de Productos en la Universidad de Palermo, freelance web. Fuera del trabajo: música, arte visual, deportes, videojuegos y naturaleza.
+Diseñador de producto de la Universidad de Palermo, freelance web con Diva Digital Design. Fuera del trabajo: música, arte visual, deportes, videojuegos y naturaleza.
 
 [Más sobre mí](https://bymeliadesign.com/about)
 
