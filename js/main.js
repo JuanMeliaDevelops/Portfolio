@@ -267,6 +267,31 @@
     }
   }
 
+  /* Pantalla espejo: copia un <video> de la página dentro de un cuadrilátero en perspectiva
+     (la pantalla del cajero del mockup). Un solo video para las dos vistas. Sin video (reducir
+     movimiento, ahorro de datos) el canvas queda vacío y se ve la imagen fija de abajo. */
+  $$('canvas[data-mirror]').forEach(cv => {
+    const fig = cv.parentElement, v = $(cv.dataset.mirror);
+    if (!v || !cv.getContext) return;
+    const ctx = cv.getContext('2d');
+    const [qw, qh] = cv.dataset.quadSize.split(',').map(Number);
+    const quad = cv.dataset.quad.split(' ').map(p => p.split(',').map(Number)); // arriba izq, arriba der, abajo izq, abajo der
+    const adj = m => [m[4]*m[8]-m[5]*m[7], m[2]*m[7]-m[1]*m[8], m[1]*m[5]-m[2]*m[4], m[5]*m[6]-m[3]*m[8], m[0]*m[8]-m[2]*m[6], m[2]*m[3]-m[0]*m[5], m[3]*m[7]-m[4]*m[6], m[1]*m[6]-m[0]*m[7], m[0]*m[4]-m[1]*m[3]];
+    const mul = (a, b) => { const c = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) c[3*i+j] = a[3*i]*b[j] + a[3*i+1]*b[3+j] + a[3*i+2]*b[6+j]; return c; };
+    const basis = p => { const m = [p[0][0], p[1][0], p[2][0], p[0][1], p[1][1], p[2][1], 1, 1, 1]; const a = adj(m), x = p[3][0], y = p[3][1];
+      const v3 = [a[0]*x + a[1]*y + a[2], a[3]*x + a[4]*y + a[5], a[6]*x + a[7]*y + a[8]]; return mul(m, [v3[0], 0, 0, 0, v3[1], 0, 0, 0, v3[2]]); };
+    const place = () => {
+      const sx = fig.clientWidth / qw, sy = fig.clientHeight / qh, w = cv.offsetWidth, h = cv.offsetHeight;
+      const H = mul(basis(quad.map(([x, y]) => [x * sx, y * sy])), adj(basis([[0, 0], [w, 0], [0, h], [w, h]]))).map((n, _, a) => n / a[8]);
+      cv.style.transform = `matrix3d(${H[0]},${H[3]},0,${H[6]},${H[1]},${H[4]},0,${H[7]},0,0,1,0,${H[2]},${H[5]},0,${H[8]})`;
+    };
+    place();
+    if ('ResizeObserver' in window) new ResizeObserver(place).observe(fig);
+    const draw = () => { if (v.readyState >= 2) ctx.drawImage(v, 0, 0, cv.width, cv.height); };
+    const loop = () => { draw(); if (!v.paused) v.requestVideoFrameCallback ? v.requestVideoFrameCallback(loop) : requestAnimationFrame(loop); };
+    v.addEventListener('play', loop);
+  });
+
   /* ---------- Copiar email ---------- */
   $$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
     try {
