@@ -334,16 +334,11 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
 .frame-print img { height: auto; }
 .frame-print video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 
-/* Mockup de cajero al costado de la interfaz: la pantalla repite el video grande (canvas en perspectiva) */
-.frame-atm {
-  right: 4%; bottom: 7%; width: 50%; aspect-ratio: 4 / 3; z-index: 2;
-  border-radius: 12px; overflow: hidden; background: #e9eaec;
-  box-shadow: 0 30px 60px -20px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.14);
-}
-.frame-atm img { object-position: center; }
-.frame-atm canvas { position: absolute; left: 0; top: 0; width: 480px; height: 360px; transform-origin: 0 0; pointer-events: none; outline: 1px solid transparent; backface-visibility: hidden; }
-.stage--print:has(.frame-atm) .frame-print { width: 66%; translate: -15% -12%; }
-.stage:hover .frame-atm { transform: translateY(-3%); }
+/* Mockup de cajero entero (estático) al costado de la interfaz animada */
+.frame-atm { right: 4%; bottom: 3%; width: 32%; aspect-ratio: 538 / 900; z-index: 2; filter: drop-shadow(0 24px 30px rgba(0,0,0,.45)); }
+.frame-atm img { object-fit: contain; object-position: bottom; }
+.stage--print:has(.frame-atm) .frame-print { width: 70%; translate: -15% -4%; }
+.stage:hover .frame-atm { transform: translateY(-2%); }
 .stage--print:hover .frame-print { transform: rotate(0) scale(1.02); }
 
 @media (max-width: 600px) {
