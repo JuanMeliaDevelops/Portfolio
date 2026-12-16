@@ -332,6 +332,7 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
   transform: rotate(-2deg);
 }
 .frame-print img { height: auto; }
+.frame-print video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 .stage--print:hover .frame-print { transform: rotate(0) scale(1.02); }
 
 @media (max-width: 600px) {
