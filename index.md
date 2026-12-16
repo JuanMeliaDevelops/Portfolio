@@ -25,7 +25,7 @@ Link: https://cleanunit.bymeliadesign.com/
 
 ### Balance — Producto digital · 2026
 
-App web de finanzas personales que diseñé de punta a punta y desarrollé con IA, publicada y funcionando. Presupuesto del mes, gastos fijos que se marcan como pagados, varias cuentas y monedas sin conversiones, transferencias, notificaciones y carga de movimientos desde una foto o un resumen que lee una IA. Con login, modo oscuro y versión para celular.
+App web de finanzas personales que diseñé y desarrollé de punta a punta, publicada y funcionando. Presupuesto del mes, gastos fijos que se marcan como pagados, varias cuentas y monedas sin conversiones, transferencias, notificaciones y carga de movimientos desde una foto o un resumen que lee una IA. Con login, modo oscuro y versión para celular.
 
 Link: https://balance.divadigitaldesign.com/
 
