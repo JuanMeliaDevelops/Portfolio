@@ -43,9 +43,9 @@ Link: https://www.figma.com/proto/eJztLEna0YfUboXNtRku6q/Costube?type=design&sca
 
 ### Banelco ATM — UX/UI · Universidad de Palermo
 
-Redesign of the ATM bank-deposit flow, grounded in ergonomics: hierarchy, touch targets and fewer steps. Final project for Ergonomics I.
+A redesign of the Banelco ATM interface for depositing cash without a card: with your ID and the CBU or alias, confirming who the money goes to before you insert a single bill. Final project for Ergonomics I.
 
-Link: https://www.behance.net/gallery/219725699/Rediseno-interfaz-Cajero-Banelco-depositos
+Link: https://bymeliadesign.com/banelco
 
 ### C03 coat rack — Product · Universidad de Palermo
 

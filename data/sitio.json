@@ -206,8 +206,9 @@
         "es": "UX/UI · Universidad de Palermo",
         "en": "UX/UI · Universidad de Palermo"
       },
-      "url": "https://www.behance.net/gallery/219725699/Rediseno-interfaz-Cajero-Banelco-depositos",
-      "image": "/assets/img/work-banelco.webp",
+      "url": "https://bymeliadesign.com/banelco",
+      "prototype": "https://www.figma.com/proto/Zy103dJRJIK7uXpEfhhB6d/Dise%C3%B1o-interfaz-cajero-banco--Copy-?type=design&scaling=min-zoom&page-id=0%3A1&node-id=16-4&starting-point-node-id=16%3A4&hide-ui=1",
+      "image": "/assets/img/banelco/confirmar.webp",
       "tags": {
         "es": [
           "UX/UI",
@@ -221,8 +222,8 @@
         ]
       },
       "description": {
-        "es": "Rediseño del flujo de depósito del cajero desde la ergonomía: jerarquía, áreas táctiles y menos pasos. Trabajo final de Ergonomía I.",
-        "en": "Redesign of the ATM bank-deposit flow, grounded in ergonomics: hierarchy, touch targets and fewer steps. Final project for Ergonomics I."
+        "es": "Rediseño de la interfaz del cajero Banelco para depositar efectivo sin tarjeta: con DNI y CBU o alias, confirmando a quién va la plata antes de ingresar un billete. Trabajo final de Ergonomía I.",
+        "en": "A redesign of the Banelco ATM interface for depositing cash without a card: with your ID and the CBU or alias, confirming who the money goes to before you insert a single bill. Final project for Ergonomics I."
       }
     },
     {

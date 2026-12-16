@@ -5,7 +5,7 @@
  *   node tools/build-i18n.js
  *
  * Se editan SOLO las páginas en español de la raíz (index.html, about.html, contact.html,
- * terms.html, privacy.html) y data/sitio.json. Los textos en inglés viven en los atributos data-en*.
+ * terms.html, privacy.html, banelco.html) y data/sitio.json. Los textos en inglés viven en los atributos data-en*.
  * El script:
  *   - inserta el JSON-LD de cada página entre <!-- jsonld:start --> y <!-- jsonld:end -->
  *     (reescribe las páginas en español; correrlo dos veces no cambia nada),
@@ -26,6 +26,7 @@ const PAGES = [
   { file: 'contact.html', es: '/contact', en: '/en/contact', kind: 'contact', crumb: { es: 'Contacto', en: 'Contact' } },
   { file: 'terms.html',   es: '/terms',   en: '/en/terms',   kind: 'legal',   crumb: { es: 'Términos de uso', en: 'Terms of use' } },
   { file: 'privacy.html', es: '/privacy', en: '/en/privacy', kind: 'legal',   crumb: { es: 'Política de privacidad', en: 'Privacy policy' } },
+  { file: 'banelco.html', es: '/banelco', en: '/en/banelco', kind: 'case',    crumb: { es: 'Cajero Banelco', en: 'Banelco ATM' }, og: '/assets/img/banelco/og.jpg' },
 ];
 
 const pick = (v, l) => (v && typeof v === 'object' && !Array.isArray(v) ? v[l] ?? v.es : v);
@@ -75,7 +76,7 @@ function graph(page, lang, title) {
     '@type': { about: 'ProfilePage', contact: 'ContactPage' }[page.kind] ?? 'WebPage', '@id': url + '#webpage', url, name: title,
     inLanguage: lang, isPartOf: { '@id': S + '/#website' },
     about: { '@id': S + '/#person' },
-    primaryImageOfPage: { '@type': 'ImageObject', url: S + '/assets/hero/og.jpg', width: 1200, height: 630 },
+    primaryImageOfPage: { '@type': 'ImageObject', url: S + (page.og ?? '/assets/hero/og.jpg'), width: 1200, height: 630 },
   };
   const nodes = [person, business, website, webpage];
   if (page.kind === 'about') webpage.mainEntity = { '@id': S + '/#person' };
@@ -283,7 +284,7 @@ const urls = PAGES.flatMap(p => ['es', 'en'].map(l => [
   `    <xhtml:link rel="alternate" hreflang="es" href="${S + p.es}"/>`,
   `    <xhtml:link rel="alternate" hreflang="en" href="${S + p.en}"/>`,
   `    <xhtml:link rel="alternate" hreflang="x-default" href="${S + p.es}"/>`,
-  `    <priority>${p.kind === 'home' ? '1.0' : p.kind === 'about' ? '0.8' : p.kind === 'contact' ? '0.6' : '0.3'}</priority>`,
+  `    <priority>${p.kind === 'home' ? '1.0' : p.kind === 'about' ? '0.8' : p.kind === 'case' ? '0.7' : p.kind === 'contact' ? '0.6' : '0.3'}</priority>`,
   '  </url>',
 ].join('\n')));
 write('sitemap.xml', [

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Banelco ATM — cash deposit without a card · Juani Melia">Cajero Banelco — depósito sin tarjeta · Juani Melia</title>
+  <meta name="description" content="Caso de estudio UX/UI: rediseño de la interfaz del cajero Banelco para depositar efectivo sin tarjeta, con DNI y CBU o alias. Lámina completa y prototipo navegable en Figma." data-en-content="UX/UI case study: a redesign of the Banelco ATM interface for depositing cash without a card, using your ID and CBU or alias. Full case sheet and a clickable Figma prototype.">
+  <meta name="author" content="Juani Melia">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#edebe7">
+
+  <link rel="canonical" href="https://bymeliadesign.com/banelco">
+  <link rel="alternate" hreflang="es" href="https://bymeliadesign.com/banelco">
+  <link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/banelco">
+  <link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/banelco">
+  <link rel="terms-of-service" href="terms">
+  <link rel="privacy-policy" href="privacy">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Juani Melia — Portfolio">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Cajero Banelco — depositar sin tarjeta y sin vueltas" data-en-content="Banelco ATM — deposit cash without a card, no hassle">
+  <meta property="og:description" content="Rediseño UX/UI del depósito en efectivo del cajero Banelco. Caso de estudio de Juani Melia." data-en-content="UX/UI redesign of the Banelco ATM cash deposit. A case study by Juani Melia.">
+  <meta property="og:url" content="https://bymeliadesign.com/banelco">
+  <meta property="og:image" content="https://bymeliadesign.com/assets/img/banelco/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- jsonld:start (lo genera tools/build-i18n.js desde data/sitio.json; no editar a mano) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://bymeliadesign.com/#person",
+        "name": "Juani Melia",
+        "alternateName": "Juan Melia",
+        "url": "https://bymeliadesign.com/",
+        "image": "https://bymeliadesign.com/assets/img/avatar.webp",
+        "jobTitle": "Diseñador de producto y desarrollador web",
+        "description": "Diseñador de producto de la Universidad de Palermo, terminando la Licenciatura en Diseño, y freelance web con Diva Digital Design. Diseña objetos, interfaces y sitios web, y también los desarrolla.",
+        "email": "mailto:contact@bymeliadesign.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Buenos Aires",
+          "addressCountry": "AR"
+        },
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Universidad de Palermo"
+        },
+        "knowsAbout": [
+          "Diseño de productos",
+          "Render 3D",
+          "Prototipado",
+          "UX/UI",
+          "Desarrollo web",
+          "Fusion 360",
+          "KeyShot",
+          "Blender",
+          "Figma",
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "React"
+        ],
+        "knowsLanguage": [
+          "es",
+          "en"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/juanmelia/",
+          "https://github.com/JuanMeliaDevelops",
+          "https://www.behance.net/meliadesigns"
+        ]
+      },
+      {
+        "@type": [
+          "Organization",
+          "ProfessionalService"
+        ],
+        "@id": "https://bymeliadesign.com/#business",
+        "name": "Juani Melia — Diseño de productos y desarrollo web",
+        "url": "https://bymeliadesign.com/",
+        "logo": "https://bymeliadesign.com/assets/img/favicon-192.png",
+        "image": "https://bymeliadesign.com/assets/hero/og.jpg",
+        "description": "Diseñador de producto de la Universidad de Palermo, terminando la Licenciatura en Diseño, y freelance web con Diva Digital Design. Diseña objetos, interfaces y sitios web, y también los desarrolla. Disponible para trabajar y abierto a propuestas laborales (2026).",
+        "email": "contact@bymeliadesign.com",
+        "founder": {
+          "@id": "https://bymeliadesign.com/#person"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Buenos Aires",
+          "addressCountry": "AR"
+        },
+        "areaServed": "Todo el mundo (remoto)",
+        "knowsLanguage": [
+          "es",
+          "en"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/juanmelia/",
+          "https://github.com/JuanMeliaDevelops",
+          "https://www.behance.net/meliadesigns"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "Proyectos y propuestas de trabajo",
+          "email": "contact@bymeliadesign.com",
+          "url": "https://bymeliadesign.com/contact",
+          "availableLanguage": [
+            "Spanish",
+            "English"
+          ]
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Servicios",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Diseño y desarrollo de sitios web",
+                "provider": {
+                  "@id": "https://bymeliadesign.com/#person"
+                }
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Apps web y productos digitales",
+                "provider": {
+                  "@id": "https://bymeliadesign.com/#person"
+                }
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Diseño UX/UI",
+                "provider": {
+                  "@id": "https://bymeliadesign.com/#person"
+                }
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Diseño de producto, render 3D y prototipado",
+                "provider": {
+                  "@id": "https://bymeliadesign.com/#person"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://bymeliadesign.com/#website",
+        "url": "https://bymeliadesign.com/",
+        "name": "Juani Melia — Portfolio",
+        "inLanguage": [
+          "es",
+          "en"
+        ],
+        "author": {
+          "@id": "https://bymeliadesign.com/#person"
+        },
+        "publisher": {
+          "@id": "https://bymeliadesign.com/#person"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://bymeliadesign.com/banelco#webpage",
+        "url": "https://bymeliadesign.com/banelco",
+        "name": "Cajero Banelco — depósito sin tarjeta · Juani Melia",
+        "inLanguage": "es",
+        "isPartOf": {
+          "@id": "https://bymeliadesign.com/#website"
+        },
+        "about": {
+          "@id": "https://bymeliadesign.com/#person"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://bymeliadesign.com/assets/img/banelco/og.jpg",
+          "width": 1200,
+          "height": 630
+        },
+        "breadcrumb": {
+          "@id": "https://bymeliadesign.com/banelco#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://bymeliadesign.com/banelco#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Juani Melia",
+            "item": "https://bymeliadesign.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Cajero Banelco",
+            "item": "https://bymeliadesign.com/banelco"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- jsonld:end -->
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/css/styles.css?v=cb401afa">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J5NZPCWP5F"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-J5NZPCWP5F');
+  </script>
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/js/webmcp.js" defer></script>
+  <script src="/js/main.js?v=6692ad3b" defer></script>
+</head>
+
+<body>
+  <a class="skip" href="#main" data-en="Skip to content">Saltar al contenido</a>
+
+  <header class="header">
+    <div class="wrap">
+      <a class="brand" href="./">Juani Melia <span>/ PF-01</span></a>
+
+      <nav class="nav" id="nav" aria-label="Principal" data-en-aria-label="Main">
+        <a href="./#work" data-en="Work">Trabajos</a>
+        <a href="about" data-en="About">Sobre mí</a>
+        <a href="/cv/JuanMelia-CV-es.pdf" data-cv target="_blank" rel="noopener">CV</a>
+        <a href="./#contact" data-en="Contact">Contacto</a>
+        <span class="nav-social nav-social--menu">
+          <a href="https://www.linkedin.com/in/juanmelia/" target="_blank" rel="noopener" aria-label="LinkedIn de Juani Melia" data-en-aria-label="Juani Melia on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg></a>
+          <a href="https://github.com/JuanMeliaDevelops" target="_blank" rel="noopener" aria-label="GitHub de Juani Melia" data-en-aria-label="Juani Melia on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
+          <a href="https://www.behance.net/meliadesigns" target="_blank" rel="noopener" aria-label="Behance de Juani Melia" data-en-aria-label="Juani Melia on Behance"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 11.4c.9-.43 1.38-1.1 1.38-2.15C9.58 7.17 8.03 6.5 6.24 6.5H1.5v11h4.87c1.83 0 3.54-.88 3.54-2.92 0-1.26-.6-2.2-1.71-2.18zM3.65 8.38h2.07c.8 0 1.51.22 1.51 1.14 0 .85-.56 1.19-1.34 1.19H3.65zm2.36 7.24H3.65v-3.03h2.4c.97 0 1.58.4 1.58 1.43 0 1.01-.73 1.6-1.62 1.6zM16.7 8.9c-2.66 0-4.47 2-4.47 4.62 0 2.72 1.71 4.58 4.47 4.58 2.09 0 3.44-.94 4.09-2.94h-2.12c-.23.75-1.17 1.14-1.9 1.14-1.41 0-2.15-.83-2.15-2.23h6.3c.1-2.83-1.48-5.17-4.22-5.17zm-2.07 3.67c.08-1.15.84-1.86 1.98-1.86 1.2 0 1.8.7 1.9 1.86zM14.3 7.1h4.86V8.3H14.3z"/></svg></a>
+        </span>
+      </nav>
+
+      <div class="nav-tools">
+        <span class="nav-social nav-social--bar">
+          <a href="https://www.linkedin.com/in/juanmelia/" target="_blank" rel="noopener" aria-label="LinkedIn de Juani Melia" data-en-aria-label="Juani Melia on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg></a>
+          <a href="https://github.com/JuanMeliaDevelops" target="_blank" rel="noopener" aria-label="GitHub de Juani Melia" data-en-aria-label="Juani Melia on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
+          <a href="https://www.behance.net/meliadesigns" target="_blank" rel="noopener" aria-label="Behance de Juani Melia" data-en-aria-label="Juani Melia on Behance"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 11.4c.9-.43 1.38-1.1 1.38-2.15C9.58 7.17 8.03 6.5 6.24 6.5H1.5v11h4.87c1.83 0 3.54-.88 3.54-2.92 0-1.26-.6-2.2-1.71-2.18zM3.65 8.38h2.07c.8 0 1.51.22 1.51 1.14 0 .85-.56 1.19-1.34 1.19H3.65zm2.36 7.24H3.65v-3.03h2.4c.97 0 1.58.4 1.58 1.43 0 1.01-.73 1.6-1.62 1.6zM16.7 8.9c-2.66 0-4.47 2-4.47 4.62 0 2.72 1.71 4.58 4.47 4.58 2.09 0 3.44-.94 4.09-2.94h-2.12c-.23.75-1.17 1.14-1.9 1.14-1.41 0-2.15-.83-2.15-2.23h6.3c.1-2.83-1.48-5.17-4.22-5.17zm-2.07 3.67c.08-1.15.84-1.86 1.98-1.86 1.2 0 1.8.7 1.9 1.86zM14.3 7.1h4.86V8.3H14.3z"/></svg></a>
+        </span>
+        <div class="lang" role="group" aria-label="Idioma" data-en-aria-label="Language">
+          <button type="button" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menú" data-en-aria-label="Menu"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="wrap">
+        <a class="case-back" href="./#banelco" data-en="← Back to work">← Volver a trabajos</a>
+        <p class="label"><span class="dot"></span><span data-en="Case study · UX/UI">Caso de estudio · UX/UI</span></p>
+        <h1 data-en="Banelco ATM">Cajero Banelco</h1>
+        <p class="case-lead" data-en="A redesign of the Banelco ATM interface for depositing cash without a card: with your ID and the CBU or alias, confirming who the money goes to before you insert a single bill. Final project for Ergonomics I at Universidad de Palermo.">Rediseño de la interfaz del cajero Banelco para depositar efectivo sin tarjeta: con DNI y CBU o alias, confirmando a quién va la plata antes de ingresar un billete. Trabajo final de Ergonomía I en la Universidad de Palermo.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://www.figma.com/proto/Zy103dJRJIK7uXpEfhhB6d/Dise%C3%B1o-interfaz-cajero-banco--Copy-?type=design&amp;scaling=min-zoom&amp;page-id=0%3A1&amp;node-id=16-4&amp;starting-point-node-id=16%3A4&amp;hide-ui=1" target="_blank" rel="noopener"><span data-en="View prototype">Ver prototipo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="btn btn--ghost" href="#lamina"><span data-en="Read the case">Ver presentación</span></a>
+        </div>
+        <p class="case-note" data-en="Scope: cash deposit without a card only. Every name and number shown is fictitious. The case sheet is in Spanish.">Alcance: solo el depósito en efectivo sin tarjeta. Los nombres y números que aparecen son ficticios.</p>
+      </div>
+    </section>
+
+    <section class="case-sheet" id="lamina" aria-label="Presentación del caso" data-en-aria-label="Case presentation">
+      <div class="wrap">
+        <div class="lamina">
+          <img src="/assets/img/banelco/lamina-1.webp" srcset="/assets/img/banelco/lamina-1-960.webp 960w, /assets/img/banelco/lamina-1.webp 1920w" sizes="(min-width: 1320px) 1224px, 94vw" width="1920" height="2070" fetchpriority="high" alt="Lámina del caso Cajero Banelco, parte 1 de 5: «Depositar en el cajero, sin tarjeta y sin vueltas», con rol, contexto, herramientas y entregables. La lámina sigue con el problema, el usuario, los tres momentos donde se juega la confianza, el depósito completo pantalla por pantalla y la identidad visual." data-en-alt="Banelco ATM case sheet, part 1 of 5 (in Spanish): “Deposit at the ATM, without a card, no hassle,” with role, context, tools and deliverables. It goes on with the problem, the user, the three moments where trust is at stake, the full deposit screen by screen and the visual identity.">
+          <img src="/assets/img/banelco/lamina-2.webp" srcset="/assets/img/banelco/lamina-2-960.webp 960w, /assets/img/banelco/lamina-2.webp 1920w" sizes="(min-width: 1320px) 1224px, 94vw" width="1920" height="2070" loading="lazy" decoding="async" alt="Lámina del caso Cajero Banelco, parte 2 de 5." data-en-alt="Banelco ATM case sheet, part 2 of 5.">
+          <img src="/assets/img/banelco/lamina-3.webp" srcset="/assets/img/banelco/lamina-3-960.webp 960w, /assets/img/banelco/lamina-3.webp 1920w" sizes="(min-width: 1320px) 1224px, 94vw" width="1920" height="2070" loading="lazy" decoding="async" alt="Lámina del caso Cajero Banelco, parte 3 de 5." data-en-alt="Banelco ATM case sheet, part 3 of 5.">
+          <img src="/assets/img/banelco/lamina-4.webp" srcset="/assets/img/banelco/lamina-4-960.webp 960w, /assets/img/banelco/lamina-4.webp 1920w" sizes="(min-width: 1320px) 1224px, 94vw" width="1920" height="2070" loading="lazy" decoding="async" alt="Lámina del caso Cajero Banelco, parte 4 de 5." data-en-alt="Banelco ATM case sheet, part 4 of 5.">
+          <img src="/assets/img/banelco/lamina-5.webp" srcset="/assets/img/banelco/lamina-5-960.webp 960w, /assets/img/banelco/lamina-5.webp 1920w" sizes="(min-width: 1320px) 1224px, 94vw" width="1920" height="2327" loading="lazy" decoding="async" alt="Lámina del caso Cajero Banelco, parte 5 de 5." data-en-alt="Banelco ATM case sheet, part 5 of 5.">
+        </div>
+        <div class="hero-actions case-end">
+          <a class="btn" href="https://www.figma.com/proto/Zy103dJRJIK7uXpEfhhB6d/Dise%C3%B1o-interfaz-cajero-banco--Copy-?type=design&amp;scaling=min-zoom&amp;page-id=0%3A1&amp;node-id=16-4&amp;starting-point-node-id=16%3A4&amp;hide-ui=1" target="_blank" rel="noopener"><span data-en="View prototype">Ver prototipo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="btn btn--ghost" href="./#work"><span data-en="More work">Más trabajos</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> Juani Melia</span>
+      <nav aria-label="Pie" data-en-aria-label="Footer">
+        <a href="about" data-en="About">Sobre mí</a>
+        <a href="contact" data-en="Contact">Contacto</a>
+        <a href="terms" data-en="Terms">Términos</a>
+        <a href="privacy" data-en="Privacy">Privacidad</a>
+        <a href="https://www.figma.com/file/5BBDaWjLmKsmbLaf7kASsb/Portfolio" target="_blank" rel="noopener" data-en="Design">Diseño</a>
+        <a href="https://github.com/JuanMeliaDevelops/Portfolio" target="_blank" rel="noopener" data-en="Code">Código</a>
+        <a href="#main" data-en="Back to top ↑">Volver arriba ↑</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

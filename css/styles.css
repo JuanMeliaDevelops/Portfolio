@@ -685,3 +685,15 @@ a.btn--sm::after { content: "↗"; }
   .nav .nav-social a { width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; color: var(--ink-2); font-size: 0; }
   .nav-social svg { width: 18px; height: 18px; }
 }
+
+/* ---------- Página de caso (banelco.html): intro corta + lámina en partes ---------- */
+.case-hero { padding-top: calc(68px + clamp(40px, 7vw, 96px)); padding-bottom: clamp(32px, 5vw, 56px); }
+.case-back { display: inline-block; margin-bottom: 28px; font-family: var(--mono); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); text-decoration: none; }
+.case-back:hover { color: var(--ink); }
+.case-hero h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); line-height: 1; letter-spacing: -.045em; font-weight: 500; margin: 14px 0 22px; }
+.case-lead { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--ink-2); max-width: 62ch; }
+.case-note { margin-top: 22px; font-size: .86rem; color: var(--ink-3); max-width: 62ch; }
+.case-sheet { padding-bottom: clamp(56px, 8vw, 112px); }
+.lamina { border-radius: var(--radius); overflow: hidden; background: #081a54; box-shadow: 0 30px 60px -30px rgba(8, 26, 84, .45); }
+.lamina img { display: block; width: 100%; height: auto; }
+.case-end { justify-content: center; margin-top: 40px; }

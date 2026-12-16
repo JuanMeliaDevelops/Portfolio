@@ -80,4 +80,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/privacy"/>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://bymeliadesign.com/banelco</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/banelco"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/banelco"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/banelco"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bymeliadesign.com/en/banelco</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/banelco"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/banelco"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/banelco"/>
+    <priority>0.7</priority>
+  </url>
 </urlset>

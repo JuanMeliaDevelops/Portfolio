@@ -43,9 +43,9 @@ Link: https://www.figma.com/proto/eJztLEna0YfUboXNtRku6q/Costube?type=design&sca
 
 ### Cajero Banelco — UX/UI · Universidad de Palermo
 
-Rediseño del flujo de depósito del cajero desde la ergonomía: jerarquía, áreas táctiles y menos pasos. Trabajo final de Ergonomía I.
+Rediseño de la interfaz del cajero Banelco para depositar efectivo sin tarjeta: con DNI y CBU o alias, confirmando a quién va la plata antes de ingresar un billete. Trabajo final de Ergonomía I.
 
-Link: https://www.behance.net/gallery/219725699/Rediseno-interfaz-Cajero-Banelco-depositos
+Link: https://bymeliadesign.com/banelco
 
 ### Perchero C03 — Producto · Universidad de Palermo
 
