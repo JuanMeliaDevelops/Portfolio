@@ -408,29 +408,53 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
 .clips--pair .clip-thumb { height: auto; width: 100%; background: #0b0b0c; }
 .clip:focus-visible .clip-thumb, .clip-pill:focus-visible, .clip-close:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-/* Pantallas clave de una app: fila de miniaturas que abre cada una en grande (lightbox) */
-.screens { margin-top: 28px; }
-.screens-label { display: flex; gap: 8px; align-items: baseline; margin-bottom: 10px; font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; }
-.screens-label b { font-weight: 400; }
-.screens-label i { font-style: normal; color: var(--ink-3); }
-.screens-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; align-items: start; max-width: 520px; }
-.screen {
-  display: block; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #111; cursor: zoom-in;
-  box-shadow: 0 0 0 1px var(--line), 0 10px 22px -16px rgba(0,0,0,.45); transition: transform .4s var(--ease), box-shadow .3s;
+/* Botones de un caso (probar la demo, ver pantallas, abrir el prototipo) */
+.btn--sm { height: 42px; padding: 0 18px; font-size: .9rem; }
+a.btn--sm::after { content: "↗"; }
+.btn--ghost.btn--sm { border-color: var(--line); }
+.btn--ghost.btn--sm:hover { border-color: var(--ink); }
+.btn i { font-style: normal; font-family: var(--mono); font-size: .72rem; opacity: .6; }
+.case-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.case-info > .cta-note { margin-top: 12px; font-size: .82rem; color: var(--ink-3); }
+.screens[hidden] { display: none; }
+
+/* Costube: celulares claros sobre el lila y la forma curva de la propia app */
+.stage--costube {
+  background: radial-gradient(70% 70% at 88% 6%, #fff, transparent 62%), #eee3f0;
 }
-.screen img { display: block; width: 100%; height: auto; }
-.screen:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--ink-3), 0 16px 28px -16px rgba(0,0,0,.5); }
-.screen:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-
-
-/* Tres celulares en fila (app sin versión de escritorio) */
-.stage--phones { display: flex; justify-content: center; align-items: center; gap: 5%; }
-.stage--phones .frame-phone { position: relative; right: auto; bottom: auto; width: 23%; aspect-ratio: 9 / 16; }
-.stage--phones .frame-phone:nth-child(2) { translate: 0 -7%; }
-.stage--phones .frame-phone:nth-child(3) { translate: 0 4%; }
-.stage--phones:hover .frame-phone:nth-child(odd) { transform: translateY(-4%) rotate(-1.5deg); }
-.stage--phones:hover .frame-phone:nth-child(2) { transform: translateY(-4%) rotate(1.5deg); }
-@media (max-width: 600px) { .stage--phones .frame-phone { width: 27%; } }
+.stage--costube::before {
+  content: ""; position: absolute; z-index: 0; left: -18%; bottom: -62%; width: 100%; height: 115%;
+  background: #a283a8; border-radius: 52% 48% 44% 56% / 58% 60% 40% 42%; rotate: -12deg;
+}
+.stage--costube .frame-phone {
+  right: auto; bottom: auto; z-index: 1; width: 21.5%; aspect-ratio: 9 / 16;
+  padding: .7%; border-radius: 18px; background: #fff;
+  box-shadow: 0 34px 60px -26px rgba(64, 32, 76, .6), 0 0 0 1px rgba(110, 70, 120, .14);
+}
+.stage--costube .frame-phone img { border-radius: 13px; }
+.stage--costube .frame-phone:nth-child(1) { left: 5%;  top: 23%; rotate: -5deg; }
+.stage--costube .frame-phone:nth-child(2) { left: 27.5%; top: 10%; }
+.stage--costube .frame-phone:nth-child(3) { left: 50%; top: 16%; }
+.stage--costube .frame-phone:nth-child(4) { left: 72.5%; top: 25%; rotate: 5deg; }
+.stage--costube:hover .frame-phone:nth-child(odd) { transform: translateY(-4%); }
+.stage--costube:hover .frame-phone:nth-child(even) { transform: translateY(-6%); }
+.stage-pill {
+  position: absolute; z-index: 4; right: 4%; bottom: 5.5%;
+  padding: 8px 14px; border-radius: 999px; background: #3d2447; color: #fff;
+  font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em;
+  transition: transform .3s var(--ease);
+}
+.stage-pill::after { content: " ↗"; }
+.stage:hover .stage-pill { transform: translateY(-2px); }
+@media (max-width: 600px) {
+  .stage--costube .frame-phone { width: 23%; border-radius: 12px; }
+  .stage--costube .frame-phone:nth-child(1) { left: 3%; top: 27%; }
+  .stage--costube .frame-phone:nth-child(2) { left: 26.5%; top: 15%; }
+  .stage--costube .frame-phone:nth-child(3) { left: 50%; top: 21%; }
+  .stage--costube .frame-phone:nth-child(4) { left: 73.5%; top: 29%; }
+  .stage--costube .frame-phone img { border-radius: 9px; }
+  .stage-pill { font-size: .62rem; padding: 6px 10px; }
+}
 
 /* Video vertical en loop dentro del escenario, al lado de la lámina */
 .frame-clip {

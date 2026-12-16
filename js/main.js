@@ -369,13 +369,12 @@
     });
   }
 
-  /* Pantallas de las apps (Balance, Costube): cada tira es su propia secuencia */
-  $$('.screens').forEach(strip => {
+  /* Pantallas de una app: el botón "Ver pantallas" abre su lista en el lightbox */
+  $$('[data-screens]').forEach(btn => {
+    const strip = document.getElementById(btn.dataset.screens);
+    if (!strip) return;
     const items = $$('.screen', strip);
-    strip.addEventListener('click', e => {
-      const btn = e.target.closest('.screen');
-      if (btn) openLightbox(items, btn);
-    });
+    btn.addEventListener('click', () => openLightbox(items, items[0]));
   });
 
   /* Año del footer */

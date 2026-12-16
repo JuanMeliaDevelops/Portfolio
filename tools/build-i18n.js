@@ -182,13 +182,21 @@ function toEnglish(src, page) {
 
 const titleOf = html => decode(/<title[^>]*>([\s\S]*?)<\/title>/.exec(html)[1].trim());
 
+/* ---------- Versión de CSS y JS ----------
+   El hosting cachea /css y /js una semana: sin ?v= un navegador puede quedarse con el
+   JS viejo y el HTML nuevo (botones que no responden). El ?v= es un hash del contenido. */
+const crypto = require('crypto');
+const ver = rel => crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, rel))).digest('hex').slice(0, 8);
+const ASSET_VER = { '/css/styles.css': ver('css/styles.css'), '/js/main.js': ver('js/main.js') };
+const withVersions = html => html.replace(/(href|src)="(\/css\/styles\.css|\/js\/main\.js)(\?v=[\w]+)?"/g, (m, attr, url) => attr + '="' + url + '?v=' + ASSET_VER[url] + '"');
+
 /* ---------- Páginas ---------- */
 console.log('Páginas:');
 for (const page of PAGES) {
   const file = path.join(ROOT, page.file);
   const raw = fs.readFileSync(file, 'utf8');
   const eol = raw.includes('\r\n') ? '\r\n' : '\n';
-  let es = raw.replace(/\r\n/g, '\n');
+  let es = withVersions(raw.replace(/\r\n/g, '\n'));
   es = withJsonLd(es, page, 'es', titleOf(es));
   write(page.file, es, eol);
 
