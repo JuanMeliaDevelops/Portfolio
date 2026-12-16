@@ -408,24 +408,20 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
 .clips--pair .clip-thumb { height: auto; width: 100%; background: #0b0b0c; }
 .clip:focus-visible .clip-thumb, .clip-pill:focus-visible, .clip-close:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-/* Pantallas de una app: tira que se desliza de costado y abre cada una en grande (lightbox) */
+/* Pantallas clave de una app: fila de miniaturas que abre cada una en grande (lightbox) */
 .screens { margin-top: 28px; }
 .screens-label { display: flex; gap: 8px; align-items: baseline; margin-bottom: 10px; font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; }
 .screens-label b { font-weight: 400; }
 .screens-label i { font-style: normal; color: var(--ink-3); }
-.screens-row {
-  display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
-  padding: 4px 2px 12px; margin: 0 -2px; scrollbar-width: thin; scrollbar-color: var(--line) transparent;
-  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent);
-}
+.screens-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; align-items: start; max-width: 520px; }
 .screen {
-  flex: none; height: 96px; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #111; cursor: zoom-in; scroll-snap-align: start;
+  display: block; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #111; cursor: zoom-in;
   box-shadow: 0 0 0 1px var(--line), 0 10px 22px -16px rgba(0,0,0,.45); transition: transform .4s var(--ease), box-shadow .3s;
 }
-.screen img { display: block; height: 100%; width: auto; }
+.screen img { display: block; width: 100%; height: auto; }
 .screen:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--ink-3), 0 16px 28px -16px rgba(0,0,0,.5); }
 .screen:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-@media (max-width: 600px) { .screen { height: 84px; } }
+
 
 /* Tres celulares en fila (app sin versión de escritorio) */
 .stage--phones { display: flex; justify-content: center; align-items: center; gap: 5%; }

@@ -163,8 +163,8 @@
         ]
       },
       "description": {
-        "es": "Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, blue, MEP, CCL, tarjeta y cripto), otras monedas e historial guardado. Rediseño completo de mi primer proyecto en JavaScript.",
-        "en": "Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. A full redesign of my first JavaScript project."
+        "es": "Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, blue, MEP, CCL, tarjeta y cripto), otras monedas e historial guardado. Lo diseñé y desarrollé desde cero.",
+        "en": "Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. I designed and built it from scratch."
       },
       "featured": true
     },

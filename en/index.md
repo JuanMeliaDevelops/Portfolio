@@ -31,7 +31,7 @@ Link: https://balance.divadigitaldesign.com/
 
 ### Coinverter — Web app · 2026
 
-Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. A full redesign of my first JavaScript project.
+Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. I designed and built it from scratch.
 
 Link: https://coinverter.divadigitaldesign.com/ · Code: https://github.com/JuanMeliaDevelops/Coinverter
 
