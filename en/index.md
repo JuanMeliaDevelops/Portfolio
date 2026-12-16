@@ -71,6 +71,12 @@ Website for a senior-care and rehabilitation institute in Canning: a warm, edito
 
 Link: https://www.solariega.com.ar/
 
+### Lena Kemna — Client website
+
+Website for Lena Kemna, Germany's first female big wave surfer, freediver and keynote speaker. I designed and built it in Squarespace: a dark, cinematic look with full-screen photography and pages for big wave surfing, speaking, the podcast, films & press and contact.
+
+Link: https://www.lenakemna.com/
+
 ## More projects
 
 - [Dune Chair](https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design) — Product · Concept: Concept chairs for the Fremen and Harkonnen of Dune: two cultures, two materials, two ways of sitting. AI as an exploration tool, with the focus on form and visual narrative.

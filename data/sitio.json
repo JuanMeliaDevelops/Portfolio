@@ -333,6 +333,31 @@
       }
     },
     {
+      "id": "lena-kemna",
+      "featured": true,
+      "name": "Lena Kemna",
+      "type": {
+        "es": "Sitio para cliente",
+        "en": "Client website"
+      },
+      "url": "https://www.lenakemna.com/",
+      "image": "/assets/img/shots/lena-desk.webp",
+      "tags": {
+        "es": [
+          "Diseño web",
+          "Squarespace"
+        ],
+        "en": [
+          "Web design",
+          "Squarespace"
+        ]
+      },
+      "description": {
+        "es": "Sitio para Lena Kemna, la primera surfista de olas gigantes de Alemania, apneísta y conferencista. Lo diseñé y desarrollé en Squarespace: estética oscura y cinematográfica, con fotografía a pantalla completa y secciones de surf, charlas, podcast, películas y prensa, y contacto.",
+        "en": "Website for Lena Kemna, Germany's first female big wave surfer, freediver and keynote speaker. I designed and built it in Squarespace: a dark, cinematic look with full-screen photography and pages for big wave surfing, speaking, the podcast, films & press and contact."
+      }
+    },
+    {
       "id": "dune-chair",
       "name": "Dune Chair",
       "type": {

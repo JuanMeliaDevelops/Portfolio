@@ -71,6 +71,12 @@ Sitio para un instituto geriátrico y de rehabilitación en Canning: estética e
 
 Link: https://www.solariega.com.ar/
 
+### Lena Kemna — Sitio para cliente
+
+Sitio para Lena Kemna, la primera surfista de olas gigantes de Alemania, apneísta y conferencista. Lo diseñé y desarrollé en Squarespace: estética oscura y cinematográfica, con fotografía a pantalla completa y secciones de surf, charlas, podcast, películas y prensa, y contacto.
+
+Link: https://www.lenakemna.com/
+
 ## Más proyectos
 
 - [Dune Chair](https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design) — Producto · Concepto: Sillas conceptuales para los Fremen y los Harkonnen de Dune: dos culturas, dos materialidades, dos formas de sentarse. IA como herramienta de exploración, con foco en la forma y la narrativa visual.
