@@ -26,7 +26,7 @@ const PAGES = [
   { file: 'contact.html', es: '/contact', en: '/en/contact', kind: 'contact', crumb: { es: 'Contacto', en: 'Contact' } },
   { file: 'terms.html',   es: '/terms',   en: '/en/terms',   kind: 'legal',   crumb: { es: 'Términos de uso', en: 'Terms of use' } },
   { file: 'privacy.html', es: '/privacy', en: '/en/privacy', kind: 'legal',   crumb: { es: 'Política de privacidad', en: 'Privacy policy' } },
-  { file: 'banelco.html', es: '/banelco', en: '/en/banelco', kind: 'case',    crumb: { es: 'Cajero Banelco', en: 'Banelco ATM' }, og: '/assets/img/banelco/og.jpg?v=2' },
+  { file: 'banelco.html', es: '/banelco', en: '/en/banelco', kind: 'case',    crumb: { es: 'Cajero Banelco', en: 'Banelco ATM' }, og: '/assets/img/banelco/og.jpg?v=3' },
 ];
 
 const pick = (v, l) => (v && typeof v === 'object' && !Array.isArray(v) ? v[l] ?? v.es : v);
