@@ -23,11 +23,23 @@ A gel dispenser for creative studios, designed in the language of Teenage Engine
 
 Link: https://cleanunit.bymeliadesign.com/
 
-### C03 coat rack — Product · Universidad de Palermo
+### Balance — Digital product · 2026
 
-An entryway coat rack made for corners: a bar of hooks, an arm that swings 90° and a tray for keys and wallet. Wood and iron, designed to be put together at home. Built as a full-scale prototype, with drawings, an assembly manual and a video.
+A personal-finance web app I designed and built end to end, live online. Monthly budget, fixed expenses you tick off as paid, several accounts and currencies with no conversions, transfers, notifications, and transactions imported from a photo or a statement that AI reads. With sign-in, dark mode and a mobile version.
 
-Link: https://www.behance.net/gallery/225992923/Perchero-C03
+Link: https://balance.divadigitaldesign.com/
+
+### Coinverter — Web app · 2026
+
+Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. A full redesign of my first JavaScript project.
+
+Link: https://coinverter.divadigitaldesign.com/ · Code: https://github.com/JuanMeliaDevelops/Coinverter
+
+### Costube — UX/UI · Mobile app
+
+A mobile app for cosplayers: find tutorials by category, follow them step by step with the list of materials, and upload your own. I designed the whole flow — onboarding, sign-up, search, tutorial, profile and uploading content — and prototyped it in Figma.
+
+Link: https://www.figma.com/proto/eJztLEna0YfUboXNtRku6q/Costube?type=design&scaling=min-zoom&page-id=0%3A1&node-id=2-970&starting-point-node-id=2%3A970&hide-ui=1
 
 ### Banelco ATM — UX/UI · Universidad de Palermo
 
@@ -35,11 +47,11 @@ Redesign of the ATM bank-deposit flow, grounded in ergonomics: hierarchy, touch 
 
 Link: https://www.behance.net/gallery/219725699/Rediseno-interfaz-Cajero-Banelco-depositos
 
-### Coinverter — Web app · 2026
+### C03 coat rack — Product · Universidad de Palermo
 
-Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. A full redesign of my first JavaScript project.
+An entryway coat rack made for corners: a bar of hooks, an arm that swings 90° and a tray for keys and wallet. Wood and iron, designed to be put together at home. Built as a full-scale prototype, with drawings, an assembly manual and a video.
 
-Link: https://coinverter.divadigitaldesign.com/ · Code: https://github.com/JuanMeliaDevelops/Coinverter
+Link: https://www.behance.net/gallery/225992923/Perchero-C03
 
 ### Quintas del Sol — Client website · 2026
 
@@ -61,10 +73,8 @@ Link: https://www.solariega.com.ar/
 
 ## More projects
 
-- [Balance](https://balance.divadigitaldesign.com/) — Web app: Personal-finance web app: fixed expenses, bills and income in any currency, each account with its own budget and no conversions. Product design, UI and full development.
 - [Dune Chair](https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design) — Product · Concept: Concept chairs for the Fremen and Harkonnen of Dune: two cultures, two materials, two ways of sitting. AI as an exploration tool, with the focus on form and visual narrative.
 - [Arcor ready-made sauces](https://www.behance.net/gallery/227927715/Rediseno-Salsa-Arcor-Packaging) — Packaging: Packaging redesign.
-- [Costube](https://www.figma.com/proto/eJztLEna0YfUboXNtRku6q/Costube?type=design&scaling=min-zoom&page-id=0%3A1&node-id=2-970&starting-point-node-id=2%3A970&hide-ui=1) — UX/UI: App for cosplayers.
 - [Bike-lane traffic light](https://www.behance.net/gallery/208387365/Diseno-de-Semaforo-para-Bicisendas) — Product: Ergonomics, Universidad de Palermo.
 - [Diagnóstico Buenos Aires](https://juanmeliadevelops.github.io/diagnosticoBuenosAires/) — Web: Website for a medical center.
 - [Colgate Everywhere](https://www.behance.net/gallery/207870889/Colgate-Everywhere-by-Publicity-Crew) — Advertising: Ad campaign, Universidad de Palermo.

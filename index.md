@@ -23,11 +23,23 @@ Dispensador de gel para estudios creativos, diseñado con el lenguaje de Teenage
 
 Link: https://cleanunit.bymeliadesign.com/
 
-### Perchero C03 — Producto · Universidad de Palermo
+### Balance — Producto digital · 2026
 
-Perchero recibidor pensado para esquinas: una barra de ganchos, un brazo regulable a 90° y una bandeja para llaves y billetera. Madera y hierro, pensado para armarse en casa. Prototipo a escala real, con planos, manual de armado y video.
+App web de finanzas personales que diseñé y programé de punta a punta, publicada y funcionando. Presupuesto del mes, gastos fijos que se marcan como pagados, varias cuentas y monedas sin conversiones, transferencias, notificaciones y carga de movimientos desde una foto o un resumen que lee una IA. Con login, modo oscuro y versión para celular.
 
-Link: https://www.behance.net/gallery/225992923/Perchero-C03
+Link: https://balance.divadigitaldesign.com/
+
+### Coinverter — App web · 2026
+
+Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, blue, MEP, CCL, tarjeta y cripto), otras monedas e historial guardado. Rediseño completo de mi primer proyecto en JavaScript.
+
+Link: https://coinverter.divadigitaldesign.com/ · Código: https://github.com/JuanMeliaDevelops/Coinverter
+
+### Costube — UX/UI · App mobile
+
+App mobile para cosplayers: encontrar tutoriales por categoría, seguirlos paso a paso con la lista de materiales y subir los propios. Diseñé el flujo completo —onboarding, registro, búsqueda, tutorial, perfil y carga de contenido— y lo prototipé en Figma.
+
+Link: https://www.figma.com/proto/eJztLEna0YfUboXNtRku6q/Costube?type=design&scaling=min-zoom&page-id=0%3A1&node-id=2-970&starting-point-node-id=2%3A970&hide-ui=1
 
 ### Cajero Banelco — UX/UI · Universidad de Palermo
 
@@ -35,11 +47,11 @@ Rediseño del flujo de depósito del cajero desde la ergonomía: jerarquía, ár
 
 Link: https://www.behance.net/gallery/219725699/Rediseno-interfaz-Cajero-Banelco-depositos
 
-### Coinverter — App web · 2026
+### Perchero C03 — Producto · Universidad de Palermo
 
-Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, blue, MEP, CCL, tarjeta y cripto), otras monedas e historial guardado. Rediseño completo de mi primer proyecto en JavaScript.
+Perchero recibidor pensado para esquinas: una barra de ganchos, un brazo regulable a 90° y una bandeja para llaves y billetera. Madera y hierro, pensado para armarse en casa. Prototipo a escala real, con planos, manual de armado y video.
 
-Link: https://coinverter.divadigitaldesign.com/ · Código: https://github.com/JuanMeliaDevelops/Coinverter
+Link: https://www.behance.net/gallery/225992923/Perchero-C03
 
 ### Quintas del Sol — Sitio para cliente · 2026
 
@@ -61,10 +73,8 @@ Link: https://www.solariega.com.ar/
 
 ## Más proyectos
 
-- [Balance](https://balance.divadigitaldesign.com/) — App web: App web de finanzas personales: gastos fijos, facturas e ingresos en cualquier moneda, cada cuenta con su propio presupuesto y sin conversiones. Diseño de producto, UI y desarrollo completo.
 - [Dune Chair](https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design) — Producto · Concepto: Sillas conceptuales para los Fremen y los Harkonnen de Dune: dos culturas, dos materialidades, dos formas de sentarse. IA como herramienta de exploración, con foco en la forma y la narrativa visual.
 - [Salsas Listas Arcor](https://www.behance.net/gallery/227927715/Rediseno-Salsa-Arcor-Packaging) — Packaging: Rediseño de packaging.
-- [Costube](https://www.figma.com/proto/eJztLEna0YfUboXNtRku6q/Costube?type=design&scaling=min-zoom&page-id=0%3A1&node-id=2-970&starting-point-node-id=2%3A970&hide-ui=1) — UX/UI: App para cosplayers.
 - [Semáforo para bicisendas](https://www.behance.net/gallery/208387365/Diseno-de-Semaforo-para-Bicisendas) — Producto: Ergonomía, Universidad de Palermo.
 - [Diagnóstico Buenos Aires](https://juanmeliadevelops.github.io/diagnosticoBuenosAires/) — Web: Sitio para un centro médico.
 - [Colgate Everywhere](https://www.behance.net/gallery/207870889/Colgate-Everywhere-by-Publicity-Crew) — Publicidad: Campaña publicitaria, Universidad de Palermo.

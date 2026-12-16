@@ -312,21 +312,13 @@
     });
   }
 
-  /* ---------- Galería (Sobre mí): filtro + lightbox ---------- */
-  const gallery = $('.gallery');
-  if (gallery) {
-    const tabs = $$('[data-filters="gallery"] button');
-    const items = $$('.gallery > [data-category]');
-    const show = cat => items.forEach(i => { i.hidden = i.dataset.category !== cat; });
-    tabs.forEach(b => b.addEventListener('click', () => {
-      tabs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      show(b.dataset.filter);
-    }));
-    show(tabs.find(b => b.getAttribute('aria-pressed') === 'true')?.dataset.filter);
-
-    const lb = $('.lightbox');
+  /* ---------- Lightbox compartido: galería de Sobre mí y pantallas de las apps ---------- */
+  const lb = $('.lightbox');
+  let openLightbox = () => {};
+  if (lb) {
     const fig = $('figure', lb);
     const counter = $('.lb-count', lb);
+    const cap = $('.lb-cap', lb);
     let list = [], idx = 0;
 
     const render = () => {
@@ -341,17 +333,14 @@
       }
       fig.append(media);
       counter.textContent = `${idx + 1} / ${list.length}`;
+      if (cap) cap.textContent = el.classList.contains('screen') ? (el.querySelector('img')?.alt || '') : '';
+      // precargar la siguiente para que pasar de una a otra no parpadee
+      const next = list[(idx + 1) % list.length];
+      if (next && next.dataset.type !== 'video') new Image().src = next.dataset.full;
     };
     const step = d => { idx = (idx + d + list.length) % list.length; render(); };
+    openLightbox = (items, el) => { list = items; idx = Math.max(0, items.indexOf(el)); render(); lb.showModal(); };
 
-    gallery.addEventListener('click', e => {
-      const btn = e.target.closest('.g-item');
-      if (!btn) return;
-      list = items.filter(i => !i.hidden && i.classList.contains('g-item'));
-      idx = list.indexOf(btn);
-      render();
-      lb.showModal();
-    });
     $('.lb-close', lb).addEventListener('click', () => lb.close());
     $('.lb-prev', lb).addEventListener('click', () => step(-1));
     $('.lb-next', lb).addEventListener('click', () => step(1));
@@ -362,6 +351,32 @@
     });
     lb.addEventListener('close', () => fig.replaceChildren());
   }
+
+  /* Galería (Sobre mí): filtro por categoría */
+  const gallery = $('.gallery');
+  if (gallery) {
+    const tabs = $$('[data-filters="gallery"] button');
+    const items = $$('.gallery > [data-category]');
+    const show = cat => items.forEach(i => { i.hidden = i.dataset.category !== cat; });
+    tabs.forEach(b => b.addEventListener('click', () => {
+      tabs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      show(b.dataset.filter);
+    }));
+    show(tabs.find(b => b.getAttribute('aria-pressed') === 'true')?.dataset.filter);
+    gallery.addEventListener('click', e => {
+      const btn = e.target.closest('.g-item');
+      if (btn) openLightbox(items.filter(i => !i.hidden && i.classList.contains('g-item')), btn);
+    });
+  }
+
+  /* Pantallas de las apps (Balance, Costube): cada tira es su propia secuencia */
+  $$('.screens').forEach(strip => {
+    const items = $$('.screen', strip);
+    strip.addEventListener('click', e => {
+      const btn = e.target.closest('.screen');
+      if (btn) openLightbox(items, btn);
+    });
+  });
 
   /* Año del footer */
   $$('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });

@@ -108,34 +108,92 @@
       }
     },
     {
-      "id": "perchero-c03",
-      "featured": true,
-      "name": {
-        "es": "Perchero C03",
-        "en": "C03 coat rack"
-      },
+      "id": "balance",
+      "year": 2026,
+      "name": "Balance",
       "type": {
-        "es": "Producto · Universidad de Palermo",
-        "en": "Product · Universidad de Palermo"
+        "es": "Producto digital",
+        "en": "Digital product"
       },
-      "url": "https://www.behance.net/gallery/225992923/Perchero-C03",
-      "image": "/assets/img/work-perchero.webp",
+      "url": "https://balance.divadigitaldesign.com/",
+      "image": "/assets/img/shots/balance-desk.webp",
       "tags": {
         "es": [
-          "Diseño de producto",
-          "Prototipo",
-          "Manual de armado"
+          "Producto",
+          "UX/UI",
+          "React",
+          "Supabase",
+          "IA"
         ],
         "en": [
-          "Product design",
-          "Prototype",
-          "Assembly manual"
+          "Product",
+          "UX/UI",
+          "React",
+          "Supabase",
+          "AI"
         ]
       },
       "description": {
-        "es": "Perchero recibidor pensado para esquinas: una barra de ganchos, un brazo regulable a 90° y una bandeja para llaves y billetera. Madera y hierro, pensado para armarse en casa. Prototipo a escala real, con planos, manual de armado y video.",
-        "en": "An entryway coat rack made for corners: a bar of hooks, an arm that swings 90° and a tray for keys and wallet. Wood and iron, designed to be put together at home. Built as a full-scale prototype, with drawings, an assembly manual and a video."
-      }
+        "es": "App web de finanzas personales que diseñé y programé de punta a punta, publicada y funcionando. Presupuesto del mes, gastos fijos que se marcan como pagados, varias cuentas y monedas sin conversiones, transferencias, notificaciones y carga de movimientos desde una foto o un resumen que lee una IA. Con login, modo oscuro y versión para celular.",
+        "en": "A personal-finance web app I designed and built end to end, live online. Monthly budget, fixed expenses you tick off as paid, several accounts and currencies with no conversions, transfers, notifications, and transactions imported from a photo or a statement that AI reads. With sign-in, dark mode and a mobile version."
+      },
+      "featured": true
+    },
+    {
+      "id": "coinverter",
+      "year": 2026,
+      "name": "Coinverter",
+      "type": {
+        "es": "App web",
+        "en": "Web app"
+      },
+      "url": "https://coinverter.divadigitaldesign.com/",
+      "code": "https://github.com/JuanMeliaDevelops/Coinverter",
+      "image": "/assets/img/shots/coinverter-desk.webp",
+      "tags": {
+        "es": [
+          "UX/UI",
+          "Desarrollo",
+          "API"
+        ],
+        "en": [
+          "UX/UI",
+          "Development",
+          "API"
+        ]
+      },
+      "description": {
+        "es": "Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, blue, MEP, CCL, tarjeta y cripto), otras monedas e historial guardado. Rediseño completo de mi primer proyecto en JavaScript.",
+        "en": "Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. A full redesign of my first JavaScript project."
+      },
+      "featured": true
+    },
+    {
+      "id": "costube",
+      "name": "Costube",
+      "type": {
+        "es": "UX/UI · App mobile",
+        "en": "UX/UI · Mobile app"
+      },
+      "url": "https://www.figma.com/proto/eJztLEna0YfUboXNtRku6q/Costube?type=design&scaling=min-zoom&page-id=0%3A1&node-id=2-970&starting-point-node-id=2%3A970&hide-ui=1",
+      "image": "/assets/img/screens/costube/inicio.webp",
+      "description": {
+        "es": "App mobile para cosplayers: encontrar tutoriales por categoría, seguirlos paso a paso con la lista de materiales y subir los propios. Diseñé el flujo completo —onboarding, registro, búsqueda, tutorial, perfil y carga de contenido— y lo prototipé en Figma.",
+        "en": "A mobile app for cosplayers: find tutorials by category, follow them step by step with the list of materials, and upload your own. I designed the whole flow — onboarding, sign-up, search, tutorial, profile and uploading content — and prototyped it in Figma."
+      },
+      "tags": {
+        "es": [
+          "UX/UI",
+          "Flujo de usuario",
+          "Prototipo"
+        ],
+        "en": [
+          "UX/UI",
+          "User flow",
+          "Prototype"
+        ]
+      },
+      "featured": true
     },
     {
       "id": "cajero-banelco",
@@ -168,33 +226,34 @@
       }
     },
     {
-      "id": "coinverter",
-      "year": 2026,
-      "name": "Coinverter",
-      "type": {
-        "es": "App web",
-        "en": "Web app"
+      "id": "perchero-c03",
+      "featured": true,
+      "name": {
+        "es": "Perchero C03",
+        "en": "C03 coat rack"
       },
-      "url": "https://coinverter.divadigitaldesign.com/",
-      "code": "https://github.com/JuanMeliaDevelops/Coinverter",
-      "image": "/assets/img/shots/coinverter-desk.webp",
+      "type": {
+        "es": "Producto · Universidad de Palermo",
+        "en": "Product · Universidad de Palermo"
+      },
+      "url": "https://www.behance.net/gallery/225992923/Perchero-C03",
+      "image": "/assets/img/work-perchero.webp",
       "tags": {
         "es": [
-          "UX/UI",
-          "Desarrollo",
-          "API"
+          "Diseño de producto",
+          "Prototipo",
+          "Manual de armado"
         ],
         "en": [
-          "UX/UI",
-          "Development",
-          "API"
+          "Product design",
+          "Prototype",
+          "Assembly manual"
         ]
       },
       "description": {
-        "es": "Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, blue, MEP, CCL, tarjeta y cripto), otras monedas e historial guardado. Rediseño completo de mi primer proyecto en JavaScript.",
-        "en": "Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. A full redesign of my first JavaScript project."
-      },
-      "featured": true
+        "es": "Perchero recibidor pensado para esquinas: una barra de ganchos, un brazo regulable a 90° y una bandeja para llaves y billetera. Madera y hierro, pensado para armarse en casa. Prototipo a escala real, con planos, manual de armado y video.",
+        "en": "An entryway coat rack made for corners: a bar of hooks, an arm that swings 90° and a tray for keys and wallet. Wood and iron, designed to be put together at home. Built as a full-scale prototype, with drawings, an assembly manual and a video."
+      }
     },
     {
       "id": "quintas-del-sol",
@@ -274,33 +333,6 @@
       }
     },
     {
-      "id": "balance",
-      "year": 2026,
-      "name": "Balance",
-      "type": {
-        "es": "App web",
-        "en": "Web app"
-      },
-      "url": "https://balance.divadigitaldesign.com/",
-      "image": "/assets/img/shots/balance-desk.webp",
-      "tags": {
-        "es": [
-          "Producto",
-          "UX/UI",
-          "Desarrollo"
-        ],
-        "en": [
-          "Product",
-          "UX/UI",
-          "Development"
-        ]
-      },
-      "description": {
-        "es": "App web de finanzas personales: gastos fijos, facturas e ingresos en cualquier moneda, cada cuenta con su propio presupuesto y sin conversiones. Diseño de producto, UI y desarrollo completo.",
-        "en": "Personal-finance web app: fixed expenses, bills and income in any currency, each account with its own budget and no conversions. Product design, UI and full development."
-      }
-    },
-    {
       "id": "dune-chair",
       "name": "Dune Chair",
       "type": {
@@ -341,20 +373,6 @@
       "description": {
         "es": "Rediseño de packaging.",
         "en": "Packaging redesign."
-      }
-    },
-    {
-      "id": "costube",
-      "name": "Costube",
-      "type": {
-        "es": "UX/UI",
-        "en": "UX/UI"
-      },
-      "url": "https://www.figma.com/proto/eJztLEna0YfUboXNtRku6q/Costube?type=design&scaling=min-zoom&page-id=0%3A1&node-id=2-970&starting-point-node-id=2%3A970&hide-ui=1",
-      "image": "/assets/img/work-costube.webp",
-      "description": {
-        "es": "App para cosplayers.",
-        "en": "App for cosplayers."
       }
     },
     {

@@ -407,6 +407,34 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
 .clips--pair .clip-thumb { height: auto; width: 100%; background: #0b0b0c; }
 .clip:focus-visible .clip-thumb, .clip-pill:focus-visible, .clip-close:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
+/* Pantallas de una app: tira que se desliza de costado y abre cada una en grande (lightbox) */
+.screens { margin-top: 28px; }
+.screens-label { display: flex; gap: 8px; align-items: baseline; margin-bottom: 10px; font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; }
+.screens-label b { font-weight: 400; }
+.screens-label i { font-style: normal; color: var(--ink-3); }
+.screens-row {
+  display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+  padding: 4px 2px 12px; margin: 0 -2px; scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent);
+}
+.screen {
+  flex: none; height: 96px; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #111; cursor: zoom-in; scroll-snap-align: start;
+  box-shadow: 0 0 0 1px var(--line), 0 10px 22px -16px rgba(0,0,0,.45); transition: transform .4s var(--ease), box-shadow .3s;
+}
+.screen img { display: block; height: 100%; width: auto; }
+.screen:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--ink-3), 0 16px 28px -16px rgba(0,0,0,.5); }
+.screen:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 600px) { .screen { height: 84px; } }
+
+/* Tres celulares en fila (app sin versión de escritorio) */
+.stage--phones { display: flex; justify-content: center; align-items: center; gap: 5%; }
+.stage--phones .frame-phone { position: relative; right: auto; bottom: auto; width: 23%; aspect-ratio: 9 / 16; }
+.stage--phones .frame-phone:nth-child(2) { translate: 0 -7%; }
+.stage--phones .frame-phone:nth-child(3) { translate: 0 4%; }
+.stage--phones:hover .frame-phone:nth-child(odd) { transform: translateY(-4%) rotate(-1.5deg); }
+.stage--phones:hover .frame-phone:nth-child(2) { transform: translateY(-4%) rotate(1.5deg); }
+@media (max-width: 600px) { .stage--phones .frame-phone { width: 27%; } }
+
 /* Video vertical en loop dentro del escenario, al lado de la lámina */
 .frame-clip {
   right: 6%; bottom: -5%; width: 24%; aspect-ratio: 9 / 16; z-index: 2;
@@ -596,6 +624,10 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
 .lb-prev { left: 16px; top: 50%; translate: 0 -50%; }
 .lb-next { right: 16px; top: 50%; translate: 0 -50%; }
 .lb-count { position: fixed; bottom: 20px; left: 50%; translate: -50% 0; color: #aaa; font-family: var(--mono); font-size: .75rem; }
+.lb-cap { position: fixed; bottom: 44px; left: 50%; translate: -50% 0; width: min(90vw, 720px); margin: 0; text-align: center; color: #eee; font-size: .95rem; line-height: 1.4; text-wrap: balance; }
+.lb-cap:empty { display: none; }
+.lightbox:has(.lb-cap:not(:empty)) figure { padding-bottom: 104px; }
+.lightbox:has(.lb-cap:not(:empty)) img { max-height: calc(100vh - 168px); }
 
 /* ---------- Páginas legales (términos, privacidad) ---------- */
 .legal { padding-top: calc(68px + clamp(48px, 8vw, 110px)); padding-bottom: clamp(64px, 10vw, 130px); }
