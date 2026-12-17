@@ -112,4 +112,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/costube"/>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://bymeliadesign.com/lena-kemna</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/lena-kemna"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/lena-kemna"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/lena-kemna"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bymeliadesign.com/en/lena-kemna</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/lena-kemna"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/lena-kemna"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/lena-kemna"/>
+    <priority>0.7</priority>
+  </url>
 </urlset>

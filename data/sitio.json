@@ -339,28 +339,29 @@
       "featured": true,
       "name": "Lena Kemna",
       "type": {
-        "es": "Cliente · Póster y sitio web",
-        "en": "Client · Film poster & website"
+        "es": "Cliente · Póster, portadas y sitio web",
+        "en": "Client · Poster, covers & website"
       },
-      "url": "https://www.lenakemna.com/",
+      "url": "https://bymeliadesign.com/lena-kemna",
+      "website": "https://www.lenakemna.com/",
       "image": "/assets/img/shots/lena-desk.webp",
       "tags": {
         "es": [
           "Póster de cine",
+          "Redes sociales",
           "Diseño web",
-          "Squarespace",
-          "Cliente continuo"
+          "Squarespace"
         ],
         "en": [
           "Film poster",
+          "Social media",
           "Web design",
-          "Squarespace",
-          "Ongoing client"
+          "Squarespace"
         ]
       },
       "description": {
-        "es": "Trabajo con Lena Kemna —la primera surfista de olas gigantes de Alemania, apneísta y conferencista— como clienta fija. Diseñé el póster de su primera película, «LENA» (2025), con sus versiones para redes y YouTube. También diseñé y desarrollé su sitio en Squarespace, que sigo actualizando cuando lo necesita, y la ayudo con otras piezas de diseño.",
-        "en": "I work with Lena Kemna — Germany’s first female big wave surfer, freediver and keynote speaker — as an ongoing client. I designed the poster for her first film, “LENA” (2025), along with its versions for social media and YouTube. I also designed and built her Squarespace website, which I keep updating whenever she needs, and I help her with other design pieces."
+        "es": "Trabajo con Lena Kemna —la primera surfista de olas gigantes de Alemania, apneísta y conferencista— como clienta fija. Diseñé el póster de su primera película, «LENA» (2025), con sus versiones para redes y YouTube, y las portadas de reels de «LENA × Women & The Wind». También diseñé y desarrollé su sitio en Squarespace, que sigo actualizando cuando lo necesita.",
+        "en": "I work with Lena Kemna — Germany’s first female big wave surfer, freediver and keynote speaker — as an ongoing client. I designed the poster for her first film, “LENA” (2025), with its versions for social media and YouTube, and the reel covers for “LENA × Women & The Wind”. I also designed and built her Squarespace website, which I keep updating whenever she needs."
       }
     },
     {

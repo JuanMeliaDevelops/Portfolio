@@ -348,8 +348,12 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
   border-radius: 3px; overflow: hidden; rotate: 2.5deg;
   box-shadow: 0 40px 70px -25px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.12);
 }
-.stage--lena .frame-phone { left: 52%; right: auto; bottom: -9%; width: 15%; z-index: 2; border-radius: 16px; }
-.stage--lena .frame-phone img { border-radius: 12px; }
+.frame-reel {
+  left: 50%; bottom: -7%; width: 15%; aspect-ratio: 9 / 16; z-index: 2;
+  border-radius: 6px; overflow: hidden; rotate: -3deg;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.14);
+}
+.stage:hover .frame-reel { transform: translateY(-5%) rotate(1deg); }
 .stage:hover .frame-poster { transform: translateY(-3%) rotate(-1deg); }
 
 @media (max-width: 600px) {
@@ -359,8 +363,7 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
   .frame-phone img { border-radius: 12px; }
   .stage--lena .frame-desk { left: 3%; top: 16%; width: 66%; }
   .frame-poster { right: 3%; top: 10%; width: 31%; }
-  .stage--lena .frame-phone { left: 50%; width: 17%; border-radius: 10px; }
-  .stage--lena .frame-phone img { border-radius: 8px; }
+  .frame-reel { width: 17%; }
 }
 
 /* ---------- Archivo ---------- */
@@ -718,5 +721,14 @@ a.btn--sm::after { content: "↗"; }
 .case-sheet { padding-bottom: clamp(56px, 8vw, 112px); }
 .lamina { border-radius: var(--radius); overflow: hidden; background: #081a54; box-shadow: 0 30px 60px -30px rgba(8, 26, 84, .45); }
 .lamina img { display: block; width: 100%; height: auto; }
+/* Página de caso con galería de piezas (Lena Kemna): filas de igual alto, cada pieza crece según su proporción */
+.case-gallery { padding-bottom: clamp(48px, 8vw, 96px); }
+.gal-block { margin-bottom: clamp(56px, 8vw, 104px); }
+.gal-block h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 500; letter-spacing: -.02em; margin: 0 0 12px; }
+.gal-block > p { max-width: 62ch; color: var(--ink-2); margin: 0 0 28px; }
+.gallery { display: flex; flex-wrap: wrap; gap: clamp(8px, 1.4vw, 16px); margin-bottom: clamp(8px, 1.4vw, 16px); }
+.gallery figure { margin: 0; flex: var(--ar) 1 calc(var(--ar) * 240px); min-width: 0; }
+.gallery img { display: block; width: 100%; height: auto; border-radius: 10px; background: #0c1619; box-shadow: 0 24px 50px -30px rgba(12, 22, 25, .55); }
+@media (max-width: 600px) { .gallery figure { flex-basis: calc(var(--ar) * 150px); } .gallery img { border-radius: 6px; } }
 .lamina--costube { background: #36265a; box-shadow: 0 30px 60px -30px rgba(54, 38, 90, .45); }
 .case-end { justify-content: center; margin-top: 40px; }
