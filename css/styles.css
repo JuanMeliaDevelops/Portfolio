@@ -703,4 +703,5 @@ a.btn--sm::after { content: "↗"; }
 .case-sheet { padding-bottom: clamp(56px, 8vw, 112px); }
 .lamina { border-radius: var(--radius); overflow: hidden; background: #081a54; box-shadow: 0 30px 60px -30px rgba(8, 26, 84, .45); }
 .lamina img { display: block; width: 100%; height: auto; }
+.lamina--costube { background: #36265a; box-shadow: 0 30px 60px -30px rgba(54, 38, 90, .45); }
 .case-end { justify-content: center; margin-top: 40px; }

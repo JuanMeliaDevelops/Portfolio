@@ -39,7 +39,7 @@ Link: https://coinverter.divadigitaldesign.com/ · Código: https://github.com/J
 
 App mobile para cosplayers: encontrar tutoriales por categoría, seguirlos paso a paso con la lista de materiales y subir los propios. Diseñé el flujo completo —onboarding, registro, búsqueda, tutorial, perfil y carga de contenido— y lo prototipé en Figma.
 
-Link: https://www.figma.com/proto/eJztLEna0YfUboXNtRku6q/Costube?type=design&scaling=min-zoom&page-id=0%3A1&node-id=2-970&starting-point-node-id=2%3A970&hide-ui=1
+Link: https://bymeliadesign.com/costube
 
 ### Cajero Banelco — UX/UI · Universidad de Palermo
 
