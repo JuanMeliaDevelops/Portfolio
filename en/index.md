@@ -71,9 +71,9 @@ Website for a senior-care and rehabilitation institute in Canning: a warm, edito
 
 Link: https://www.solariega.com.ar/
 
-### Lena Kemna — Client website
+### Lena Kemna — Client · Film poster & website
 
-Website for Lena Kemna, Germany's first female big wave surfer, freediver and keynote speaker. I designed and built it in Squarespace: a dark, cinematic look with full-screen photography and pages for big wave surfing, speaking, the podcast, films & press and contact.
+I work with Lena Kemna — Germany’s first female big wave surfer, freediver and keynote speaker — as an ongoing client. I designed the poster for her first film, “LENA” (2025), along with its versions for social media and YouTube. I also designed and built her Squarespace website, which I keep updating whenever she needs, and I help her with other design pieces.
 
 Link: https://www.lenakemna.com/
 

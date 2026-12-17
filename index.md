@@ -71,9 +71,9 @@ Sitio para un instituto geriátrico y de rehabilitación en Canning: estética e
 
 Link: https://www.solariega.com.ar/
 
-### Lena Kemna — Sitio para cliente
+### Lena Kemna — Cliente · Póster y sitio web
 
-Sitio para Lena Kemna, la primera surfista de olas gigantes de Alemania, apneísta y conferencista. Lo diseñé y desarrollé en Squarespace: estética oscura y cinematográfica, con fotografía a pantalla completa y secciones de surf, charlas, podcast, películas y prensa, y contacto.
+Trabajo con Lena Kemna —la primera surfista de olas gigantes de Alemania, apneísta y conferencista— como clienta fija. Diseñé el póster de su primera película, «LENA» (2025), con sus versiones para redes y YouTube. También diseñé y desarrollé su sitio en Squarespace, que sigo actualizando cuando lo necesita, y la ayudo con otras piezas de diseño.
 
 Link: https://www.lenakemna.com/
 

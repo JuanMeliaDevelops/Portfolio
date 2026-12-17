@@ -341,11 +341,26 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
 .stage:hover .frame-atm { transform: translateY(-2%); }
 .stage--print:hover .frame-print { transform: rotate(0) scale(1.02); }
 
+/* Lena Kemna: sitio + póster de la película + mobile */
+.stage--lena .frame-desk { left: 4%; top: 13%; width: 63%; }
+.frame-poster {
+  right: 5%; top: 9%; width: 29%; aspect-ratio: 600 / 848; z-index: 1;
+  border-radius: 3px; overflow: hidden; rotate: 2.5deg;
+  box-shadow: 0 40px 70px -25px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.12);
+}
+.stage--lena .frame-phone { left: 52%; right: auto; bottom: -9%; width: 15%; z-index: 2; border-radius: 16px; }
+.stage--lena .frame-phone img { border-radius: 12px; }
+.stage:hover .frame-poster { transform: translateY(-3%) rotate(-1deg); }
+
 @media (max-width: 600px) {
   .stage { border-radius: 16px; aspect-ratio: 5 / 4.4; }
   .frame-desk { left: 5%; top: 10%; width: 82%; }
   .frame-phone { width: 30%; right: 5%; border-radius: 16px; }
   .frame-phone img { border-radius: 12px; }
+  .stage--lena .frame-desk { left: 3%; top: 16%; width: 66%; }
+  .frame-poster { right: 3%; top: 10%; width: 31%; }
+  .stage--lena .frame-phone { left: 50%; width: 17%; border-radius: 10px; }
+  .stage--lena .frame-phone img { border-radius: 8px; }
 }
 
 /* ---------- Archivo ---------- */

@@ -339,24 +339,28 @@
       "featured": true,
       "name": "Lena Kemna",
       "type": {
-        "es": "Sitio para cliente",
-        "en": "Client website"
+        "es": "Cliente · Póster y sitio web",
+        "en": "Client · Film poster & website"
       },
       "url": "https://www.lenakemna.com/",
       "image": "/assets/img/shots/lena-desk.webp",
       "tags": {
         "es": [
+          "Póster de cine",
           "Diseño web",
-          "Squarespace"
+          "Squarespace",
+          "Cliente continuo"
         ],
         "en": [
+          "Film poster",
           "Web design",
-          "Squarespace"
+          "Squarespace",
+          "Ongoing client"
         ]
       },
       "description": {
-        "es": "Sitio para Lena Kemna, la primera surfista de olas gigantes de Alemania, apneísta y conferencista. Lo diseñé y desarrollé en Squarespace: estética oscura y cinematográfica, con fotografía a pantalla completa y secciones de surf, charlas, podcast, películas y prensa, y contacto.",
-        "en": "Website for Lena Kemna, Germany's first female big wave surfer, freediver and keynote speaker. I designed and built it in Squarespace: a dark, cinematic look with full-screen photography and pages for big wave surfing, speaking, the podcast, films & press and contact."
+        "es": "Trabajo con Lena Kemna —la primera surfista de olas gigantes de Alemania, apneísta y conferencista— como clienta fija. Diseñé el póster de su primera película, «LENA» (2025), con sus versiones para redes y YouTube. También diseñé y desarrollé su sitio en Squarespace, que sigo actualizando cuando lo necesita, y la ayudo con otras piezas de diseño.",
+        "en": "I work with Lena Kemna — Germany’s first female big wave surfer, freediver and keynote speaker — as an ongoing client. I designed the poster for her first film, “LENA” (2025), along with its versions for social media and YouTube. I also designed and built her Squarespace website, which I keep updating whenever she needs, and I help her with other design pieces."
       }
     },
     {
