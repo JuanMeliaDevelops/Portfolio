@@ -484,6 +484,7 @@ a.btn--sm::after { content: "↗"; }
   transition: transform .3s var(--ease);
 }
 .stage-pill::after { content: " →"; }
+.stage-pill--banelco { left: 4%; right: auto; color: #0b1d5c; }
 .stage:hover .stage-pill { transform: translateY(-2px); }
 @media (max-width: 600px) {
   .stage--costube .frame-phone { width: 27%; border-radius: 12px; }
