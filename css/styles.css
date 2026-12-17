@@ -445,41 +445,52 @@ a.btn--sm::after { content: "↗"; }
 .cta-note a:hover { color: var(--ink); }
 .screens[hidden] { display: none; }
 
-/* Costube: celulares claros sobre el lila y la forma curva de la propia app */
+/* Costube: misma identidad que la lámina (violeta, mancha malva, círculo verde azulado, logo) */
 .stage--costube {
-  background: radial-gradient(70% 70% at 88% 6%, #fff, transparent 62%), #eee3f0;
+  background: radial-gradient(90% 80% at 15% 0%, rgba(165,140,161,.35), transparent 60%), #36265A;
 }
-.stage--costube::before {
-  content: ""; position: absolute; z-index: 0; left: -18%; bottom: -62%; width: 100%; height: 115%;
-  background: #a283a8; border-radius: 52% 48% 44% 56% / 58% 60% 40% 42%; rotate: -12deg;
+.stage--costube::before { /* mancha malva */
+  content: ""; position: absolute; z-index: 0; right: -16%; top: -22%; width: 58%; height: 72%;
+  background: #A58CA1; border-radius: 58% 42% 52% 48% / 46% 54% 46% 54%; rotate: -14deg;
+  transition: transform 1.2s var(--ease);
+}
+.stage--costube .cos-logo { /* logo en blanco, arriba a la izquierda */
+  position: absolute; z-index: 2; left: 6%; top: 7.5%; width: 21%; height: auto; object-fit: contain;
+  filter: brightness(0) invert(1); opacity: .92;
 }
 .stage--costube .frame-phone {
-  right: auto; bottom: auto; z-index: 1; width: 21.5%; aspect-ratio: 9 / 16;
-  padding: .7%; border-radius: 18px; background: #fff;
-  box-shadow: 0 34px 60px -26px rgba(64, 32, 76, .6), 0 0 0 1px rgba(110, 70, 120, .14);
+  right: auto; bottom: auto; z-index: 1; width: 25%; aspect-ratio: 9 / 16;
+  padding: .8%; border-radius: 20px; background: #17121F;
+  box-shadow: 0 40px 70px -28px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.06);
 }
-.stage--costube .frame-phone img { border-radius: 13px; }
-.stage--costube .frame-phone:nth-child(1) { left: 5%;  top: 23%; rotate: -5deg; }
-.stage--costube .frame-phone:nth-child(2) { left: 27.5%; top: 10%; }
-.stage--costube .frame-phone:nth-child(3) { left: 50%; top: 16%; }
-.stage--costube .frame-phone:nth-child(4) { left: 72.5%; top: 25%; rotate: 5deg; }
-.stage--costube:hover .frame-phone:nth-child(odd) { transform: translateY(-4%); }
-.stage--costube:hover .frame-phone:nth-child(even) { transform: translateY(-6%); }
+.stage--costube .frame-phone img { border-radius: 14px; }
+.stage--costube .frame-phone:nth-child(2) { left: 9%;  top: 34%; rotate: -7deg; }
+.stage--costube .frame-phone:nth-child(3) { left: 37.5%; top: 21%; z-index: 2; }
+.stage--costube .frame-phone:nth-child(4) { left: 66%; top: 34%; rotate: 7deg; }
+.stage--costube .cos-circ { /* círculo verde azulado */
+  position: absolute; z-index: 0; left: -7%; bottom: -16%; width: 30%; aspect-ratio: 1; border-radius: 50%;
+  background: #49757D; transition: transform 1.2s var(--ease);
+}
+.stage--costube:hover .cos-circ { transform: translate(4%, -6%); }
+.stage--costube:hover::before { transform: translate(-3%, 4%) rotate(6deg); }
+.stage--costube:hover .frame-phone:nth-child(2) { transform: translateY(-4%) rotate(-2deg); }
+.stage--costube:hover .frame-phone:nth-child(3) { transform: translateY(-6%); }
+.stage--costube:hover .frame-phone:nth-child(4) { transform: translateY(-4%) rotate(2deg); }
 .stage-pill {
   position: absolute; z-index: 4; right: 4%; bottom: 5.5%;
-  padding: 8px 14px; border-radius: 999px; background: #3d2447; color: #fff;
+  padding: 8px 14px; border-radius: 999px; background: #fff; color: #36265A;
   font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em;
+  box-shadow: 0 10px 24px -10px rgba(0,0,0,.5);
   transition: transform .3s var(--ease);
 }
-.stage-pill::after { content: " ↗"; }
+.stage-pill::after { content: " →"; }
 .stage:hover .stage-pill { transform: translateY(-2px); }
 @media (max-width: 600px) {
-  .stage--costube .frame-phone { width: 23%; border-radius: 12px; }
-  .stage--costube .frame-phone:nth-child(1) { left: 3%; top: 27%; }
-  .stage--costube .frame-phone:nth-child(2) { left: 26.5%; top: 15%; }
-  .stage--costube .frame-phone:nth-child(3) { left: 50%; top: 21%; }
-  .stage--costube .frame-phone:nth-child(4) { left: 73.5%; top: 29%; }
+  .stage--costube .frame-phone { width: 27%; border-radius: 12px; }
   .stage--costube .frame-phone img { border-radius: 9px; }
+  .stage--costube .frame-phone:nth-child(2) { left: 6%; top: 36%; }
+  .stage--costube .frame-phone:nth-child(4) { left: 67%; top: 36%; }
+  .stage--costube .frame-phone:nth-child(3) { left: 36.5%; top: 24%; }
   .stage-pill { font-size: .62rem; padding: 6px 10px; }
 }
 
