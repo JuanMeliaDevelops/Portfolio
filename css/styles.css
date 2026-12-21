@@ -742,5 +742,12 @@ a.btn--sm::after { content: "↗"; }
 .gallery figure { margin: 0; flex: var(--ar) 1 calc(var(--ar) * 240px); min-width: 0; }
 .gallery img { display: block; width: 100%; height: auto; border-radius: 10px; background: #0c1619; box-shadow: 0 24px 50px -30px rgba(12, 22, 25, .55); }
 @media (max-width: 600px) { .gallery figure { flex-basis: calc(var(--ar) * 150px); } .gallery img { border-radius: 6px; } }
+.quote { margin: clamp(32px, 5vw, 56px) 0 0; padding-left: clamp(18px, 2.4vw, 28px); border-left: 2px solid var(--ink); max-width: 62ch; }
+.quote blockquote { margin: 0; }
+.quote blockquote p { margin: 0; font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.45; letter-spacing: -.01em; }
+.quote-tr { margin: 14px 0 0; color: var(--ink-2); font-size: .95rem; }
+html[lang="en"] .quote-tr { display: none; }
+.quote figcaption { margin-top: 14px; font-size: .86rem; color: var(--ink-3); }
+.case-note a { color: var(--ink-2); text-underline-offset: 3px; }
 .lamina--costube { background: #36265a; box-shadow: 0 30px 60px -30px rgba(54, 38, 90, .45); }
 .case-end { justify-content: center; margin-top: 40px; }
