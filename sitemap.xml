@@ -128,4 +128,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/lena-kemna"/>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://bymeliadesign.com/cdh-series</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/cdh-series"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/cdh-series"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/cdh-series"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bymeliadesign.com/en/cdh-series</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/cdh-series"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/cdh-series"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/cdh-series"/>
+    <priority>0.7</priority>
+  </url>
 </urlset>

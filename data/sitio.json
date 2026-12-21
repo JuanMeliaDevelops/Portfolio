@@ -169,6 +169,36 @@
       "featured": true
     },
     {
+      "id": "cdh-series",
+      "featured": true,
+      "name": "Codhino Pro Series",
+      "type": {
+        "es": "Producto web · Esports",
+        "en": "Web product · Esports"
+      },
+      "url": "https://bymeliadesign.com/cdh-series",
+      "website": "https://cdhseries.divadigitaldesign.com/",
+      "image": "/assets/img/cdh/card-desk.webp",
+      "tags": {
+        "es": [
+          "UX/UI",
+          "Data viz",
+          "Esports",
+          "Desarrollo"
+        ],
+        "en": [
+          "UX/UI",
+          "Data viz",
+          "Esports",
+          "Development"
+        ]
+      },
+      "description": {
+        "es": "Sitio del circuito de esports amateur Codhino Pro Series, con League of Legends, Valorant y CS2. Lo diseñé y desarrollé: power ranking, salón de récords, cartas de jugador con estadísticas, un sistema de puntos por series ganadas y vinculación con OP.GG, Tracker.gg y la API de Riot.",
+        "en": "Website for the Codhino Pro Series amateur esports circuit, covering League of Legends, Valorant and CS2. I designed and built it: a power ranking, a hall of records, player cards with stats, a point system based on series won, and links to OP.GG, Tracker.gg and the Riot API."
+      }
+    },
+    {
       "id": "costube",
       "name": "Costube",
       "type": {

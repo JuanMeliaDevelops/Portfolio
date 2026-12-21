@@ -35,6 +35,12 @@ Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, c
 
 Link: https://coinverter.divadigitaldesign.com/ · Code: https://github.com/JuanMeliaDevelops/Coinverter
 
+### Codhino Pro Series — Web product · Esports
+
+Website for the Codhino Pro Series amateur esports circuit, covering League of Legends, Valorant and CS2. I designed and built it: a power ranking, a hall of records, player cards with stats, a point system based on series won, and links to OP.GG, Tracker.gg and the Riot API.
+
+Link: https://bymeliadesign.com/cdh-series
+
 ### Costube — UX/UI · Mobile app
 
 A mobile app for cosplayers: find tutorials by category, follow them step by step with the list of materials, and upload your own. I designed the whole flow — onboarding, sign-up, search, tutorial, profile and uploading content — and prototyped it in Figma.

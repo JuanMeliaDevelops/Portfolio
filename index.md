@@ -35,6 +35,12 @@ Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, 
 
 Link: https://coinverter.divadigitaldesign.com/ · Código: https://github.com/JuanMeliaDevelops/Coinverter
 
+### Codhino Pro Series — Producto web · Esports
+
+Sitio del circuito de esports amateur Codhino Pro Series, con League of Legends, Valorant y CS2. Lo diseñé y desarrollé: power ranking, salón de récords, cartas de jugador con estadísticas, un sistema de puntos por series ganadas y vinculación con OP.GG, Tracker.gg y la API de Riot.
+
+Link: https://bymeliadesign.com/cdh-series
+
 ### Costube — UX/UI · App mobile
 
 App mobile para cosplayers: encontrar tutoriales por categoría, seguirlos paso a paso con la lista de materiales y subir los propios. Diseñé el flujo completo —onboarding, registro, búsqueda, tutorial, perfil y carga de contenido— y lo prototipé en Figma.

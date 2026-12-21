@@ -5,7 +5,7 @@
  *   node tools/build-i18n.js
  *
  * Se editan SOLO las páginas en español de la raíz (index.html, about.html, contact.html,
- * terms.html, privacy.html, banelco.html, costube.html, lena-kemna.html) y data/sitio.json. Los textos en inglés viven en los atributos data-en*.
+ * terms.html, privacy.html, banelco.html, costube.html, lena-kemna.html, cdh-series.html) y data/sitio.json. Los textos en inglés viven en los atributos data-en*.
  * El script:
  *   - inserta el JSON-LD de cada página entre <!-- jsonld:start --> y <!-- jsonld:end -->
  *     (reescribe las páginas en español; correrlo dos veces no cambia nada),
@@ -29,6 +29,7 @@ const PAGES = [
   { file: 'banelco.html', es: '/banelco', en: '/en/banelco', kind: 'case',    crumb: { es: 'Cajero Banelco', en: 'Banelco ATM' }, og: '/assets/img/banelco/og.jpg?v=3' },
   { file: 'costube.html', es: '/costube', en: '/en/costube', kind: 'case',    crumb: { es: 'Costube', en: 'Costube' }, og: '/assets/img/costube/og.jpg' },
   { file: 'lena-kemna.html', es: '/lena-kemna', en: '/en/lena-kemna', kind: 'case', crumb: { es: 'Lena Kemna', en: 'Lena Kemna' }, og: '/assets/img/lena/og.jpg' },
+  { file: 'cdh-series.html', es: '/cdh-series', en: '/en/cdh-series', kind: 'case', crumb: { es: 'Codhino Pro Series', en: 'Codhino Pro Series' }, og: '/assets/img/cdh/og.jpg' },
 ];
 
 const pick = (v, l) => (v && typeof v === 'object' && !Array.isArray(v) ? v[l] ?? v.es : v);
