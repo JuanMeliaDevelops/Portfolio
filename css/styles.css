@@ -485,9 +485,6 @@ a.btn--sm::after { content: "↗"; }
 }
 .stage-pill::after { content: " →"; }
 .stage-pill--banelco { left: 4%; right: auto; color: #0b1d5c; }
-.stage-pill--cdh { left: 4%; right: auto; background: #d9ab45; color: #0b0e13; }
-.stage--cdh .frame-desk { box-shadow: 0 40px 80px -30px rgba(0,0,0,.75), 0 0 0 1px rgba(217,171,69,.25); }
-.stage--cdh .frame-phone { box-shadow: 0 30px 60px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(217,171,69,.35); }
 .stage:hover .stage-pill { transform: translateY(-2px); }
 @media (max-width: 600px) {
   .stage--costube .frame-phone { width: 27%; border-radius: 12px; }

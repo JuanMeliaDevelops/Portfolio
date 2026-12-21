@@ -35,12 +35,6 @@ Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, 
 
 Link: https://coinverter.divadigitaldesign.com/ · Código: https://github.com/JuanMeliaDevelops/Coinverter
 
-### Codhino Pro Series — Producto web · Esports
-
-Sitio del circuito de esports amateur Codhino Pro Series, con League of Legends, Valorant y CS2. Lo diseñé y desarrollé: power ranking, salón de récords, cartas de jugador con estadísticas, un sistema de puntos por series ganadas y vinculación con OP.GG, Tracker.gg y la API de Riot.
-
-Link: https://bymeliadesign.com/cdh-series
-
 ### Costube — UX/UI · App mobile
 
 App mobile para cosplayers: encontrar tutoriales por categoría, seguirlos paso a paso con la lista de materiales y subir los propios. Diseñé el flujo completo —onboarding, registro, búsqueda, tutorial, perfil y carga de contenido— y lo prototipé en Figma.
@@ -85,6 +79,7 @@ Link: https://bymeliadesign.com/lena-kemna
 
 ## Más proyectos
 
+- [Codhino Pro Series](https://bymeliadesign.com/cdh-series) — Proyecto personal · Esports: Proyecto entre amigos: el sitio de nuestro circuito de esports amateur Codhino Pro Series, con League of Legends, Valorant y CS2. Lo diseñé y desarrollé: power ranking, salón de récords, cartas de jugador con estadísticas, un sistema de puntos por series ganadas y vinculación con OP.GG, Tracker.gg y la API de Riot.
 - [Dune Chair](https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design) — Producto · Concepto: Sillas conceptuales para los Fremen y los Harkonnen de Dune: dos culturas, dos materialidades, dos formas de sentarse. IA como herramienta de exploración, con foco en la forma y la narrativa visual.
 - [Salsas Listas Arcor](https://www.behance.net/gallery/227927715/Rediseno-Salsa-Arcor-Packaging) — Packaging: Rediseño de packaging.
 - [Semáforo para bicisendas](https://www.behance.net/gallery/208387365/Diseno-de-Semaforo-para-Bicisendas) — Producto: Ergonomía, Universidad de Palermo.

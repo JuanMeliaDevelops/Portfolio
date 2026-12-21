@@ -35,12 +35,6 @@ Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, c
 
 Link: https://coinverter.divadigitaldesign.com/ · Code: https://github.com/JuanMeliaDevelops/Coinverter
 
-### Codhino Pro Series — Web product · Esports
-
-Website for the Codhino Pro Series amateur esports circuit, covering League of Legends, Valorant and CS2. I designed and built it: a power ranking, a hall of records, player cards with stats, a point system based on series won, and links to OP.GG, Tracker.gg and the Riot API.
-
-Link: https://bymeliadesign.com/cdh-series
-
 ### Costube — UX/UI · Mobile app
 
 A mobile app for cosplayers: find tutorials by category, follow them step by step with the list of materials, and upload your own. I designed the whole flow — onboarding, sign-up, search, tutorial, profile and uploading content — and prototyped it in Figma.
@@ -85,6 +79,7 @@ Link: https://bymeliadesign.com/lena-kemna
 
 ## More projects
 
+- [Codhino Pro Series](https://bymeliadesign.com/cdh-series) — Side project · Esports: A side project among friends: the website for our Codhino Pro Series amateur esports circuit, covering League of Legends, Valorant and CS2. I designed and built it: a power ranking, a hall of records, player cards with stats, a point system based on series won, and links to OP.GG, Tracker.gg and the Riot API.
 - [Dune Chair](https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design) — Product · Concept: Concept chairs for the Fremen and Harkonnen of Dune: two cultures, two materials, two ways of sitting. AI as an exploration tool, with the focus on form and visual narrative.
 - [Arcor ready-made sauces](https://www.behance.net/gallery/227927715/Rediseno-Salsa-Arcor-Packaging) — Packaging: Packaging redesign.
 - [Bike-lane traffic light](https://www.behance.net/gallery/208387365/Diseno-de-Semaforo-para-Bicisendas) — Product: Ergonomics, Universidad de Palermo.
