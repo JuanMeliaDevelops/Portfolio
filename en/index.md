@@ -84,7 +84,6 @@ Link: https://bymeliadesign.com/lena-kemna
 - [Arcor ready-made sauces](https://www.behance.net/gallery/227927715/Rediseno-Salsa-Arcor-Packaging) — Packaging: Packaging redesign.
 - [Bike-lane traffic light](https://www.behance.net/gallery/208387365/Diseno-de-Semaforo-para-Bicisendas) — Product: Ergonomics, Universidad de Palermo.
 - [Diagnóstico Buenos Aires](https://juanmeliadevelops.github.io/diagnosticoBuenosAires/) — Web: Website for a medical center.
-- [Colgate Everywhere](https://www.behance.net/gallery/207870889/Colgate-Everywhere-by-Publicity-Crew) — Advertising: Ad campaign, Universidad de Palermo.
 
 ## About
 

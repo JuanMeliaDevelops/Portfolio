@@ -84,7 +84,6 @@ Link: https://bymeliadesign.com/lena-kemna
 - [Salsas Listas Arcor](https://www.behance.net/gallery/227927715/Rediseno-Salsa-Arcor-Packaging) — Packaging: Rediseño de packaging.
 - [Semáforo para bicisendas](https://www.behance.net/gallery/208387365/Diseno-de-Semaforo-para-Bicisendas) — Producto: Ergonomía, Universidad de Palermo.
 - [Diagnóstico Buenos Aires](https://juanmeliadevelops.github.io/diagnosticoBuenosAires/) — Web: Sitio para un centro médico.
-- [Colgate Everywhere](https://www.behance.net/gallery/207870889/Colgate-Everywhere-by-Publicity-Crew) — Publicidad: Campaña publicitaria, Universidad de Palermo.
 
 ## Sobre mí
 

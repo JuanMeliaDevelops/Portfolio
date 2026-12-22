@@ -467,20 +467,6 @@
         "es": "Sitio para un centro médico.",
         "en": "Website for a medical center."
       }
-    },
-    {
-      "id": "colgate-everywhere",
-      "name": "Colgate Everywhere",
-      "type": {
-        "es": "Publicidad",
-        "en": "Advertising"
-      },
-      "url": "https://www.behance.net/gallery/207870889/Colgate-Everywhere-by-Publicity-Crew",
-      "image": "/assets/img/works-colgate.webp",
-      "description": {
-        "es": "Campaña publicitaria, Universidad de Palermo.",
-        "en": "Ad campaign, Universidad de Palermo."
-      }
     }
   ]
 }
