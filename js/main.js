@@ -243,7 +243,8 @@
     closeBtn.addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });   // clic en el fondo
     dlg.addEventListener('close', () => { dv.pause(); dv.removeAttribute('src'); dv.load(); });
-    clipBtns.forEach(b => b.addEventListener('click', () => {
+    clipBtns.forEach(b => b.addEventListener('click', e => {
+      e.preventDefault();   // el video del escenario vive dentro del link a la página
       const [w, h] = (b.dataset.ratio || '16/9').split('/').map(Number);
       dv.style.setProperty('--r', (w / h).toFixed(4));
       dv.loop = 'loop' in b.dataset;

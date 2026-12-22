@@ -1,6 +1,6 @@
 # Juani Melia — Diseñador de producto y desarrollador web
 
-> Diseñador de producto de la Universidad de Palermo, terminando la Licenciatura en Diseño, y freelance web con Diva Digital Design. Diseña objetos, interfaces y sitios web, y también los desarrolla. Disponible para trabajar y abierto a propuestas laborales (2026).
+> Diseñador de producto de la Universidad de Palermo, terminando la Licenciatura en Diseño, y freelance web con divadigitaldesign. Diseña objetos, interfaces y sitios web, y también los desarrolla. Disponible para trabajar y abierto a propuestas laborales (2026).
 
 - Sitio: https://bymeliadesign.com/ (English: https://bymeliadesign.com/en/)
 - Email: contact@bymeliadesign.com
@@ -90,7 +90,7 @@ Link: https://coinverter.divadigitaldesign.com/ · Código: https://github.com/J
 
 ## Sobre mí
 
-Diseñador de producto de la Universidad de Palermo, freelance web con Diva Digital Design. Fuera del trabajo: música, arte visual, deportes, videojuegos y naturaleza.
+Diseñador de producto de la Universidad de Palermo, freelance web con divadigitaldesign. Fuera del trabajo: música, arte visual, deportes, videojuegos y naturaleza.
 
 [Más sobre mí](https://bymeliadesign.com/about)
 

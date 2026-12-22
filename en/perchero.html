@@ -41,7 +41,7 @@
         "url": "https://bymeliadesign.com/en/",
         "image": "https://bymeliadesign.com/assets/img/avatar.webp",
         "jobTitle": "Product designer and web developer",
-        "description": "Product designer from Universidad de Palermo, finishing a Bachelor’s in Design, and freelance web designer with Diva Digital Design. Designs objects, interfaces and websites, and builds them too.",
+        "description": "Product designer from Universidad de Palermo, finishing a Bachelor’s in Design, and freelance web designer with divadigitaldesign. Designs objects, interfaces and websites, and builds them too.",
         "email": "mailto:contact@bymeliadesign.com",
         "address": {
           "@type": "PostalAddress",
@@ -87,7 +87,7 @@
         "url": "https://bymeliadesign.com/en/",
         "logo": "https://bymeliadesign.com/assets/img/favicon-192.png",
         "image": "https://bymeliadesign.com/assets/hero/og.jpg",
-        "description": "Product designer from Universidad de Palermo, finishing a Bachelor’s in Design, and freelance web designer with Diva Digital Design. Designs objects, interfaces and websites, and builds them too. Available for work and open to job offers (2026).",
+        "description": "Product designer from Universidad de Palermo, finishing a Bachelor’s in Design, and freelance web designer with divadigitaldesign. Designs objects, interfaces and websites, and builds them too. Available for work and open to job offers (2026).",
         "email": "contact@bymeliadesign.com",
         "founder": {
           "@id": "https://bymeliadesign.com/#person"
@@ -231,7 +231,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="/css/styles.css?v=5af6e4d8">
+  <link rel="stylesheet" href="/css/styles.css?v=60315145">
 
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-J5NZPCWP5F"></script>
@@ -243,7 +243,7 @@
   </script>
   <script>document.documentElement.classList.add("js")</script>
   <script src="/js/webmcp.js" defer></script>
-  <script src="/js/main.js?v=2e9fd517" defer></script>
+  <script src="/js/main.js?v=3f5c0568" defer></script>
 </head>
 
 <body>
@@ -255,7 +255,7 @@
 
       <nav class="nav" id="nav" aria-label="Main" data-en-aria-label="Main" data-es-aria-label="Principal">
         <a href="./#work" data-en="Work" data-es="Trabajos">Work</a>
-        <a href="about" data-en="About" data-es="Sobre mí">About</a>
+        <a href="about" data-en="About me" data-es="Sobre mí">About me</a>
         <a href="/cv/JuanMelia-CV-en.pdf" data-cv target="_blank" rel="noopener">CV</a>
         <a href="./#contact" data-en="Contact" data-es="Contacto">Contact</a>
         <span class="nav-social nav-social--menu">
@@ -281,8 +281,9 @@
   </header>
 
   <main id="main">
-    <section class="case-hero">
+    <section class="case-hero case-hero--video">
       <div class="wrap">
+        <div class="case-intro">
         <a class="case-back" href="./#perchero" data-en="← Back to work" data-es="← Volver a trabajos">← Back to work</a>
         <p class="label"><span class="dot"></span><span data-en="Case study · Product design · Universidad de Palermo" data-es="Caso de estudio · Diseño de producto · Universidad de Palermo">Case study · Product design · Universidad de Palermo</span></p>
         <h1 data-en="C03 coat rack" data-es="Perchero C03">C03 coat rack</h1>
@@ -291,12 +292,17 @@
           <a class="btn" href="#planos"><span data-en="Technical drawings" data-es="Ver planos">Technical drawings</span></a>
           <a class="btn btn--ghost" href="#manual"><span data-en="Assembly manual" data-es="Manual de armado">Assembly manual</span></a>
         </div>
+        </div>
+        <button class="case-video" type="button" data-video="/assets/video/perchero-armado.mp4" data-ratio="9/16" aria-label="Watch the full assembly video, 1:51" data-en-aria-label="Watch the full assembly video, 1:51" data-es-aria-label="Ver el video de armado completo, 1:51">
+          <video muted loop playsinline preload="none" poster="/assets/video/perchero-montaje.webp" data-src="/assets/video/perchero-montaje.mp4" data-src-webm="/assets/video/perchero-montaje.webm" width="576" height="1024"></video>
+          <span class="case-video-cta"><span data-en="Watch the video" data-es="Ver el video">Watch the video</span><i>1:51</i></span>
+        </button>
         <dl class="facts">
           <div><dt data-en="Size" data-es="Medidas">Size</dt><dd>700 × 830 × 250 mm</dd></div>
           <div><dt data-en="Materials" data-es="Materiales">Materials</dt><dd data-en="Wood and iron" data-es="Madera y hierro">Wood and iron</dd></div>
           <div><dt data-en="Arm" data-es="Brazo">Arm</dt><dd data-en="295 mm, swings 90°" data-es="295 mm, regulable 90°">295 mm, swings 90°</dd></div>
           <div><dt data-en="Assembly" data-es="Armado">Assembly</dt><dd data-en="4 steps, screwed to the wall" data-es="4 pasos, atornillado a la pared">4 steps, screwed to the wall</dd></div>
-          <div><dt data-en="Tools" data-es="Herramientas">Tools</dt><dd>Shapr3D · KeyShot · Illustrator</dd></div>
+          <div><dt data-en="Tools" data-es="Herramientas">Tools</dt><dd>Fusion 360 · KeyShot · Illustrator</dd></div>
         </dl>
       </div>
     </section>
@@ -304,7 +310,7 @@
     <section class="case-gallery" id="proyecto" aria-label="Project" data-en-aria-label="Project" data-es-aria-label="Proyecto">
       <div class="wrap">
         <div class="gallery gallery--lead">
-          <figure style="--ar: 0.7949"><img src="/assets/img/perchero/foto-uso.webp" srcset="/assets/img/perchero/foto-uso-500.webp 500w, /assets/img/perchero/foto-uso.webp 1000w" sizes="(min-width: 1320px) 400px, (min-width: 601px) 33vw, 94vw" width="1000" height="1258" fetchpriority="high" alt="The coat rack installed and in use: jacket and hoodie on the hooks, a cap on the arm and keys on the tray." data-en-alt="The coat rack installed and in use: jacket and hoodie on the hooks, a cap on the arm and keys on the tray." data-es-alt="El perchero instalado y en uso: campera y buzo en los ganchos, gorra en el brazo y llaves en la bandeja."></figure>
+          <figure style="--ar: 0.7949"><img src="/assets/img/perchero/foto-uso.webp" srcset="/assets/img/perchero/foto-uso-500.webp 500w, /assets/img/perchero/foto-uso.webp 1000w" sizes="(min-width: 1320px) 400px, (min-width: 601px) 33vw, 94vw" width="1000" height="1258" loading="lazy" decoding="async" alt="The coat rack installed and in use: jacket and hoodie on the hooks, a cap on the arm and keys on the tray." data-en-alt="The coat rack installed and in use: jacket and hoodie on the hooks, a cap on the arm and keys on the tray." data-es-alt="El perchero instalado y en uso: campera y buzo en los ganchos, gorra en el brazo y llaves en la bandeja."></figure>
           <figure style="--ar: 0.7496"><img src="/assets/img/perchero/foto-vacio.webp" srcset="/assets/img/perchero/foto-vacio-500.webp 500w, /assets/img/perchero/foto-vacio.webp 1000w" sizes="(min-width: 1320px) 400px, (min-width: 601px) 33vw, 47vw" width="1000" height="1334" loading="lazy" decoding="async" alt="The full-scale prototype installed in a corner, empty." data-en-alt="The full-scale prototype installed in a corner, empty." data-es-alt="El prototipo a escala real instalado en una esquina, vacío."></figure>
           <figure style="--ar: 0.8681"><img src="/assets/img/perchero/foto-pared.webp" srcset="/assets/img/perchero/foto-pared-500.webp 500w, /assets/img/perchero/foto-pared.webp 1000w" sizes="(min-width: 1320px) 400px, (min-width: 601px) 33vw, 47vw" width="1000" height="1152" loading="lazy" decoding="async" alt="The coat rack on a white wall with a jacket, a cap and a bag." data-en-alt="The coat rack on a white wall with a jacket, a cap and a bag." data-es-alt="El perchero sobre una pared blanca con campera, gorra y bolso."></figure>
         </div>
@@ -379,12 +385,6 @@
             <figure style="--ar: 0.7071"><button class="zoom" type="button" data-full="/assets/img/perchero/manual-piezas.webp"><img src="/assets/img/perchero/manual-piezas-600.webp" srcset="/assets/img/perchero/manual-piezas-600.webp 600w, /assets/img/perchero/manual-piezas.webp 1200w" sizes="(min-width: 1320px) 400px, (min-width: 601px) 33vw, 47vw" width="1200" height="1697" loading="lazy" decoding="async" alt="Page 1: parts identification, with the numbered exploded view." data-en-alt="Page 1: parts identification, with the numbered exploded view." data-es-alt="Página 1: identificación de piezas, con el despiece numerado."></button></figure>
             <figure style="--ar: 0.7071"><button class="zoom" type="button" data-full="/assets/img/perchero/manual-armado.webp"><img src="/assets/img/perchero/manual-armado-600.webp" srcset="/assets/img/perchero/manual-armado-600.webp 600w, /assets/img/perchero/manual-armado.webp 1200w" sizes="(min-width: 1320px) 400px, (min-width: 601px) 33vw, 47vw" width="1200" height="1697" loading="lazy" decoding="async" alt="Page 2: the four assembly steps and the dimensions." data-en-alt="Page 2: the four assembly steps and the dimensions." data-es-alt="Página 2: los cuatro pasos de armado y las medidas."></button></figure>
           </div>
-          <div class="clips">
-            <button class="clip clip--tall" type="button" data-video="/assets/video/perchero-armado.mp4" data-ratio="9/16">
-              <span class="clip-thumb"><img src="/assets/video/perchero-armado.webp" width="216" height="384" loading="lazy" alt=""></span>
-              <span class="clip-label"><b data-en="Assembly video" data-es="Video de armado">Assembly video</b><i>1:51</i></span>
-            </button>
-          </div>
         </div>
 
         <div class="hero-actions case-end">
@@ -409,7 +409,7 @@
     <div class="wrap">
       <span>© <span data-year>2026</span> Juani Melia</span>
       <nav aria-label="Footer" data-en-aria-label="Footer" data-es-aria-label="Pie">
-        <a href="about" data-en="About" data-es="Sobre mí">About</a>
+        <a href="about" data-en="About me" data-es="Sobre mí">About me</a>
         <a href="contact" data-en="Contact" data-es="Contacto">Contact</a>
         <a href="terms" data-en="Terms" data-es="Términos">Terms</a>
         <a href="privacy" data-en="Privacy" data-es="Privacidad">Privacy</a>

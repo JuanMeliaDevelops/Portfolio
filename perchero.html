@@ -41,7 +41,7 @@
         "url": "https://bymeliadesign.com/",
         "image": "https://bymeliadesign.com/assets/img/avatar.webp",
         "jobTitle": "Diseñador de producto y desarrollador web",
-        "description": "Diseñador de producto de la Universidad de Palermo, terminando la Licenciatura en Diseño, y freelance web con Diva Digital Design. Diseña objetos, interfaces y sitios web, y también los desarrolla.",
+        "description": "Diseñador de producto de la Universidad de Palermo, terminando la Licenciatura en Diseño, y freelance web con divadigitaldesign. Diseña objetos, interfaces y sitios web, y también los desarrolla.",
         "email": "mailto:contact@bymeliadesign.com",
         "address": {
           "@type": "PostalAddress",
@@ -87,7 +87,7 @@
         "url": "https://bymeliadesign.com/",
         "logo": "https://bymeliadesign.com/assets/img/favicon-192.png",
         "image": "https://bymeliadesign.com/assets/hero/og.jpg",
-        "description": "Diseñador de producto de la Universidad de Palermo, terminando la Licenciatura en Diseño, y freelance web con Diva Digital Design. Diseña objetos, interfaces y sitios web, y también los desarrolla. Disponible para trabajar y abierto a propuestas laborales (2026).",
+        "description": "Diseñador de producto de la Universidad de Palermo, terminando la Licenciatura en Diseño, y freelance web con divadigitaldesign. Diseña objetos, interfaces y sitios web, y también los desarrolla. Disponible para trabajar y abierto a propuestas laborales (2026).",
         "email": "contact@bymeliadesign.com",
         "founder": {
           "@id": "https://bymeliadesign.com/#person"
@@ -231,7 +231,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="/css/styles.css?v=5af6e4d8">
+  <link rel="stylesheet" href="/css/styles.css?v=60315145">
 
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-J5NZPCWP5F"></script>
@@ -243,7 +243,7 @@
   </script>
   <script>document.documentElement.classList.add("js")</script>
   <script src="/js/webmcp.js" defer></script>
-  <script src="/js/main.js?v=2e9fd517" defer></script>
+  <script src="/js/main.js?v=3f5c0568" defer></script>
 </head>
 
 <body>
@@ -255,7 +255,7 @@
 
       <nav class="nav" id="nav" aria-label="Principal" data-en-aria-label="Main">
         <a href="./#work" data-en="Work">Trabajos</a>
-        <a href="about" data-en="About">Sobre mí</a>
+        <a href="about" data-en="About me">Sobre mí</a>
         <a href="/cv/JuanMelia-CV-es.pdf" data-cv target="_blank" rel="noopener">CV</a>
         <a href="./#contact" data-en="Contact">Contacto</a>
         <span class="nav-social nav-social--menu">
@@ -281,8 +281,9 @@
   </header>
 
   <main id="main">
-    <section class="case-hero">
+    <section class="case-hero case-hero--video">
       <div class="wrap">
+        <div class="case-intro">
         <a class="case-back" href="./#perchero" data-en="← Back to work">← Volver a trabajos</a>
         <p class="label"><span class="dot"></span><span data-en="Case study · Product design · Universidad de Palermo">Caso de estudio · Diseño de producto · Universidad de Palermo</span></p>
         <h1 data-en="C03 coat rack">Perchero C03</h1>
@@ -291,12 +292,17 @@
           <a class="btn" href="#planos"><span data-en="Technical drawings">Ver planos</span></a>
           <a class="btn btn--ghost" href="#manual"><span data-en="Assembly manual">Manual de armado</span></a>
         </div>
+        </div>
+        <button class="case-video" type="button" data-video="/assets/video/perchero-armado.mp4" data-ratio="9/16" aria-label="Ver el video de armado completo, 1:51" data-en-aria-label="Watch the full assembly video, 1:51">
+          <video muted loop playsinline preload="none" poster="/assets/video/perchero-montaje.webp" data-src="/assets/video/perchero-montaje.mp4" data-src-webm="/assets/video/perchero-montaje.webm" width="576" height="1024"></video>
+          <span class="case-video-cta"><span data-en="Watch the video">Ver el video</span><i>1:51</i></span>
+        </button>
         <dl class="facts">
           <div><dt data-en="Size">Medidas</dt><dd>700 × 830 × 250 mm</dd></div>
           <div><dt data-en="Materials">Materiales</dt><dd data-en="Wood and iron">Madera y hierro</dd></div>
           <div><dt data-en="Arm">Brazo</dt><dd data-en="295 mm, swings 90°">295 mm, regulable 90°</dd></div>
           <div><dt data-en="Assembly">Armado</dt><dd data-en="4 steps, screwed to the wall">4 pasos, atornillado a la pared</dd></div>
-          <div><dt data-en="Tools">Herramientas</dt><dd>Shapr3D · KeyShot · Illustrator</dd></div>
+          <div><dt data-en="Tools">Herramientas</dt><dd>Fusion 360 · KeyShot · Illustrator</dd></div>
         </dl>
       </div>
     </section>
@@ -304,7 +310,7 @@
     <section class="case-gallery" id="proyecto" aria-label="Proyecto" data-en-aria-label="Project">
       <div class="wrap">
         <div class="gallery gallery--lead">
-          <figure style="--ar: 0.7949"><img src="/assets/img/perchero/foto-uso.webp" srcset="/assets/img/perchero/foto-uso-500.webp 500w, /assets/img/perchero/foto-uso.webp 1000w" sizes="(min-width: 1320px) 400px, (min-width: 601px) 33vw, 94vw" width="1000" height="1258" fetchpriority="high" alt="El perchero instalado y en uso: campera y buzo en los ganchos, gorra en el brazo y llaves en la bandeja." data-en-alt="The coat rack installed and in use: jacket and hoodie on the hooks, a cap on the arm and keys on the tray."></figure>
+          <figure style="--ar: 0.7949"><img src="/assets/img/perchero/foto-uso.webp" srcset="/assets/img/perchero/foto-uso-500.webp 500w, /assets/img/perchero/foto-uso.webp 1000w" sizes="(min-width: 1320px) 400px, (min-width: 601px) 33vw, 94vw" width="1000" height="1258" loading="lazy" decoding="async" alt="El perchero instalado y en uso: campera y buzo en los ganchos, gorra en el brazo y llaves en la bandeja." data-en-alt="The coat rack installed and in use: jacket and hoodie on the hooks, a cap on the arm and keys on the tray."></figure>
           <figure style="--ar: 0.7496"><img src="/assets/img/perchero/foto-vacio.webp" srcset="/assets/img/perchero/foto-vacio-500.webp 500w, /assets/img/perchero/foto-vacio.webp 1000w" sizes="(min-width: 1320px) 400px, (min-width: 601px) 33vw, 47vw" width="1000" height="1334" loading="lazy" decoding="async" alt="El prototipo a escala real instalado en una esquina, vacío." data-en-alt="The full-scale prototype installed in a corner, empty."></figure>
           <figure style="--ar: 0.8681"><img src="/assets/img/perchero/foto-pared.webp" srcset="/assets/img/perchero/foto-pared-500.webp 500w, /assets/img/perchero/foto-pared.webp 1000w" sizes="(min-width: 1320px) 400px, (min-width: 601px) 33vw, 47vw" width="1000" height="1152" loading="lazy" decoding="async" alt="El perchero sobre una pared blanca con campera, gorra y bolso." data-en-alt="The coat rack on a white wall with a jacket, a cap and a bag."></figure>
         </div>
@@ -379,12 +385,6 @@
             <figure style="--ar: 0.7071"><button class="zoom" type="button" data-full="/assets/img/perchero/manual-piezas.webp"><img src="/assets/img/perchero/manual-piezas-600.webp" srcset="/assets/img/perchero/manual-piezas-600.webp 600w, /assets/img/perchero/manual-piezas.webp 1200w" sizes="(min-width: 1320px) 400px, (min-width: 601px) 33vw, 47vw" width="1200" height="1697" loading="lazy" decoding="async" alt="Página 1: identificación de piezas, con el despiece numerado." data-en-alt="Page 1: parts identification, with the numbered exploded view."></button></figure>
             <figure style="--ar: 0.7071"><button class="zoom" type="button" data-full="/assets/img/perchero/manual-armado.webp"><img src="/assets/img/perchero/manual-armado-600.webp" srcset="/assets/img/perchero/manual-armado-600.webp 600w, /assets/img/perchero/manual-armado.webp 1200w" sizes="(min-width: 1320px) 400px, (min-width: 601px) 33vw, 47vw" width="1200" height="1697" loading="lazy" decoding="async" alt="Página 2: los cuatro pasos de armado y las medidas." data-en-alt="Page 2: the four assembly steps and the dimensions."></button></figure>
           </div>
-          <div class="clips">
-            <button class="clip clip--tall" type="button" data-video="/assets/video/perchero-armado.mp4" data-ratio="9/16">
-              <span class="clip-thumb"><img src="/assets/video/perchero-armado.webp" width="216" height="384" loading="lazy" alt=""></span>
-              <span class="clip-label"><b data-en="Assembly video">Video de armado</b><i>1:51</i></span>
-            </button>
-          </div>
         </div>
 
         <div class="hero-actions case-end">
@@ -409,7 +409,7 @@
     <div class="wrap">
       <span>© <span data-year>2026</span> Juani Melia</span>
       <nav aria-label="Pie" data-en-aria-label="Footer">
-        <a href="about" data-en="About">Sobre mí</a>
+        <a href="about" data-en="About me">Sobre mí</a>
         <a href="contact" data-en="Contact">Contacto</a>
         <a href="terms" data-en="Terms">Términos</a>
         <a href="privacy" data-en="Privacy">Privacidad</a>
