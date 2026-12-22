@@ -710,7 +710,7 @@ a.btn--sm::after { content: "↗"; }
 .gallery > * { break-inside: avoid; margin-bottom: 16px; }
 .gallery > [hidden] { display: none; }
 .g-item {
-  display: block; width: 100%; padding: 0; border: 0; background: var(--surface); cursor: zoom-in;
+  display: block; width: 100%; padding: 0; border: 0; background: var(--surface); cursor: pointer;
   border-radius: 10px; overflow: hidden;
 }
 .g-item img, .g-item video { width: 100%; height: auto; transition: transform .6s var(--ease), opacity .3s; }
