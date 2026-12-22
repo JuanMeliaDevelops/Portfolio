@@ -469,23 +469,6 @@
       }
     },
     {
-      "id": "semaforo",
-      "name": {
-        "es": "Semáforo para bicisendas",
-        "en": "Bike-lane traffic light"
-      },
-      "type": {
-        "es": "Producto",
-        "en": "Product"
-      },
-      "url": "https://www.behance.net/gallery/208387365/Diseno-de-Semaforo-para-Bicisendas",
-      "image": "/assets/img/work-semaforo.webp",
-      "description": {
-        "es": "Ergonomía, Universidad de Palermo.",
-        "en": "Ergonomics, Universidad de Palermo."
-      }
-    },
-    {
       "id": "diagnostico-buenos-aires",
       "name": "Diagnóstico Buenos Aires",
       "type": {
