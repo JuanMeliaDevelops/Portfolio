@@ -129,6 +129,22 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://bymeliadesign.com/perchero</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/perchero"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/perchero"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/perchero"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bymeliadesign.com/en/perchero</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/perchero"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/perchero"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/perchero"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bymeliadesign.com/metegol</loc>
     <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/metegol"/>

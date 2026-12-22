@@ -51,7 +51,7 @@ Link: https://bymeliadesign.com/banelco
 
 Perchero recibidor pensado para esquinas: una barra de ganchos, un brazo regulable a 90° y una bandeja para llaves y billetera. Madera y hierro, pensado para armarse en casa. Prototipo a escala real, con planos, manual de armado y video.
 
-Link: https://www.behance.net/gallery/225992923/Perchero-C03
+Link: https://bymeliadesign.com/perchero
 
 ### Lena Kemna — Cliente · Póster, portadas y sitio web
 

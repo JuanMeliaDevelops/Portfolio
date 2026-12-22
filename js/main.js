@@ -93,7 +93,7 @@
   }));
   const t = (es, en) => (lang === 'en' ? en : es);
 
-  /* ---------- Bajada animada: "Ver trabajos" y "Contacto" en el home, y los botones del caso Metegol ----------
+  /* ---------- Bajada animada: "Ver trabajos" y "Contacto" en el home, y los botones de los casos Metegol y Perchero ----------
      Curva suave de entrada y salida, con la duración según la distancia; la rueda o un toque
      cortan la animación. El resto de los links de secciones sigue saltando directo. */
   const smoothTo = (e, id) => {
@@ -121,7 +121,7 @@
     requestAnimationFrame(step);
   };
   $$('.hero a.btn[href="#work"]').forEach(a => a.addEventListener('click', e => smoothTo(e, 'work')));
-  $$('.case-hero a.btn[href="#proceso"], .case-hero a.btn[href="#planos"]').forEach(a => a.addEventListener('click', e => smoothTo(e, a.hash.slice(1))));
+  $$('.case-hero a.btn[href="#proceso"], .case-hero a.btn[href="#planos"], .case-hero a.btn[href="#manual"]').forEach(a => a.addEventListener('click', e => smoothTo(e, a.hash.slice(1))));
   $$('a[href="#contact"]').forEach(a => a.addEventListener('click', e => smoothTo(e, 'contact')));
 
   /* ---------- Header y menú móvil ---------- */
@@ -338,7 +338,7 @@
       }
       fig.append(media);
       counter.textContent = `${idx + 1} / ${list.length}`;
-      if (cap) cap.textContent = el.classList.contains('screen') ? (el.querySelector('img')?.alt || '') : '';
+      if (cap) cap.textContent = el.matches('.screen, .zoom') ? (el.querySelector('img')?.alt || '') : '';
       // precargar la siguiente para que pasar de una a otra no parpadee
       const next = list[(idx + 1) % list.length];
       if (next && next.dataset.type !== 'video') new Image().src = next.dataset.full;
@@ -380,6 +380,12 @@
     if (!strip) return;
     const items = $$('.screen', strip);
     btn.addEventListener('click', () => openLightbox(items, items[0]));
+  });
+
+  /* Láminas de un caso (planos, manual): cada grupo [data-zoom] se abre en el lightbox */
+  $$('[data-zoom]').forEach(group => {
+    const items = $$('.zoom', group);
+    items.forEach(b => b.addEventListener('click', () => openLightbox(items, b)));
   });
 
   /* Año del footer */

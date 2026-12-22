@@ -51,7 +51,7 @@ Link: https://bymeliadesign.com/banelco
 
 An entryway coat rack made for corners: a bar of hooks, an arm that swings 90° and a tray for keys and wallet. Wood and iron, designed to be put together at home. Built as a full-scale prototype, with drawings, an assembly manual and a video.
 
-Link: https://www.behance.net/gallery/225992923/Perchero-C03
+Link: https://bymeliadesign.com/perchero
 
 ### Lena Kemna — Client · Poster, covers & website
 

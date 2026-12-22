@@ -493,6 +493,7 @@ a.btn--sm::after { content: "↗"; }
 }
 .stage-pill::after { content: " →"; }
 .stage-pill--banelco { left: 4%; right: auto; color: #0b1d5c; }
+.stage-pill--perchero { left: 4%; right: auto; color: #2a1f17; }
 .stage:hover .stage-pill { transform: translateY(-2px); }
 @media (max-width: 600px) {
   .stage--costube .frame-phone { width: 27%; border-radius: 12px; }
@@ -757,5 +758,23 @@ a.btn--sm::after { content: "↗"; }
 html[lang="en"] .quote-tr { display: none; }
 .quote figcaption { margin-top: 14px; font-size: .86rem; color: var(--ink-3); }
 .case-note a { color: var(--ink-2); text-underline-offset: 3px; }
+.case-gallery .wrap > .gallery + .gal-block { margin-top: clamp(56px, 8vw, 104px); }
+@media (max-width: 600px) {
+  .gallery--lead figure:first-child { flex-basis: 100%; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* Láminas que se abren en grande (planos, manual) y muestras de color */
+.zoom { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 10px; cursor: zoom-in; }
+.zoom img { background: #fff; transition: transform .45s var(--ease); }
+.zoom:hover img { transform: translateY(-3px); }
+.zoom:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.swatches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); }
+.swatches li { display: grid; gap: 4px; align-content: start; font-size: .88rem; line-height: 1.45; color: var(--ink-2); }
+.swatches .sw { height: clamp(88px, 12vw, 150px); border-radius: 10px; margin-bottom: 8px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
+.swatches b { font-weight: 500; font-size: 1rem; color: var(--ink); }
+.swatches code { font-family: var(--mono); font-size: .74rem; color: var(--ink-3); }
+
 .lamina--costube { background: #36265a; box-shadow: 0 30px 60px -30px rgba(54, 38, 90, .45); }
 .case-end { justify-content: center; margin-top: 40px; }
