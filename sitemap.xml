@@ -144,4 +144,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/cdh-series"/>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://bymeliadesign.com/metegol</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/metegol"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/metegol"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/metegol"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bymeliadesign.com/en/metegol</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bymeliadesign.com/metegol"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/metegol"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/metegol"/>
+    <priority>0.7</priority>
+  </url>
 </urlset>

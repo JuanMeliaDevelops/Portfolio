@@ -23,6 +23,12 @@ Dispensador de gel para estudios creativos, diseñado con el lenguaje de Teenage
 
 Link: https://cleanunit.bymeliadesign.com/
 
+### Metegol Platinum — Diseño industrial · Producto físico
+
+Metegol de mesa compacto y premium con forma paraboloide, en chapa de acero de 2 mm. Lo diseñé del boceto a los archivos para el taller: modelo 3D, renders, despiece, planos, DXF para corte láser, 52 puntos de soldadura y 42 piezas para imprimir en 3D. Va camino a un prototipo real.
+
+Link: https://bymeliadesign.com/metegol
+
 ### Balance — Producto digital · 2026
 
 App web de finanzas personales que diseñé y desarrollé de punta a punta, publicada y funcionando. Presupuesto del mes, gastos fijos que se marcan como pagados, varias cuentas y monedas sin conversiones, transferencias, notificaciones y carga de movimientos desde una foto o un resumen que lee una IA. Con login, modo oscuro y versión para celular.

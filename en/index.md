@@ -23,6 +23,12 @@ A gel dispenser for creative studios, designed in the language of Teenage Engine
 
 Link: https://cleanunit.bymeliadesign.com/
 
+### Metegol Platinum — Industrial design · Physical product
+
+A compact, premium tabletop foosball with a paraboloid shape, in 2 mm sheet steel. I designed it from sketch to workshop files: 3D model, renders, exploded views, drawings, laser-cut DXFs, 52 weld points and 42 parts to 3D-print. Now heading to a real prototype.
+
+Link: https://bymeliadesign.com/metegol
+
 ### Balance — Digital product · 2026
 
 A personal-finance web app I designed and built end to end, live online. Monthly budget, fixed expenses you tick off as paid, several accounts and currencies with no conversions, transfers, notifications, and transactions imported from a photo or a statement that AI reads. With sign-in, dark mode and a mobile version.

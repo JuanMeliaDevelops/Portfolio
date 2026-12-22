@@ -108,6 +108,37 @@
       }
     },
     {
+      "id": "metegol-platinum",
+      "featured": true,
+      "name": "Metegol Platinum",
+      "type": {
+        "es": "Diseño industrial · Producto físico",
+        "en": "Industrial design · Physical product"
+      },
+      "url": "https://bymeliadesign.com/metegol",
+      "image": "/assets/img/metegol/general.webp",
+      "tags": {
+        "es": [
+          "Diseño industrial",
+          "Modelado 3D",
+          "Planos técnicos",
+          "Chapa",
+          "Impresión 3D"
+        ],
+        "en": [
+          "Industrial design",
+          "3D modeling",
+          "Technical drawings",
+          "Sheet metal",
+          "3D printing"
+        ]
+      },
+      "description": {
+        "es": "Metegol de mesa compacto y premium con forma paraboloide, en chapa de acero de 2 mm. Lo diseñé del boceto a los archivos para el taller: modelo 3D, renders, despiece, planos, DXF para corte láser, 52 puntos de soldadura y 42 piezas para imprimir en 3D. Va camino a un prototipo real.",
+        "en": "A compact, premium tabletop foosball with a paraboloid shape, in 2 mm sheet steel. I designed it from sketch to workshop files: 3D model, renders, exploded views, drawings, laser-cut DXFs, 52 weld points and 42 parts to 3D-print. Now heading to a real prototype."
+      }
+    },
+    {
       "id": "balance",
       "year": 2026,
       "name": "Balance",
