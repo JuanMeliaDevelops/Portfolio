@@ -29,7 +29,7 @@ const PAGES = [
   { file: 'banelco.html', es: '/banelco', en: '/en/banelco', kind: 'case',    crumb: { es: 'Cajero Banelco', en: 'Banelco ATM' }, og: '/assets/img/banelco/og.jpg?v=3' },
   { file: 'costube.html', es: '/costube', en: '/en/costube', kind: 'case',    crumb: { es: 'Costube', en: 'Costube' }, og: '/assets/img/costube/og.jpg' },
   { file: 'lena-kemna.html', es: '/lena-kemna', en: '/en/lena-kemna', kind: 'case', crumb: { es: 'Lena Kemna', en: 'Lena Kemna' }, og: '/assets/img/lena/og.jpg' },
-  { file: 'cdh-series.html', es: '/cdh-series', en: '/en/cdh-series', kind: 'case', crumb: { es: 'Codhino Pro Series', en: 'Codhino Pro Series' }, og: '/assets/img/cdh/og.jpg' },
+  { file: 'cdh-series.html', unlisted: true, es: '/cdh-series', en: '/en/cdh-series', kind: 'case', crumb: { es: 'Codhino Pro Series', en: 'Codhino Pro Series' }, og: '/assets/img/cdh/og.jpg' },
   { file: 'metegol.html', es: '/metegol', en: '/en/metegol', kind: 'case', crumb: { es: 'Metegol Platinum', en: 'Metegol Platinum' }, og: '/assets/img/metegol/og.jpg' },
 ];
 
@@ -281,7 +281,8 @@ write('robots.txt', [
 ].join('\n'));
 
 /* ---------- sitemap.xml ---------- */
-const urls = PAGES.flatMap(p => ['es', 'en'].map(l => [
+// unlisted: página suelta, fuera del home y del sitemap (se manda por link)
+const urls = PAGES.filter(p => !p.unlisted).flatMap(p => ['es', 'en'].map(l => [
   '  <url>',
   `    <loc>${S + p[l]}</loc>`,
   `    <lastmod>${data.updated}</lastmod>`,

@@ -87,7 +87,6 @@ Link: https://coinverter.divadigitaldesign.com/ · Code: https://github.com/Juan
 
 - [Dune Chair](https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design) — Product · Concept: Concept chairs for the Fremen and Harkonnen of Dune: two cultures, two materials, two ways of sitting. AI as an exploration tool, with the focus on form and visual narrative.
 - [Arcor ready-made sauces](https://www.behance.net/gallery/227927715/Rediseno-Salsa-Arcor-Packaging) — Packaging: Packaging redesign.
-- [Codhino Pro Series](https://bymeliadesign.com/cdh-series) — Side project · Esports: A side project among friends: the website for our Codhino Pro Series amateur esports circuit, covering League of Legends, Valorant and CS2. I designed and built it: a power ranking, a hall of records, player cards with stats, a point system based on series won, and links to OP.GG, Tracker.gg and the Riot API.
 
 ## About
 
