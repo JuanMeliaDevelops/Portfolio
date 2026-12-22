@@ -108,37 +108,6 @@
       }
     },
     {
-      "id": "metegol-platinum",
-      "featured": true,
-      "name": "Metegol Platinum",
-      "type": {
-        "es": "Diseño industrial · Producto físico",
-        "en": "Industrial design · Physical product"
-      },
-      "url": "https://bymeliadesign.com/metegol",
-      "image": "/assets/img/metegol/general.webp",
-      "tags": {
-        "es": [
-          "Diseño industrial",
-          "Modelado 3D",
-          "Planos técnicos",
-          "Chapa",
-          "Impresión 3D"
-        ],
-        "en": [
-          "Industrial design",
-          "3D modeling",
-          "Technical drawings",
-          "Sheet metal",
-          "3D printing"
-        ]
-      },
-      "description": {
-        "es": "Metegol de mesa compacto y premium con forma paraboloide, en chapa de acero de 2 mm. Lo diseñé del boceto a los archivos para el taller: modelo 3D, renders, despiece, planos, DXF para corte láser, 52 puntos de soldadura y 42 piezas para imprimir en 3D. Va camino a un prototipo real.",
-        "en": "A compact, premium tabletop foosball with a paraboloid shape, in 2 mm sheet steel. I designed it from sketch to workshop files: 3D model, renders, exploded views, drawings, laser-cut DXFs, 52 weld points and 42 parts to 3D-print. Now heading to a real prototype."
-      }
-    },
-    {
       "id": "balance",
       "year": 2026,
       "name": "Balance",
@@ -171,62 +140,34 @@
       "featured": true
     },
     {
-      "id": "coinverter",
-      "year": 2026,
-      "name": "Coinverter",
+      "id": "metegol-platinum",
+      "featured": true,
+      "name": "Metegol Platinum",
       "type": {
-        "es": "App web",
-        "en": "Web app"
+        "es": "Diseño industrial · Producto físico",
+        "en": "Industrial design · Physical product"
       },
-      "url": "https://coinverter.divadigitaldesign.com/",
-      "code": "https://github.com/JuanMeliaDevelops/Coinverter",
-      "image": "/assets/img/shots/coinverter-desk.webp",
+      "url": "https://bymeliadesign.com/metegol",
+      "image": "/assets/img/metegol/general.webp",
       "tags": {
         "es": [
-          "UX/UI",
-          "Desarrollo",
-          "API"
+          "Diseño industrial",
+          "Modelado 3D",
+          "Planos técnicos",
+          "Chapa",
+          "Impresión 3D"
         ],
         "en": [
-          "UX/UI",
-          "Development",
-          "API"
+          "Industrial design",
+          "3D modeling",
+          "Technical drawings",
+          "Sheet metal",
+          "3D printing"
         ]
       },
       "description": {
-        "es": "Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, blue, MEP, CCL, tarjeta y cripto), otras monedas e historial guardado. Lo diseñé y desarrollé desde cero.",
-        "en": "Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. I designed and built it from scratch."
-      },
-      "featured": true
-    },
-    {
-      "id": "cdh-series",
-      "featured": false,
-      "name": "Codhino Pro Series",
-      "type": {
-        "es": "Proyecto personal · Esports",
-        "en": "Side project · Esports"
-      },
-      "url": "https://bymeliadesign.com/cdh-series",
-      "website": "https://cdhseries.divadigitaldesign.com/",
-      "image": "/assets/img/cdh/card-desk.webp",
-      "tags": {
-        "es": [
-          "UX/UI",
-          "Data viz",
-          "Esports",
-          "Desarrollo"
-        ],
-        "en": [
-          "UX/UI",
-          "Data viz",
-          "Esports",
-          "Development"
-        ]
-      },
-      "description": {
-        "es": "Proyecto entre amigos: el sitio de nuestro circuito de esports amateur Codhino Pro Series, con League of Legends, Valorant y CS2. Lo diseñé y desarrollé: power ranking, salón de récords, cartas de jugador con estadísticas, un sistema de puntos por series ganadas y vinculación con OP.GG, Tracker.gg y la API de Riot.",
-        "en": "A side project among friends: the website for our Codhino Pro Series amateur esports circuit, covering League of Legends, Valorant and CS2. I designed and built it: a power ranking, a hall of records, player cards with stats, a point system based on series won, and links to OP.GG, Tracker.gg and the Riot API."
+        "es": "Metegol de mesa compacto y premium con forma paraboloide, en chapa de acero de 2 mm. Lo diseñé del boceto a los archivos para el taller: modelo 3D, renders, despiece, planos, DXF para corte láser, 52 puntos de soldadura y 42 piezas para imprimir en 3D. Va camino a un prototipo real.",
+        "en": "A compact, premium tabletop foosball with a paraboloid shape, in 2 mm sheet steel. I designed it from sketch to workshop files: 3D model, renders, exploded views, drawings, laser-cut DXFs, 52 weld points and 42 parts to 3D-print. Now heading to a real prototype."
       }
     },
     {
@@ -319,6 +260,36 @@
       }
     },
     {
+      "id": "lena-kemna",
+      "featured": true,
+      "name": "Lena Kemna",
+      "type": {
+        "es": "Cliente · Póster, portadas y sitio web",
+        "en": "Client · Poster, covers & website"
+      },
+      "url": "https://bymeliadesign.com/lena-kemna",
+      "website": "https://www.lenakemna.com/",
+      "image": "/assets/img/shots/lena-desk.webp",
+      "tags": {
+        "es": [
+          "Póster de cine",
+          "Redes sociales",
+          "Diseño web",
+          "Squarespace"
+        ],
+        "en": [
+          "Film poster",
+          "Social media",
+          "Web design",
+          "Squarespace"
+        ]
+      },
+      "description": {
+        "es": "Trabajo con Lena Kemna —la primera surfista de olas gigantes de Alemania, apneísta y conferencista— como clienta fija. Diseñé el póster de su primera película, «LENA» (2025), con sus versiones para redes y YouTube, y las portadas de reels de «LENA × Women & The Wind». También diseñé y desarrollé su sitio en Squarespace, que sigo actualizando cuando lo necesita.",
+        "en": "I work with Lena Kemna — Germany’s first female big wave surfer, freediver and keynote speaker — as an ongoing client. I designed the poster for her first film, “LENA” (2025), with its versions for social media and YouTube, and the reel covers for “LENA × Women & The Wind”. I also designed and built her Squarespace website, which I keep updating whenever she needs."
+      }
+    },
+    {
       "id": "quintas-del-sol",
       "featured": true,
       "year": 2026,
@@ -396,34 +367,33 @@
       }
     },
     {
-      "id": "lena-kemna",
-      "featured": true,
-      "name": "Lena Kemna",
+      "id": "coinverter",
+      "year": 2026,
+      "name": "Coinverter",
       "type": {
-        "es": "Cliente · Póster, portadas y sitio web",
-        "en": "Client · Poster, covers & website"
+        "es": "App web",
+        "en": "Web app"
       },
-      "url": "https://bymeliadesign.com/lena-kemna",
-      "website": "https://www.lenakemna.com/",
-      "image": "/assets/img/shots/lena-desk.webp",
+      "url": "https://coinverter.divadigitaldesign.com/",
+      "code": "https://github.com/JuanMeliaDevelops/Coinverter",
+      "image": "/assets/img/shots/coinverter-desk.webp",
       "tags": {
         "es": [
-          "Póster de cine",
-          "Redes sociales",
-          "Diseño web",
-          "Squarespace"
+          "UX/UI",
+          "Desarrollo",
+          "API"
         ],
         "en": [
-          "Film poster",
-          "Social media",
-          "Web design",
-          "Squarespace"
+          "UX/UI",
+          "Development",
+          "API"
         ]
       },
       "description": {
-        "es": "Trabajo con Lena Kemna —la primera surfista de olas gigantes de Alemania, apneísta y conferencista— como clienta fija. Diseñé el póster de su primera película, «LENA» (2025), con sus versiones para redes y YouTube, y las portadas de reels de «LENA × Women & The Wind». También diseñé y desarrollé su sitio en Squarespace, que sigo actualizando cuando lo necesita.",
-        "en": "I work with Lena Kemna — Germany’s first female big wave surfer, freediver and keynote speaker — as an ongoing client. I designed the poster for her first film, “LENA” (2025), with its versions for social media and YouTube, and the reel covers for “LENA × Women & The Wind”. I also designed and built her Squarespace website, which I keep updating whenever she needs."
-      }
+        "es": "Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, blue, MEP, CCL, tarjeta y cripto), otras monedas e historial guardado. Lo diseñé y desarrollé desde cero.",
+        "en": "Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. I designed and built it from scratch."
+      },
+      "featured": true
     },
     {
       "id": "dune-chair",
@@ -469,17 +439,33 @@
       }
     },
     {
-      "id": "diagnostico-buenos-aires",
-      "name": "Diagnóstico Buenos Aires",
+      "id": "cdh-series",
+      "featured": false,
+      "name": "Codhino Pro Series",
       "type": {
-        "es": "Web",
-        "en": "Web"
+        "es": "Proyecto personal · Esports",
+        "en": "Side project · Esports"
       },
-      "url": "https://juanmeliadevelops.github.io/diagnosticoBuenosAires/",
-      "image": "/assets/img/shots/diagnostico-desk.webp",
+      "url": "https://bymeliadesign.com/cdh-series",
+      "website": "https://cdhseries.divadigitaldesign.com/",
+      "image": "/assets/img/cdh/card-desk.webp",
+      "tags": {
+        "es": [
+          "UX/UI",
+          "Data viz",
+          "Esports",
+          "Desarrollo"
+        ],
+        "en": [
+          "UX/UI",
+          "Data viz",
+          "Esports",
+          "Development"
+        ]
+      },
       "description": {
-        "es": "Sitio para un centro médico.",
-        "en": "Website for a medical center."
+        "es": "Proyecto entre amigos: el sitio de nuestro circuito de esports amateur Codhino Pro Series, con League of Legends, Valorant y CS2. Lo diseñé y desarrollé: power ranking, salón de récords, cartas de jugador con estadísticas, un sistema de puntos por series ganadas y vinculación con OP.GG, Tracker.gg y la API de Riot.",
+        "en": "A side project among friends: the website for our Codhino Pro Series amateur esports circuit, covering League of Legends, Valorant and CS2. I designed and built it: a power ranking, a hall of records, player cards with stats, a point system based on series won, and links to OP.GG, Tracker.gg and the Riot API."
       }
     }
   ]

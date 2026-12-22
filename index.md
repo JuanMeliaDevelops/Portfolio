@@ -23,23 +23,17 @@ Dispensador de gel para estudios creativos, diseñado con el lenguaje de Teenage
 
 Link: https://cleanunit.bymeliadesign.com/
 
-### Metegol Platinum — Diseño industrial · Producto físico
-
-Metegol de mesa compacto y premium con forma paraboloide, en chapa de acero de 2 mm. Lo diseñé del boceto a los archivos para el taller: modelo 3D, renders, despiece, planos, DXF para corte láser, 52 puntos de soldadura y 42 piezas para imprimir en 3D. Va camino a un prototipo real.
-
-Link: https://bymeliadesign.com/metegol
-
 ### Balance — Producto digital · 2026
 
 App web de finanzas personales que diseñé y desarrollé de punta a punta, publicada y funcionando. Presupuesto del mes, gastos fijos que se marcan como pagados, varias cuentas y monedas sin conversiones, transferencias, notificaciones y carga de movimientos desde una foto o un resumen que lee una IA. Con login, modo oscuro y versión para celular.
 
 Link: https://balance.divadigitaldesign.com/
 
-### Coinverter — App web · 2026
+### Metegol Platinum — Diseño industrial · Producto físico
 
-Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, blue, MEP, CCL, tarjeta y cripto), otras monedas e historial guardado. Lo diseñé y desarrollé desde cero.
+Metegol de mesa compacto y premium con forma paraboloide, en chapa de acero de 2 mm. Lo diseñé del boceto a los archivos para el taller: modelo 3D, renders, despiece, planos, DXF para corte láser, 52 puntos de soldadura y 42 piezas para imprimir en 3D. Va camino a un prototipo real.
 
-Link: https://coinverter.divadigitaldesign.com/ · Código: https://github.com/JuanMeliaDevelops/Coinverter
+Link: https://bymeliadesign.com/metegol
 
 ### Costube — UX/UI · App mobile
 
@@ -59,6 +53,12 @@ Perchero recibidor pensado para esquinas: una barra de ganchos, un brazo regulab
 
 Link: https://www.behance.net/gallery/225992923/Perchero-C03
 
+### Lena Kemna — Cliente · Póster, portadas y sitio web
+
+Trabajo con Lena Kemna —la primera surfista de olas gigantes de Alemania, apneísta y conferencista— como clienta fija. Diseñé el póster de su primera película, «LENA» (2025), con sus versiones para redes y YouTube, y las portadas de reels de «LENA × Women & The Wind». También diseñé y desarrollé su sitio en Squarespace, que sigo actualizando cuando lo necesita.
+
+Link: https://bymeliadesign.com/lena-kemna
+
 ### Quintas del Sol — Sitio para cliente · 2026
 
 Sitio para un barrio privado en Ezeiza: video aéreo de entrada, masterplan, amenities, modelos de casas llave en mano y un contacto que separa a quien quiere construir de quien quiere invertir.
@@ -77,18 +77,17 @@ Sitio para un instituto geriátrico y de rehabilitación en Canning: estética e
 
 Link: https://www.solariega.com.ar/
 
-### Lena Kemna — Cliente · Póster, portadas y sitio web
+### Coinverter — App web · 2026
 
-Trabajo con Lena Kemna —la primera surfista de olas gigantes de Alemania, apneísta y conferencista— como clienta fija. Diseñé el póster de su primera película, «LENA» (2025), con sus versiones para redes y YouTube, y las portadas de reels de «LENA × Women & The Wind». También diseñé y desarrollé su sitio en Squarespace, que sigo actualizando cuando lo necesita.
+Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, blue, MEP, CCL, tarjeta y cripto), otras monedas e historial guardado. Lo diseñé y desarrollé desde cero.
 
-Link: https://bymeliadesign.com/lena-kemna
+Link: https://coinverter.divadigitaldesign.com/ · Código: https://github.com/JuanMeliaDevelops/Coinverter
 
 ## Más proyectos
 
-- [Codhino Pro Series](https://bymeliadesign.com/cdh-series) — Proyecto personal · Esports: Proyecto entre amigos: el sitio de nuestro circuito de esports amateur Codhino Pro Series, con League of Legends, Valorant y CS2. Lo diseñé y desarrollé: power ranking, salón de récords, cartas de jugador con estadísticas, un sistema de puntos por series ganadas y vinculación con OP.GG, Tracker.gg y la API de Riot.
 - [Dune Chair](https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design) — Producto · Concepto: Sillas conceptuales para los Fremen y los Harkonnen de Dune: dos culturas, dos materialidades, dos formas de sentarse. IA como herramienta de exploración, con foco en la forma y la narrativa visual.
 - [Salsas Listas Arcor](https://www.behance.net/gallery/227927715/Rediseno-Salsa-Arcor-Packaging) — Packaging: Rediseño de packaging.
-- [Diagnóstico Buenos Aires](https://juanmeliadevelops.github.io/diagnosticoBuenosAires/) — Web: Sitio para un centro médico.
+- [Codhino Pro Series](https://bymeliadesign.com/cdh-series) — Proyecto personal · Esports: Proyecto entre amigos: el sitio de nuestro circuito de esports amateur Codhino Pro Series, con League of Legends, Valorant y CS2. Lo diseñé y desarrollé: power ranking, salón de récords, cartas de jugador con estadísticas, un sistema de puntos por series ganadas y vinculación con OP.GG, Tracker.gg y la API de Riot.
 
 ## Sobre mí
 

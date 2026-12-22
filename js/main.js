@@ -93,14 +93,14 @@
   }));
   const t = (es, en) => (lang === 'en' ? en : es);
 
-  /* ---------- Bajada animada: "Ver trabajos" y "Contacto" en el home ----------
+  /* ---------- Bajada animada: "Ver trabajos" y "Contacto" en el home, y los botones del caso Metegol ----------
      Curva suave de entrada y salida, con la duración según la distancia; la rueda o un toque
      cortan la animación. El resto de los links de secciones sigue saltando directo. */
   const smoothTo = (e, id) => {
     const target = document.getElementById(id);
     if (!target || reduceMotion) return;
     e.preventDefault();
-    const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const pad = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
     const from = scrollY, to = Math.max(0, Math.min(target.getBoundingClientRect().top + scrollY - pad, document.documentElement.scrollHeight - innerHeight));
     const dist = to - from, dur = Math.min(1700, Math.max(650, Math.abs(dist) * 0.55));
     const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -121,6 +121,7 @@
     requestAnimationFrame(step);
   };
   $$('.hero a.btn[href="#work"]').forEach(a => a.addEventListener('click', e => smoothTo(e, 'work')));
+  $$('.case-hero a.btn[href="#proceso"], .case-hero a.btn[href="#planos"]').forEach(a => a.addEventListener('click', e => smoothTo(e, a.hash.slice(1))));
   $$('a[href="#contact"]').forEach(a => a.addEventListener('click', e => smoothTo(e, 'contact')));
 
   /* ---------- Header y menú móvil ---------- */

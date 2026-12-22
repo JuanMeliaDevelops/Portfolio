@@ -23,23 +23,17 @@ A gel dispenser for creative studios, designed in the language of Teenage Engine
 
 Link: https://cleanunit.bymeliadesign.com/
 
-### Metegol Platinum — Industrial design · Physical product
-
-A compact, premium tabletop foosball with a paraboloid shape, in 2 mm sheet steel. I designed it from sketch to workshop files: 3D model, renders, exploded views, drawings, laser-cut DXFs, 52 weld points and 42 parts to 3D-print. Now heading to a real prototype.
-
-Link: https://bymeliadesign.com/metegol
-
 ### Balance — Digital product · 2026
 
 A personal-finance web app I designed and built end to end, live online. Monthly budget, fixed expenses you tick off as paid, several accounts and currencies with no conversions, transfers, notifications, and transactions imported from a photo or a statement that AI reads. With sign-in, dark mode and a mobile version.
 
 Link: https://balance.divadigitaldesign.com/
 
-### Coinverter — Web app · 2026
+### Metegol Platinum — Industrial design · Physical product
 
-Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. I designed and built it from scratch.
+A compact, premium tabletop foosball with a paraboloid shape, in 2 mm sheet steel. I designed it from sketch to workshop files: 3D model, renders, exploded views, drawings, laser-cut DXFs, 52 weld points and 42 parts to 3D-print. Now heading to a real prototype.
 
-Link: https://coinverter.divadigitaldesign.com/ · Code: https://github.com/JuanMeliaDevelops/Coinverter
+Link: https://bymeliadesign.com/metegol
 
 ### Costube — UX/UI · Mobile app
 
@@ -59,6 +53,12 @@ An entryway coat rack made for corners: a bar of hooks, an arm that swings 90° 
 
 Link: https://www.behance.net/gallery/225992923/Perchero-C03
 
+### Lena Kemna — Client · Poster, covers & website
+
+I work with Lena Kemna — Germany’s first female big wave surfer, freediver and keynote speaker — as an ongoing client. I designed the poster for her first film, “LENA” (2025), with its versions for social media and YouTube, and the reel covers for “LENA × Women & The Wind”. I also designed and built her Squarespace website, which I keep updating whenever she needs.
+
+Link: https://bymeliadesign.com/lena-kemna
+
 ### Quintas del Sol — Client website · 2026
 
 Website for a gated community in Ezeiza: an aerial video up front, the masterplan, amenities, turnkey house models and a contact form that splits those who want to build from those who want to invest.
@@ -77,18 +77,17 @@ Website for a senior-care and rehabilitation institute in Canning: a warm, edito
 
 Link: https://www.solariega.com.ar/
 
-### Lena Kemna — Client · Poster, covers & website
+### Coinverter — Web app · 2026
 
-I work with Lena Kemna — Germany’s first female big wave surfer, freediver and keynote speaker — as an ongoing client. I designed the poster for her first film, “LENA” (2025), with its versions for social media and YouTube, and the reel covers for “LENA × Women & The Wind”. I also designed and built her Squarespace website, which I keep updating whenever she needs.
+Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. I designed and built it from scratch.
 
-Link: https://bymeliadesign.com/lena-kemna
+Link: https://coinverter.divadigitaldesign.com/ · Code: https://github.com/JuanMeliaDevelops/Coinverter
 
 ## More projects
 
-- [Codhino Pro Series](https://bymeliadesign.com/cdh-series) — Side project · Esports: A side project among friends: the website for our Codhino Pro Series amateur esports circuit, covering League of Legends, Valorant and CS2. I designed and built it: a power ranking, a hall of records, player cards with stats, a point system based on series won, and links to OP.GG, Tracker.gg and the Riot API.
 - [Dune Chair](https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design) — Product · Concept: Concept chairs for the Fremen and Harkonnen of Dune: two cultures, two materials, two ways of sitting. AI as an exploration tool, with the focus on form and visual narrative.
 - [Arcor ready-made sauces](https://www.behance.net/gallery/227927715/Rediseno-Salsa-Arcor-Packaging) — Packaging: Packaging redesign.
-- [Diagnóstico Buenos Aires](https://juanmeliadevelops.github.io/diagnosticoBuenosAires/) — Web: Website for a medical center.
+- [Codhino Pro Series](https://bymeliadesign.com/cdh-series) — Side project · Esports: A side project among friends: the website for our Codhino Pro Series amateur esports circuit, covering League of Legends, Valorant and CS2. I designed and built it: a power ranking, a hall of records, player cards with stats, a point system based on series won, and links to OP.GG, Tracker.gg and the Riot API.
 
 ## About
 
