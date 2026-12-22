@@ -35,6 +35,12 @@ A compact, premium tabletop foosball with a paraboloid shape, in 2 mm sheet stee
 
 Link: https://bymeliadesign.com/metegol
 
+### Korva — Product development · Cycling · 2026
+
+Three accessories for the aero bar of a triathlon or time-trial bike: GPS mount, grip and bottle holder. I modeled the parts, checked that they can be assembled, made the drawings and gave them a brand of their own. Personal project with a fictional brand, based on accessories already on the market, such as Tetsuo’s; not printed yet.
+
+Link: https://bymeliadesign.com/korva
+
 ### Costube — UX/UI · Mobile app
 
 A mobile app for cosplayers: find tutorials by category, follow them step by step with the list of materials, and upload your own. I designed the whole flow — onboarding, sign-up, search, tutorial, profile and uploading content — and prototyped it in Figma.
@@ -82,6 +88,12 @@ Link: https://www.solariega.com.ar/
 Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. I designed and built it from scratch.
 
 Link: https://coinverter.divadigitaldesign.com/ · Code: https://github.com/JuanMeliaDevelops/Coinverter
+
+### Emails — Email design · HTML and CSS · 2026
+
+HTML email design and development: the automatic notices sent by the forms on my sites, in use, and two concept campaigns for my own projects, CLEANUNIT_1 and Balance. They look right on desktop and phones and are built to reach the inbox.
+
+Link: https://bymeliadesign.com/emails
 
 ## More projects
 

@@ -1,7 +1,7 @@
 {
   "_comment": "Fuente única de datos para agentes: tools/build-i18n.js arma con esto el JSON-LD, index.md, llms.txt y sitemap.xml; mcp.php y las herramientas WebMCP también lo leen. Si cambiás un proyecto en index.html, cambialo acá y corré node tools/build-i18n.js.",
   "site": "https://bymeliadesign.com",
-  "updated": "2026-12-11",
+  "updated": "2026-12-22",
   "person": {
     "name": "Juani Melia",
     "alternateName": "Juan Melia",
@@ -168,6 +168,38 @@
       "description": {
         "es": "Metegol de mesa compacto y premium con forma paraboloide, en chapa de acero de 2 mm. Lo diseñé del boceto a los archivos para el taller: modelo 3D, renders, despiece, planos, DXF para corte láser, 52 puntos de soldadura y 42 piezas para imprimir en 3D. Va camino a un prototipo real.",
         "en": "A compact, premium tabletop foosball with a paraboloid shape, in 2 mm sheet steel. I designed it from sketch to workshop files: 3D model, renders, exploded views, drawings, laser-cut DXFs, 52 weld points and 42 parts to 3D-print. Now heading to a real prototype."
+      }
+    },
+    {
+      "id": "korva",
+      "featured": true,
+      "year": 2026,
+      "name": "Korva",
+      "type": {
+        "es": "Desarrollo de producto · Ciclismo",
+        "en": "Product development · Cycling"
+      },
+      "url": "https://bymeliadesign.com/korva",
+      "image": "/assets/img/korva/card.webp",
+      "tags": {
+        "es": [
+          "Desarrollo de producto",
+          "Modelado 3D",
+          "Planos",
+          "Impresión 3D",
+          "Marca"
+        ],
+        "en": [
+          "Product development",
+          "3D modeling",
+          "Drawings",
+          "3D printing",
+          "Branding"
+        ]
+      },
+      "description": {
+        "es": "Tres accesorios para el manillar aero de una bici de triatlón o contrarreloj: soporte de GPS, empuñadura y portabidón. Modelé las piezas, revisé que se puedan armar, hice los planos y les inventé una marca. Proyecto personal con marca ficticia, basado en accesorios que ya existen, como los de Tetsuo; todavía sin imprimir.",
+        "en": "Three accessories for the aero bar of a triathlon or time-trial bike: GPS mount, grip and bottle holder. I modeled the parts, checked that they can be assembled, made the drawings and gave them a brand of their own. Personal project with a fictional brand, based on accessories already on the market, such as Tetsuo’s; not printed yet."
       }
     },
     {
@@ -394,6 +426,34 @@
         "en": "Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. I designed and built it from scratch."
       },
       "featured": true
+    },
+    {
+      "id": "emails",
+      "featured": true,
+      "year": 2026,
+      "name": "Emails",
+      "type": {
+        "es": "Diseño de emails · HTML y CSS",
+        "en": "Email design · HTML and CSS"
+      },
+      "url": "https://bymeliadesign.com/emails",
+      "image": "/assets/img/emails/og.jpg",
+      "tags": {
+        "es": [
+          "Diseño de emails",
+          "HTML/CSS",
+          "Responsive"
+        ],
+        "en": [
+          "Email design",
+          "HTML/CSS",
+          "Responsive"
+        ]
+      },
+      "description": {
+        "es": "Diseño y desarrollo de mails en HTML: los avisos automáticos de los formularios de mis sitios, en uso, y dos campañas de concepto para proyectos propios, CLEANUNIT_1 y Balance. Se ven bien en compu y celular y están armados para llegar a la bandeja de entrada.",
+        "en": "HTML email design and development: the automatic notices sent by the forms on my sites, in use, and two concept campaigns for my own projects, CLEANUNIT_1 and Balance. They look right on desktop and phones and are built to reach the inbox."
+      }
     },
     {
       "id": "dune-chair",

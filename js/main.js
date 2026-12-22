@@ -10,11 +10,13 @@
      versión sin recargar. Atributos:
        data-en / data-es              innerHTML en cada idioma (si falta data-es, es el original)
        data-en-placeholder, data-en-aria-label, data-en-alt, data-en-content (+ sus data-es-*)
+       data-en-src, data-en-srcset, data-en-full, data-en-href        imágenes y archivos que cambian con el idioma
        data-cv                        link al CV del idioma activo        */
   const LANG_KEY = 'selectedLanguage';
   const CV = { es: '/cv/JuanMelia-CV-es.pdf', en: '/cv/JuanMelia-CV-en.pdf' };
-  const ATTRS = [['', null], ['Placeholder', 'placeholder'], ['AriaLabel', 'aria-label'], ['Alt', 'alt'], ['Content', 'content']];
-  const SEL = '[data-en], [data-en-placeholder], [data-en-aria-label], [data-en-alt], [data-en-content]';
+  const ATTRS = [['', null], ['Placeholder', 'placeholder'], ['AriaLabel', 'aria-label'], ['Alt', 'alt'], ['Content', 'content'],
+    ['Src', 'src'], ['Srcset', 'srcset'], ['Full', 'data-full'], ['Href', 'href']];
+  const SEL = '[data-en], [data-en-placeholder], [data-en-aria-label], [data-en-alt], [data-en-content], [data-en-src], [data-en-full], [data-en-href]';
   const pageLang = document.documentElement.lang === 'en' ? 'en' : 'es';
   const originals = new WeakMap();
 
@@ -28,6 +30,10 @@
           AriaLabel: el.getAttribute('aria-label'),
           Alt: el.getAttribute('alt'),
           Content: el.getAttribute('content'),
+          Src: el.getAttribute('src'),
+          Srcset: el.getAttribute('srcset'),
+          Full: el.getAttribute('data-full'),
+          Href: el.getAttribute('href'),
         });
       }
       const orig = originals.get(el);
@@ -35,7 +41,7 @@
         if (!(('en' + key) in el.dataset)) continue;
         const own = lang === pageLang ? orig[key] : el.dataset[lang + key];
         const value = own ?? orig[key];
-        if (attr) el.setAttribute(attr, value ?? ''); else el.innerHTML = value;
+        if (attr) { if (el.getAttribute(attr) !== value) el.setAttribute(attr, value ?? ''); } else el.innerHTML = value;
       }
     });
     $$('[data-cv]').forEach(a => { a.href = CV[lang]; });

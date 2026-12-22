@@ -35,6 +35,12 @@ Metegol de mesa compacto y premium con forma paraboloide, en chapa de acero de 2
 
 Link: https://bymeliadesign.com/metegol
 
+### Korva — Desarrollo de producto · Ciclismo · 2026
+
+Tres accesorios para el manillar aero de una bici de triatlón o contrarreloj: soporte de GPS, empuñadura y portabidón. Modelé las piezas, revisé que se puedan armar, hice los planos y les inventé una marca. Proyecto personal con marca ficticia, basado en accesorios que ya existen, como los de Tetsuo; todavía sin imprimir.
+
+Link: https://bymeliadesign.com/korva
+
 ### Costube — UX/UI · App mobile
 
 App mobile para cosplayers: encontrar tutoriales por categoría, seguirlos paso a paso con la lista de materiales y subir los propios. Diseñé el flujo completo —onboarding, registro, búsqueda, tutorial, perfil y carga de contenido— y lo prototipé en Figma.
@@ -82,6 +88,12 @@ Link: https://www.solariega.com.ar/
 Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, blue, MEP, CCL, tarjeta y cripto), otras monedas e historial guardado. Lo diseñé y desarrollé desde cero.
 
 Link: https://coinverter.divadigitaldesign.com/ · Código: https://github.com/JuanMeliaDevelops/Coinverter
+
+### Emails — Diseño de emails · HTML y CSS · 2026
+
+Diseño y desarrollo de mails en HTML: los avisos automáticos de los formularios de mis sitios, en uso, y dos campañas de concepto para proyectos propios, CLEANUNIT_1 y Balance. Se ven bien en compu y celular y están armados para llegar a la bandeja de entrada.
+
+Link: https://bymeliadesign.com/emails
 
 ## Más proyectos
 
