@@ -679,7 +679,7 @@ a.btn--sm::after { content: "↗"; }
 
 .gallery { columns: 3 280px; column-gap: 16px; }
 .gallery > * { break-inside: avoid; margin-bottom: 16px; }
-.gallery[data-filter] > [hidden] { display: none; }
+.gallery > [hidden] { display: none; }
 .g-item {
   display: block; width: 100%; padding: 0; border: 0; background: var(--surface); cursor: zoom-in;
   border-radius: 10px; overflow: hidden;

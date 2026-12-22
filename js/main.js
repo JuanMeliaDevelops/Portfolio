@@ -363,7 +363,7 @@
   if (gallery) {
     const tabs = $$('[data-filters="gallery"] button');
     const items = $$('.gallery > [data-category]');
-    const show = cat => items.forEach(i => { i.hidden = i.dataset.category !== cat; });
+    const show = cat => items.forEach(i => { i.hidden = cat !== 'all' && i.dataset.category !== cat; });
     tabs.forEach(b => b.addEventListener('click', () => {
       tabs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       show(b.dataset.filter);
