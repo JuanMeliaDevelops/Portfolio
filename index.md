@@ -37,7 +37,7 @@ Link: https://bymeliadesign.com/metegol
 
 ### Korva — Desarrollo de producto · Ciclismo · 2026
 
-Tres accesorios para el manillar aero de una bici de triatlón o contrarreloj: soporte de GPS, empuñadura y portabidón. Modelé las piezas, revisé que se puedan armar, hice los planos y les inventé una marca. Proyecto personal con marca ficticia, basado en accesorios que ya existen, como los de Tetsuo; todavía sin imprimir.
+Tres accesorios para el manillar aero de una bici de triatlón o contrarreloj: soporte de GPS, empuñadura y portabidón. Modelé las piezas, revisé que se puedan armar, hice los planos y les inventé una marca. Proyecto personal con marca ficticia, basado en accesorios que ya existen.
 
 Link: https://bymeliadesign.com/korva
 

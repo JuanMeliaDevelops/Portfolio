@@ -37,7 +37,7 @@ Link: https://bymeliadesign.com/metegol
 
 ### Korva — Product development · Cycling · 2026
 
-Three accessories for the aero bar of a triathlon or time-trial bike: GPS mount, grip and bottle holder. I modeled the parts, checked that they can be assembled, made the drawings and gave them a brand of their own. Personal project with a fictional brand, based on accessories already on the market, such as Tetsuo’s; not printed yet.
+Three accessories for the aero bar of a triathlon or time-trial bike: GPS mount, grip and bottle holder. I modeled the parts, checked that they can be assembled, made the drawings and gave them a brand of their own. Personal project with a fictional brand, based on accessories already on the market.
 
 Link: https://bymeliadesign.com/korva
 

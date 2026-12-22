@@ -934,7 +934,6 @@ html[lang="en"] .quote-tr { display: none; }
 .kv-pie { background: #141414; color: #f6f5f2; display: grid; grid-template-columns: auto 1fr auto; gap: calc(var(--u) * 72); align-items: end; padding: calc(var(--u) * 100) var(--lado); }
 .kv-pie .kv-k { height: calc(var(--u) * 170); }
 .kv-pie p { font-size: max(12.5px, calc(var(--u) * 21)); line-height: 1.5; max-width: 44em; opacity: .7; }
-.kv-pie .kv-sigue { font-size: calc(var(--u) * 40); line-height: 1.15; letter-spacing: -.02em; opacity: 1; margin-bottom: calc(var(--u) * 18); }
 .kv-pie .kv-firma { font-family: var(--mono); text-align: right; white-space: nowrap; }
 @container kv (max-width: 720px) {
   .kv > * { --u: calc(100cqw / 780); --lado: calc(var(--u) * 48); }
