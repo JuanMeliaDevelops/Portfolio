@@ -23,11 +23,23 @@ Dispensador de gel para estudios creativos, diseñado con el lenguaje de Teenage
 
 Link: https://cleanunit.bymeliadesign.com/
 
+### Korva — Desarrollo de producto · Bicis de triatlón · 2026
+
+Tres accesorios para bicis de triatlón y contrarreloj: soporte de GPS, empuñadura y portabidón. Van en el manillar aero, donde se apoyan los brazos. Modelé las piezas, revisé que se puedan armar, hice los planos y les inventé una marca. Trabajo para un cliente, que se canceló; se muestra con una marca inventada.
+
+Link: https://bymeliadesign.com/korva
+
 ### Balance — Producto digital · 2026
 
 App web de finanzas personales que diseñé y desarrollé de punta a punta. Está publicada en versión beta: usuarios reales la prueban y su feedback guía las mejoras de flujos, íconos y funciones. Presupuesto del mes, gastos fijos que se marcan como pagados, varias cuentas y monedas sin conversiones, transferencias, notificaciones y carga de movimientos desde una foto o un resumen que lee una IA. Con login, modo oscuro y versión para celular.
 
 Link: https://balance.divadigitaldesign.com/
+
+### Lena Kemna — Cliente · Póster, portadas y sitio web
+
+Trabajo con Lena Kemna —la primera surfista de olas gigantes de Alemania, apneísta y conferencista— como clienta fija. Diseñé el póster de su primera película, «LENA» (2025), con sus versiones para redes y YouTube, y las portadas de reels de «LENA × Women & The Wind». También diseñé y desarrollé su sitio en Squarespace, que sigo actualizando cuando lo necesita.
+
+Link: https://bymeliadesign.com/lena-kemna
 
 ### Metegol Platinum — Diseño industrial · Producto físico
 
@@ -35,11 +47,11 @@ Metegol de mesa compacto y premium con forma paraboloide, en chapa de acero de 2
 
 Link: https://bymeliadesign.com/metegol
 
-### Korva — Desarrollo de producto · Bicis de triatlón · 2026
+### Coinverter — App web · 2026
 
-Tres accesorios para bicis de triatlón y contrarreloj: soporte de GPS, empuñadura y portabidón. Van en el manillar aero, donde se apoyan los brazos. Modelé las piezas, revisé que se puedan armar, hice los planos y les inventé una marca. Trabajo para un cliente, que se canceló; se muestra con una marca inventada.
+Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, blue, MEP, CCL, tarjeta y cripto), otras monedas e historial guardado. Lo diseñé y desarrollé desde cero.
 
-Link: https://bymeliadesign.com/korva
+Link: https://coinverter.divadigitaldesign.com/ · Código: https://github.com/JuanMeliaDevelops/Coinverter
 
 ### Quintas del Sol — Sitio para cliente · 2026
 
@@ -71,12 +83,6 @@ App mobile para cosplayers: encontrar tutoriales por categoría, seguirlos paso 
 
 Link: https://bymeliadesign.com/costube
 
-### Lena Kemna — Cliente · Póster, portadas y sitio web
-
-Trabajo con Lena Kemna —la primera surfista de olas gigantes de Alemania, apneísta y conferencista— como clienta fija. Diseñé el póster de su primera película, «LENA» (2025), con sus versiones para redes y YouTube, y las portadas de reels de «LENA × Women & The Wind». También diseñé y desarrollé su sitio en Squarespace, que sigo actualizando cuando lo necesita.
-
-Link: https://bymeliadesign.com/lena-kemna
-
 ### Cajero Banelco — UX/UI · Universidad de Palermo
 
 Rediseño de la interfaz del cajero Banelco para depositar efectivo sin tarjeta: con DNI y CBU o alias, confirmando a quién va la plata antes de ingresar un billete. Trabajo final de Ergonomía I.
@@ -86,7 +92,6 @@ Link: https://bymeliadesign.com/banelco
 ## Más proyectos
 
 - [Emails](https://bymeliadesign.com/emails) — Diseño de emails · HTML y CSS: Diseño y desarrollo de mails en HTML: los avisos automáticos de los formularios de mis sitios, en uso, y dos campañas de concepto para proyectos propios, CLEANUNIT_1 y Balance. Se ven bien en compu y celular y están armados para llegar a la bandeja de entrada.
-- [Coinverter](https://coinverter.divadigitaldesign.com/) — App web: Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, blue, MEP, CCL, tarjeta y cripto), otras monedas e historial guardado. Lo diseñé y desarrollé desde cero.
 - [Dune Chair](https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design) — Producto · Concepto: Sillas conceptuales para los Fremen y los Harkonnen de Dune: dos culturas, dos materialidades, dos formas de sentarse. IA como herramienta de exploración, con foco en la forma y la narrativa visual.
 - [Salsas Listas Arcor](https://www.behance.net/gallery/227927715/Rediseno-Salsa-Arcor-Packaging) — Packaging: Rediseño de packaging.
 

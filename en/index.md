@@ -23,11 +23,23 @@ A gel dispenser for creative studios, designed in the language of Teenage Engine
 
 Link: https://cleanunit.bymeliadesign.com/
 
+### Korva — Product development · Triathlon bikes · 2026
+
+Three accessories for triathlon and time-trial bikes: GPS mount, grip and bottle holder. They go on the aero bar, where you rest your forearms. I modeled the parts, checked that they can be assembled, made the drawings and gave them a brand of their own. Client work that was canceled, shown under a made-up brand.
+
+Link: https://bymeliadesign.com/korva
+
 ### Balance — Digital product · 2026
 
 A personal-finance web app I designed and built end to end. It is live as a beta: real users test it, and their feedback drives the improvements to flows, icons and features. Monthly budget, fixed expenses you tick off as paid, several accounts and currencies with no conversions, transfers, notifications, and transactions imported from a photo or a statement that AI reads. With sign-in, dark mode and a mobile version.
 
 Link: https://balance.divadigitaldesign.com/
+
+### Lena Kemna — Client · Poster, covers & website
+
+I work with Lena Kemna — Germany’s first female big wave surfer, freediver and keynote speaker — as an ongoing client. I designed the poster for her first film, “LENA” (2025), with its versions for social media and YouTube, and the reel covers for “LENA × Women & The Wind”. I also designed and built her Squarespace website, which I keep updating whenever she needs.
+
+Link: https://bymeliadesign.com/lena-kemna
 
 ### Metegol Platinum — Industrial design · Physical product
 
@@ -35,11 +47,11 @@ A compact, premium tabletop foosball with a paraboloid shape, in 2 mm sheet stee
 
 Link: https://bymeliadesign.com/metegol
 
-### Korva — Product development · Triathlon bikes · 2026
+### Coinverter — Web app · 2026
 
-Three accessories for triathlon and time-trial bikes: GPS mount, grip and bottle holder. They go on the aero bar, where you rest your forearms. I modeled the parts, checked that they can be assembled, made the drawings and gave them a brand of their own. Client work that was canceled, shown under a made-up brand.
+Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. I designed and built it from scratch.
 
-Link: https://bymeliadesign.com/korva
+Link: https://coinverter.divadigitaldesign.com/ · Code: https://github.com/JuanMeliaDevelops/Coinverter
 
 ### Quintas del Sol — Client website · 2026
 
@@ -71,12 +83,6 @@ A mobile app for cosplayers: find tutorials by category, follow them step by ste
 
 Link: https://bymeliadesign.com/costube
 
-### Lena Kemna — Client · Poster, covers & website
-
-I work with Lena Kemna — Germany’s first female big wave surfer, freediver and keynote speaker — as an ongoing client. I designed the poster for her first film, “LENA” (2025), with its versions for social media and YouTube, and the reel covers for “LENA × Women & The Wind”. I also designed and built her Squarespace website, which I keep updating whenever she needs.
-
-Link: https://bymeliadesign.com/lena-kemna
-
 ### Banelco ATM — UX/UI · Universidad de Palermo
 
 A redesign of the Banelco ATM interface for depositing cash without a card: with your ID and the CBU or alias, confirming who the money goes to before you insert a single bill. Final project for Ergonomics I.
@@ -86,7 +92,6 @@ Link: https://bymeliadesign.com/banelco
 ## More projects
 
 - [Emails](https://bymeliadesign.com/emails) — Email design · HTML and CSS: HTML email design and development: the automatic notices sent by the forms on my sites, in use, and two concept campaigns for my own projects, CLEANUNIT_1 and Balance. They look right on desktop and phones and are built to reach the inbox.
-- [Coinverter](https://coinverter.divadigitaldesign.com/) — Web app: Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. I designed and built it from scratch.
 - [Dune Chair](https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design) — Product · Concept: Concept chairs for the Fremen and Harkonnen of Dune: two cultures, two materials, two ways of sitting. AI as an exploration tool, with the focus on form and visual narrative.
 - [Arcor ready-made sauces](https://www.behance.net/gallery/227927715/Rediseno-Salsa-Arcor-Packaging) — Packaging: Packaging redesign.
 

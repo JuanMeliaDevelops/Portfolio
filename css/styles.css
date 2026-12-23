@@ -485,14 +485,13 @@ a.btn--sm::after { content: "↗"; }
 .cta-note a:hover { color: var(--ink); }
 .screens[hidden] { display: none; }
 
-/* Costube: misma identidad que la lámina (violeta, mancha malva, círculo verde azulado, logo) */
+/* Costube: misma identidad que la lámina (violeta, cara del logo, flecha de la app) */
 .stage--costube {
   background: radial-gradient(90% 80% at 15% 0%, rgba(165,140,161,.35), transparent 60%), #36265A;
 }
-.stage--costube::before { /* mancha malva */
-  content: ""; position: absolute; z-index: 0; right: -16%; top: -22%; width: 58%; height: 72%;
-  background: #A58CA1; border-radius: 58% 42% 52% 48% / 46% 54% 46% 54%; rotate: -14deg;
-  transition: transform 1.2s var(--ease);
+.stage--costube::before { /* la cara del logo */
+  content: ""; position: absolute; right: 5%; top: 6%; width: 25%; aspect-ratio: 1; rotate: -8deg;
+  background: url("/assets/img/costube/cara.svg") center / contain no-repeat; transition: transform .6s var(--ease);
 }
 .stage--costube .cos-logo { /* logo en blanco, arriba a la izquierda */
   position: absolute; z-index: 2; left: 6%; top: 7.5%; width: 21%; height: auto; object-fit: contain;
@@ -507,11 +506,11 @@ a.btn--sm::after { content: "↗"; }
 .stage--costube .frame-phone:nth-child(2) { left: 9%;  top: 34%; rotate: -7deg; }
 .stage--costube .frame-phone:nth-child(3) { left: 37.5%; top: 21%; z-index: 2; }
 .stage--costube .frame-phone:nth-child(4) { left: 66%; top: 34%; rotate: 7deg; }
-.stage--costube .cos-circ { /* círculo verde azulado */
-  position: absolute; z-index: 0; left: -7%; bottom: -16%; width: 30%; aspect-ratio: 1; border-radius: 50%;
-  background: #49757D; transition: transform 1.2s var(--ease);
+.stage--costube .cos-circ { /* flecha de la app */
+  position: absolute; left: 2%; top: 56%; width: 5.5%; aspect-ratio: 2 / 3;
+  background: url("/assets/img/costube/flecha-teal.svg") center / contain no-repeat; transition: transform .6s var(--ease);
 }
-.stage--costube:hover .cos-circ { transform: translate(4%, -6%); }
+.stage--costube:hover .cos-circ { transform: translateX(-14%); }
 .stage--costube:hover::before { transform: translate(-3%, 4%) rotate(6deg); }
 .stage--costube:hover .frame-phone:nth-child(2) { transform: translateY(-4%) rotate(-2deg); }
 .stage--costube:hover .frame-phone:nth-child(3) { transform: translateY(-6%); }

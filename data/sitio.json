@@ -108,6 +108,38 @@
       }
     },
     {
+      "id": "korva",
+      "featured": true,
+      "year": 2026,
+      "name": "Korva",
+      "type": {
+        "es": "Desarrollo de producto · Bicis de triatlón",
+        "en": "Product development · Triathlon bikes"
+      },
+      "url": "https://bymeliadesign.com/korva",
+      "image": "/assets/img/korva/card.webp",
+      "tags": {
+        "es": [
+          "Desarrollo de producto",
+          "Modelado 3D",
+          "Planos",
+          "Impresión 3D",
+          "Marca"
+        ],
+        "en": [
+          "Product development",
+          "3D modeling",
+          "Drawings",
+          "3D printing",
+          "Branding"
+        ]
+      },
+      "description": {
+        "es": "Tres accesorios para bicis de triatlón y contrarreloj: soporte de GPS, empuñadura y portabidón. Van en el manillar aero, donde se apoyan los brazos. Modelé las piezas, revisé que se puedan armar, hice los planos y les inventé una marca. Trabajo para un cliente, que se canceló; se muestra con una marca inventada.",
+        "en": "Three accessories for triathlon and time-trial bikes: GPS mount, grip and bottle holder. They go on the aero bar, where you rest your forearms. I modeled the parts, checked that they can be assembled, made the drawings and gave them a brand of their own. Client work that was canceled, shown under a made-up brand."
+      }
+    },
+    {
       "id": "balance",
       "year": 2026,
       "name": "Balance",
@@ -138,6 +170,36 @@
         "en": "A personal-finance web app I designed and built end to end. It is live as a beta: real users test it, and their feedback drives the improvements to flows, icons and features. Monthly budget, fixed expenses you tick off as paid, several accounts and currencies with no conversions, transfers, notifications, and transactions imported from a photo or a statement that AI reads. With sign-in, dark mode and a mobile version."
       },
       "featured": true
+    },
+    {
+      "id": "lena-kemna",
+      "featured": true,
+      "name": "Lena Kemna",
+      "type": {
+        "es": "Cliente · Póster, portadas y sitio web",
+        "en": "Client · Poster, covers & website"
+      },
+      "url": "https://bymeliadesign.com/lena-kemna",
+      "website": "https://www.lenakemna.com/",
+      "image": "/assets/img/shots/lena-desk.webp",
+      "tags": {
+        "es": [
+          "Póster de cine",
+          "Redes sociales",
+          "Diseño web",
+          "Squarespace"
+        ],
+        "en": [
+          "Film poster",
+          "Social media",
+          "Web design",
+          "Squarespace"
+        ]
+      },
+      "description": {
+        "es": "Trabajo con Lena Kemna —la primera surfista de olas gigantes de Alemania, apneísta y conferencista— como clienta fija. Diseñé el póster de su primera película, «LENA» (2025), con sus versiones para redes y YouTube, y las portadas de reels de «LENA × Women & The Wind». También diseñé y desarrollé su sitio en Squarespace, que sigo actualizando cuando lo necesita.",
+        "en": "I work with Lena Kemna — Germany’s first female big wave surfer, freediver and keynote speaker — as an ongoing client. I designed the poster for her first film, “LENA” (2025), with its versions for social media and YouTube, and the reel covers for “LENA × Women & The Wind”. I also designed and built her Squarespace website, which I keep updating whenever she needs."
+      }
     },
     {
       "id": "metegol-platinum",
@@ -171,36 +233,33 @@
       }
     },
     {
-      "id": "korva",
-      "featured": true,
+      "id": "coinverter",
       "year": 2026,
-      "name": "Korva",
+      "name": "Coinverter",
       "type": {
-        "es": "Desarrollo de producto · Bicis de triatlón",
-        "en": "Product development · Triathlon bikes"
+        "es": "App web",
+        "en": "Web app"
       },
-      "url": "https://bymeliadesign.com/korva",
-      "image": "/assets/img/korva/card.webp",
+      "url": "https://coinverter.divadigitaldesign.com/",
+      "code": "https://github.com/JuanMeliaDevelops/Coinverter",
+      "image": "/assets/img/shots/coinverter-desk.webp",
       "tags": {
         "es": [
-          "Desarrollo de producto",
-          "Modelado 3D",
-          "Planos",
-          "Impresión 3D",
-          "Marca"
+          "UX/UI",
+          "Desarrollo",
+          "API"
         ],
         "en": [
-          "Product development",
-          "3D modeling",
-          "Drawings",
-          "3D printing",
-          "Branding"
+          "UX/UI",
+          "Development",
+          "API"
         ]
       },
       "description": {
-        "es": "Tres accesorios para bicis de triatlón y contrarreloj: soporte de GPS, empuñadura y portabidón. Van en el manillar aero, donde se apoyan los brazos. Modelé las piezas, revisé que se puedan armar, hice los planos y les inventé una marca. Trabajo para un cliente, que se canceló; se muestra con una marca inventada.",
-        "en": "Three accessories for triathlon and time-trial bikes: GPS mount, grip and bottle holder. They go on the aero bar, where you rest your forearms. I modeled the parts, checked that they can be assembled, made the drawings and gave them a brand of their own. Client work that was canceled, shown under a made-up brand."
-      }
+        "es": "Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, blue, MEP, CCL, tarjeta y cripto), otras monedas e historial guardado. Lo diseñé y desarrollé desde cero.",
+        "en": "Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. I designed and built it from scratch."
+      },
+      "featured": true
     },
     {
       "id": "quintas-del-sol",
@@ -338,36 +397,6 @@
       "featured": true
     },
     {
-      "id": "lena-kemna",
-      "featured": true,
-      "name": "Lena Kemna",
-      "type": {
-        "es": "Cliente · Póster, portadas y sitio web",
-        "en": "Client · Poster, covers & website"
-      },
-      "url": "https://bymeliadesign.com/lena-kemna",
-      "website": "https://www.lenakemna.com/",
-      "image": "/assets/img/shots/lena-desk.webp",
-      "tags": {
-        "es": [
-          "Póster de cine",
-          "Redes sociales",
-          "Diseño web",
-          "Squarespace"
-        ],
-        "en": [
-          "Film poster",
-          "Social media",
-          "Web design",
-          "Squarespace"
-        ]
-      },
-      "description": {
-        "es": "Trabajo con Lena Kemna —la primera surfista de olas gigantes de Alemania, apneísta y conferencista— como clienta fija. Diseñé el póster de su primera película, «LENA» (2025), con sus versiones para redes y YouTube, y las portadas de reels de «LENA × Women & The Wind». También diseñé y desarrollé su sitio en Squarespace, que sigo actualizando cuando lo necesita.",
-        "en": "I work with Lena Kemna — Germany’s first female big wave surfer, freediver and keynote speaker — as an ongoing client. I designed the poster for her first film, “LENA” (2025), with its versions for social media and YouTube, and the reel covers for “LENA × Women & The Wind”. I also designed and built her Squarespace website, which I keep updating whenever she needs."
-      }
-    },
-    {
       "id": "cajero-banelco",
       "featured": true,
       "name": {
@@ -423,34 +452,6 @@
       "description": {
         "es": "Diseño y desarrollo de mails en HTML: los avisos automáticos de los formularios de mis sitios, en uso, y dos campañas de concepto para proyectos propios, CLEANUNIT_1 y Balance. Se ven bien en compu y celular y están armados para llegar a la bandeja de entrada.",
         "en": "HTML email design and development: the automatic notices sent by the forms on my sites, in use, and two concept campaigns for my own projects, CLEANUNIT_1 and Balance. They look right on desktop and phones and are built to reach the inbox."
-      }
-    },
-    {
-      "id": "coinverter",
-      "year": 2026,
-      "name": "Coinverter",
-      "type": {
-        "es": "App web",
-        "en": "Web app"
-      },
-      "url": "https://coinverter.divadigitaldesign.com/",
-      "code": "https://github.com/JuanMeliaDevelops/Coinverter",
-      "image": "/assets/img/shots/coinverter-desk.webp",
-      "tags": {
-        "es": [
-          "UX/UI",
-          "Desarrollo",
-          "API"
-        ],
-        "en": [
-          "UX/UI",
-          "Development",
-          "API"
-        ]
-      },
-      "description": {
-        "es": "Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, blue, MEP, CCL, tarjeta y cripto), otras monedas e historial guardado. Lo diseñé y desarrollé desde cero.",
-        "en": "Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. I designed and built it from scratch."
       }
     },
     {
