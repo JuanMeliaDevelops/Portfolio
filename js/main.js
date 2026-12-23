@@ -417,6 +417,13 @@
     }
   }
 
+  /* ---------- Aero: las líneas de viento corren solo mientras la escena se ve ---------- */
+  const escenas = $$('.kv-escena');
+  if (escenas.length && 'IntersectionObserver' in window && !reduceMotion) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('vivo', e.isIntersecting)), { threshold: .15 });
+    escenas.forEach(s => io.observe(s));
+  }
+
   /* ---------- Copiar email ---------- */
   $$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
     try {

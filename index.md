@@ -23,11 +23,11 @@ Dispensador de gel para estudios creativos, diseñado con el lenguaje de Teenage
 
 Link: https://cleanunit.bymeliadesign.com/
 
-### Korva — Desarrollo de producto · Bicis de triatlón · 2026
+### Aero — Desarrollo de producto · Bicis de triatlón · 2026
 
 Tres accesorios para bicis de triatlón y contrarreloj: soporte de GPS, empuñadura y portabidón. Van en el manillar aero, donde se apoyan los brazos. Modelé las piezas, revisé que se puedan armar, hice los planos y les inventé una marca. Trabajo para un cliente, que se canceló; se muestra con una marca inventada.
 
-Link: https://bymeliadesign.com/korva
+Link: https://bymeliadesign.com/aero
 
 ### Balance — Producto digital · 2026
 

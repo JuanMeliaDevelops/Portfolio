@@ -5,7 +5,7 @@
  *   node tools/build-i18n.js
  *
  * Se editan SOLO las páginas en español de la raíz (index.html, about.html, contact.html,
- * terms.html, privacy.html, banelco.html, costube.html, lena-kemna.html, cdh-series.html, perchero.html, metegol.html, korva.html, emails.html) y data/sitio.json. Los textos en inglés viven en los atributos data-en*.
+ * terms.html, privacy.html, banelco.html, costube.html, lena-kemna.html, cdh-series.html, perchero.html, metegol.html, aero.html, emails.html) y data/sitio.json. Los textos en inglés viven en los atributos data-en*.
  * El script:
  *   - inserta el JSON-LD de cada página entre <!-- jsonld:start --> y <!-- jsonld:end -->
  *     (reescribe las páginas en español; correrlo dos veces no cambia nada),
@@ -32,7 +32,7 @@ const PAGES = [
   { file: 'cdh-series.html', unlisted: true, es: '/cdh-series', en: '/en/cdh-series', kind: 'case', crumb: { es: 'Codhino Pro Series', en: 'Codhino Pro Series' }, og: '/assets/img/cdh/og.jpg' },
   { file: 'perchero.html', es: '/perchero', en: '/en/perchero', kind: 'case', crumb: { es: 'Perchero C03', en: 'C03 coat rack' }, og: '/assets/img/perchero/og.jpg' },
   { file: 'metegol.html', es: '/metegol', en: '/en/metegol', kind: 'case', crumb: { es: 'Metegol Platinum', en: 'Metegol Platinum' }, og: '/assets/img/metegol/og.jpg' },
-  { file: 'korva.html', es: '/korva', en: '/en/korva', kind: 'case', crumb: { es: 'Korva', en: 'Korva' }, og: '/assets/img/korva/og.jpg' },
+  { file: 'aero.html', es: '/aero', en: '/en/aero', kind: 'case', crumb: { es: 'Aero', en: 'Aero' }, og: '/assets/img/aero/og.jpg' },
   { file: 'emails.html', es: '/emails', en: '/en/emails', kind: 'case', crumb: { es: 'Emails', en: 'Emails' }, og: '/assets/img/emails/og.jpg' },
 ];
 

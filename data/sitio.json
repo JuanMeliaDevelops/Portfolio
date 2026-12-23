@@ -106,16 +106,16 @@
       }
     },
     {
-      "id": "korva",
+      "id": "aero",
       "featured": true,
       "year": 2026,
-      "name": "Korva",
+      "name": "Aero",
       "type": {
         "es": "Desarrollo de producto · Bicis de triatlón",
         "en": "Product development · Triathlon bikes"
       },
-      "url": "https://bymeliadesign.com/korva",
-      "image": "/assets/img/korva/card.webp",
+      "url": "https://bymeliadesign.com/aero",
+      "image": "/assets/img/aero/card.webp",
       "tags": {
         "es": [
           "Desarrollo de producto",
