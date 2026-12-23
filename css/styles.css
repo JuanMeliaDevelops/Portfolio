@@ -476,6 +476,10 @@ a.btn--sm::after { content: "↗"; }
 .btn--ghost.btn--sm:hover { border-color: var(--ink); }
 .btn i { font-style: normal; font-family: var(--mono); font-size: .72rem; opacity: .6; }
 .case-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.case-beta { margin: 18px 0 0; padding: 2px 0 2px 16px; border-left: 2px solid var(--glow, var(--line)); max-width: 46ch; }
+.case-beta p { margin: 0; font-size: .92rem; color: var(--ink-2); text-wrap: pretty; }
+.case-beta .case-beta-t { margin-bottom: 4px; color: var(--ink); }
+.case-beta b { margin-right: 6px; padding: 2px 8px; border-radius: 999px; background: var(--glow, var(--ink)); color: #fff; font-size: .74rem; font-weight: 600; }
 .case-info > .cta-note { margin-top: 12px; font-size: .82rem; color: var(--ink-3); }
 .cta-note a { color: var(--ink-2); text-underline-offset: 3px; }
 .cta-note a:hover { color: var(--ink); }

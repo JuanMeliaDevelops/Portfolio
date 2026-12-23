@@ -25,7 +25,7 @@ Link: https://cleanunit.bymeliadesign.com/
 
 ### Balance — Digital product · 2026
 
-A personal-finance web app I designed and built end to end, live online. Monthly budget, fixed expenses you tick off as paid, several accounts and currencies with no conversions, transfers, notifications, and transactions imported from a photo or a statement that AI reads. With sign-in, dark mode and a mobile version.
+A personal-finance web app I designed and built end to end. It is live as a beta: friends and family test it, and their feedback drives the improvements to flows, icons and features. Monthly budget, fixed expenses you tick off as paid, several accounts and currencies with no conversions, transfers, notifications, and transactions imported from a photo or a statement that AI reads. With sign-in, dark mode and a mobile version.
 
 Link: https://balance.divadigitaldesign.com/
 
