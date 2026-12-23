@@ -485,7 +485,7 @@ a.btn--sm::after { content: "↗"; }
 .cta-note a:hover { color: var(--ink); }
 .screens[hidden] { display: none; }
 
-/* Costube: misma identidad que la lámina (violeta, cara del logo, flecha de la app) */
+/* Costube: misma identidad que la lámina (violeta, cara del logo, capa del onboarding) */
 .stage--costube {
   background: radial-gradient(90% 80% at 15% 0%, rgba(165,140,161,.35), transparent 60%), #36265A;
 }
@@ -506,11 +506,11 @@ a.btn--sm::after { content: "↗"; }
 .stage--costube .frame-phone:nth-child(2) { left: 9%;  top: 34%; rotate: -7deg; }
 .stage--costube .frame-phone:nth-child(3) { left: 37.5%; top: 21%; z-index: 2; }
 .stage--costube .frame-phone:nth-child(4) { left: 66%; top: 34%; rotate: 7deg; }
-.stage--costube .cos-circ { /* flecha de la app */
-  position: absolute; left: 2%; top: 56%; width: 5.5%; aspect-ratio: 2 / 3;
-  background: url("/assets/img/costube/flecha-teal.svg") center / contain no-repeat; transition: transform .6s var(--ease);
+.stage--costube .cos-circ { /* la capa del onboarding, detrás de los celulares */
+  position: absolute; z-index: 0; left: -2%; top: 47%; width: 110%; aspect-ratio: 1089 / 344;
+  background: url("/assets/img/costube/capa.svg") center / contain no-repeat; transition: transform .6s var(--ease);
 }
-.stage--costube:hover .cos-circ { transform: translateX(-14%); }
+.stage--costube:hover .cos-circ { transform: translateX(-2%); }
 .stage--costube:hover::before { transform: translate(-3%, 4%) rotate(6deg); }
 .stage--costube:hover .frame-phone:nth-child(2) { transform: translateY(-4%) rotate(-2deg); }
 .stage--costube:hover .frame-phone:nth-child(3) { transform: translateY(-6%); }

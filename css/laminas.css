@@ -35,6 +35,9 @@
 
 /* Formas de cada marca, que flotan entre secciones */
 .lm-forma { position: absolute; z-index: 0; height: auto; max-width: none; pointer-events: none; transform: rotate(var(--r, 0deg)); animation: lm-flota var(--d, 9s) ease-in-out infinite; }
+/* La capa del onboarding, detrás de los celulares de la tapa */
+.lm-forma.lm-capa { left: -2%; bottom: calc(var(--u) * 40); width: 110%; transform-origin: left center; animation: lm-capa 12s ease-in-out infinite; scale: 1; translate: none; }
+@keyframes lm-capa { 50% { transform: translateX(-2%) scaleY(1.05); } }
 @keyframes lm-flota { 50% { transform: translateY(-14px) rotate(calc(var(--r, 0deg) + 6deg)); } }
 
 /* Celular y pantalla de cajero */
@@ -245,6 +248,7 @@
   .lm .lm-flujo > li::after { display: none; }
   .lm-forma { scale: .72; translate: var(--tb, 0) var(--ty, 0); }
   .lm-forma.lm-solo-pc { display: none; }
+  .lm-forma.lm-capa { scale: 1; translate: none; bottom: calc(var(--u) * 90); }
   .lm-forma.lm-guino { scale: 1; width: calc(var(--u) * 250) !important; right: calc(var(--u) * 48) !important; top: calc(var(--u) * 176) !important; }
 }
 
@@ -310,6 +314,7 @@
   .lm-pie { flex-direction: column; align-items: flex-start; gap: 18px; }
   .lm-pie { padding-block: 32px; }
   .lm-forma { scale: .5; translate: var(--mb, 0) var(--my, 0); }
+  .lm-forma.lm-capa { left: -14%; width: 128%; bottom: calc(var(--u) * 310); }
   .lm-forma.lm-guino { width: calc(var(--u) * 230) !important; top: calc(var(--u) * 80) !important; }
 }
 @supports not (container-type: inline-size) { .lm > * { --u: min(.6375px, .049vw); } }

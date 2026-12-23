@@ -79,7 +79,7 @@ Link: https://bymeliadesign.com/perchero
 
 ### Costube — UX/UI · Mobile app
 
-A mobile app for cosplayers: find tutorials by category, follow them step by step with the list of materials, and upload your own. I designed the whole flow — onboarding, sign-up, search, tutorial, profile and uploading content — and prototyped it in Figma.
+A mobile app for cosplayers: find tutorials by category, follow them step by step with the list of materials, and upload your own. Carmen Niz and I did the whole design thinking process as a team, from research to the Figma prototype and testing; I focused more on flow, interface and prototype.
 
 Link: https://bymeliadesign.com/costube
 
