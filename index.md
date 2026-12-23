@@ -41,30 +41,6 @@ Tres accesorios para bicis de triatlón y contrarreloj: soporte de GPS, empuñad
 
 Link: https://bymeliadesign.com/korva
 
-### Costube — UX/UI · App mobile
-
-App mobile para cosplayers: encontrar tutoriales por categoría, seguirlos paso a paso con la lista de materiales y subir los propios. Diseñé el flujo completo —onboarding, registro, búsqueda, tutorial, perfil y carga de contenido— y lo prototipé en Figma.
-
-Link: https://bymeliadesign.com/costube
-
-### Cajero Banelco — UX/UI · Universidad de Palermo
-
-Rediseño de la interfaz del cajero Banelco para depositar efectivo sin tarjeta: con DNI y CBU o alias, confirmando a quién va la plata antes de ingresar un billete. Trabajo final de Ergonomía I.
-
-Link: https://bymeliadesign.com/banelco
-
-### Perchero C03 — Producto · Universidad de Palermo
-
-Perchero recibidor pensado para esquinas: una barra de ganchos, un brazo regulable a 90° y una bandeja para llaves y billetera. Madera y hierro, pensado para armarse en casa. Prototipo a escala real, con planos, manual de armado y video.
-
-Link: https://bymeliadesign.com/perchero
-
-### Lena Kemna — Cliente · Póster, portadas y sitio web
-
-Trabajo con Lena Kemna —la primera surfista de olas gigantes de Alemania, apneísta y conferencista— como clienta fija. Diseñé el póster de su primera película, «LENA» (2025), con sus versiones para redes y YouTube, y las portadas de reels de «LENA × Women & The Wind». También diseñé y desarrollé su sitio en Squarespace, que sigo actualizando cuando lo necesita.
-
-Link: https://bymeliadesign.com/lena-kemna
-
 ### Quintas del Sol — Sitio para cliente · 2026
 
 Sitio para un barrio privado en Ezeiza: video aéreo de entrada, masterplan, amenities, modelos de casas llave en mano y un contacto que separa a quien quiere construir de quien quiere invertir.
@@ -83,20 +59,34 @@ Sitio para un instituto geriátrico y de rehabilitación en Canning: estética e
 
 Link: https://www.solariega.com.ar/
 
-### Coinverter — App web · 2026
+### Perchero C03 — Producto · Universidad de Palermo
 
-Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, blue, MEP, CCL, tarjeta y cripto), otras monedas e historial guardado. Lo diseñé y desarrollé desde cero.
+Perchero recibidor pensado para esquinas: una barra de ganchos, un brazo regulable a 90° y una bandeja para llaves y billetera. Madera y hierro, pensado para armarse en casa. Prototipo a escala real, con planos, manual de armado y video.
 
-Link: https://coinverter.divadigitaldesign.com/ · Código: https://github.com/JuanMeliaDevelops/Coinverter
+Link: https://bymeliadesign.com/perchero
 
-### Emails — Diseño de emails · HTML y CSS · 2026
+### Costube — UX/UI · App mobile
 
-Diseño y desarrollo de mails en HTML: los avisos automáticos de los formularios de mis sitios, en uso, y dos campañas de concepto para proyectos propios, CLEANUNIT_1 y Balance. Se ven bien en compu y celular y están armados para llegar a la bandeja de entrada.
+App mobile para cosplayers: encontrar tutoriales por categoría, seguirlos paso a paso con la lista de materiales y subir los propios. Diseñé el flujo completo —onboarding, registro, búsqueda, tutorial, perfil y carga de contenido— y lo prototipé en Figma.
 
-Link: https://bymeliadesign.com/emails
+Link: https://bymeliadesign.com/costube
+
+### Lena Kemna — Cliente · Póster, portadas y sitio web
+
+Trabajo con Lena Kemna —la primera surfista de olas gigantes de Alemania, apneísta y conferencista— como clienta fija. Diseñé el póster de su primera película, «LENA» (2025), con sus versiones para redes y YouTube, y las portadas de reels de «LENA × Women & The Wind». También diseñé y desarrollé su sitio en Squarespace, que sigo actualizando cuando lo necesita.
+
+Link: https://bymeliadesign.com/lena-kemna
+
+### Cajero Banelco — UX/UI · Universidad de Palermo
+
+Rediseño de la interfaz del cajero Banelco para depositar efectivo sin tarjeta: con DNI y CBU o alias, confirmando a quién va la plata antes de ingresar un billete. Trabajo final de Ergonomía I.
+
+Link: https://bymeliadesign.com/banelco
 
 ## Más proyectos
 
+- [Emails](https://bymeliadesign.com/emails) — Diseño de emails · HTML y CSS: Diseño y desarrollo de mails en HTML: los avisos automáticos de los formularios de mis sitios, en uso, y dos campañas de concepto para proyectos propios, CLEANUNIT_1 y Balance. Se ven bien en compu y celular y están armados para llegar a la bandeja de entrada.
+- [Coinverter](https://coinverter.divadigitaldesign.com/) — App web: Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, blue, MEP, CCL, tarjeta y cripto), otras monedas e historial guardado. Lo diseñé y desarrollé desde cero.
 - [Dune Chair](https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design) — Producto · Concepto: Sillas conceptuales para los Fremen y los Harkonnen de Dune: dos culturas, dos materialidades, dos formas de sentarse. IA como herramienta de exploración, con foco en la forma y la narrativa visual.
 - [Salsas Listas Arcor](https://www.behance.net/gallery/227927715/Rediseno-Salsa-Arcor-Packaging) — Packaging: Rediseño de packaging.
 

@@ -41,30 +41,6 @@ Three accessories for triathlon and time-trial bikes: GPS mount, grip and bottle
 
 Link: https://bymeliadesign.com/korva
 
-### Costube — UX/UI · Mobile app
-
-A mobile app for cosplayers: find tutorials by category, follow them step by step with the list of materials, and upload your own. I designed the whole flow — onboarding, sign-up, search, tutorial, profile and uploading content — and prototyped it in Figma.
-
-Link: https://bymeliadesign.com/costube
-
-### Banelco ATM — UX/UI · Universidad de Palermo
-
-A redesign of the Banelco ATM interface for depositing cash without a card: with your ID and the CBU or alias, confirming who the money goes to before you insert a single bill. Final project for Ergonomics I.
-
-Link: https://bymeliadesign.com/banelco
-
-### C03 coat rack — Product · Universidad de Palermo
-
-An entryway coat rack made for corners: a bar of hooks, an arm that swings 90° and a tray for keys and wallet. Wood and iron, designed to be put together at home. Built as a full-scale prototype, with drawings, an assembly manual and a video.
-
-Link: https://bymeliadesign.com/perchero
-
-### Lena Kemna — Client · Poster, covers & website
-
-I work with Lena Kemna — Germany’s first female big wave surfer, freediver and keynote speaker — as an ongoing client. I designed the poster for her first film, “LENA” (2025), with its versions for social media and YouTube, and the reel covers for “LENA × Women & The Wind”. I also designed and built her Squarespace website, which I keep updating whenever she needs.
-
-Link: https://bymeliadesign.com/lena-kemna
-
 ### Quintas del Sol — Client website · 2026
 
 Website for a gated community in Ezeiza: an aerial video up front, the masterplan, amenities, turnkey house models and a contact form that splits those who want to build from those who want to invest.
@@ -83,20 +59,34 @@ Website for a senior-care and rehabilitation institute in Canning: a warm, edito
 
 Link: https://www.solariega.com.ar/
 
-### Coinverter — Web app · 2026
+### C03 coat rack — Product · Universidad de Palermo
 
-Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. I designed and built it from scratch.
+An entryway coat rack made for corners: a bar of hooks, an arm that swings 90° and a tray for keys and wallet. Wood and iron, designed to be put together at home. Built as a full-scale prototype, with drawings, an assembly manual and a video.
 
-Link: https://coinverter.divadigitaldesign.com/ · Code: https://github.com/JuanMeliaDevelops/Coinverter
+Link: https://bymeliadesign.com/perchero
 
-### Emails — Email design · HTML and CSS · 2026
+### Costube — UX/UI · Mobile app
 
-HTML email design and development: the automatic notices sent by the forms on my sites, in use, and two concept campaigns for my own projects, CLEANUNIT_1 and Balance. They look right on desktop and phones and are built to reach the inbox.
+A mobile app for cosplayers: find tutorials by category, follow them step by step with the list of materials, and upload your own. I designed the whole flow — onboarding, sign-up, search, tutorial, profile and uploading content — and prototyped it in Figma.
 
-Link: https://bymeliadesign.com/emails
+Link: https://bymeliadesign.com/costube
+
+### Lena Kemna — Client · Poster, covers & website
+
+I work with Lena Kemna — Germany’s first female big wave surfer, freediver and keynote speaker — as an ongoing client. I designed the poster for her first film, “LENA” (2025), with its versions for social media and YouTube, and the reel covers for “LENA × Women & The Wind”. I also designed and built her Squarespace website, which I keep updating whenever she needs.
+
+Link: https://bymeliadesign.com/lena-kemna
+
+### Banelco ATM — UX/UI · Universidad de Palermo
+
+A redesign of the Banelco ATM interface for depositing cash without a card: with your ID and the CBU or alias, confirming who the money goes to before you insert a single bill. Final project for Ergonomics I.
+
+Link: https://bymeliadesign.com/banelco
 
 ## More projects
 
+- [Emails](https://bymeliadesign.com/emails) — Email design · HTML and CSS: HTML email design and development: the automatic notices sent by the forms on my sites, in use, and two concept campaigns for my own projects, CLEANUNIT_1 and Balance. They look right on desktop and phones and are built to reach the inbox.
+- [Coinverter](https://coinverter.divadigitaldesign.com/) — Web app: Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. I designed and built it from scratch.
 - [Dune Chair](https://www.behance.net/gallery/208386003/Dune-Chair-Concept-Design) — Product · Concept: Concept chairs for the Fremen and Harkonnen of Dune: two cultures, two materials, two ways of sitting. AI as an exploration tool, with the focus on form and visual narrative.
 - [Arcor ready-made sauces](https://www.behance.net/gallery/227927715/Rediseno-Salsa-Arcor-Packaging) — Packaging: Packaging redesign.
 

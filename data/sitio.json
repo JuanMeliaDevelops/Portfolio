@@ -1,7 +1,7 @@
 {
   "_comment": "Fuente única de datos para agentes: tools/build-i18n.js arma con esto el JSON-LD, index.md, llms.txt y sitemap.xml; mcp.php y las herramientas WebMCP también lo leen. Si cambiás un proyecto en index.html, cambialo acá y corré node tools/build-i18n.js.",
   "site": "https://bymeliadesign.com",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "person": {
     "name": "Juani Melia",
     "alternateName": "Juan Melia",
@@ -203,125 +203,6 @@
       }
     },
     {
-      "id": "costube",
-      "name": "Costube",
-      "type": {
-        "es": "UX/UI · App mobile",
-        "en": "UX/UI · Mobile app"
-      },
-      "url": "https://bymeliadesign.com/costube",
-      "prototype": "https://www.figma.com/proto/eJztLEna0YfUboXNtRku6q/Costube?type=design&scaling=min-zoom&page-id=0%3A1&node-id=2-970&starting-point-node-id=2%3A970&hide-ui=1",
-      "image": "/assets/img/screens/costube/inicio.webp",
-      "description": {
-        "es": "App mobile para cosplayers: encontrar tutoriales por categoría, seguirlos paso a paso con la lista de materiales y subir los propios. Diseñé el flujo completo —onboarding, registro, búsqueda, tutorial, perfil y carga de contenido— y lo prototipé en Figma.",
-        "en": "A mobile app for cosplayers: find tutorials by category, follow them step by step with the list of materials, and upload your own. I designed the whole flow — onboarding, sign-up, search, tutorial, profile and uploading content — and prototyped it in Figma."
-      },
-      "tags": {
-        "es": [
-          "UX/UI",
-          "Flujo de usuario",
-          "Prototipo"
-        ],
-        "en": [
-          "UX/UI",
-          "User flow",
-          "Prototype"
-        ]
-      },
-      "featured": true
-    },
-    {
-      "id": "cajero-banelco",
-      "featured": true,
-      "name": {
-        "es": "Cajero Banelco",
-        "en": "Banelco ATM"
-      },
-      "type": {
-        "es": "UX/UI · Universidad de Palermo",
-        "en": "UX/UI · Universidad de Palermo"
-      },
-      "url": "https://bymeliadesign.com/banelco",
-      "prototype": "https://www.figma.com/proto/Zy103dJRJIK7uXpEfhhB6d/Dise%C3%B1o-interfaz-cajero-banco--Copy-?type=design&scaling=min-zoom&page-id=0%3A1&node-id=16-4&starting-point-node-id=16%3A4&hide-ui=1",
-      "image": "/assets/video/banelco-loop.webp",
-      "tags": {
-        "es": [
-          "UX/UI",
-          "Ergonomía",
-          "Prototipo"
-        ],
-        "en": [
-          "UX/UI",
-          "Ergonomics",
-          "Prototype"
-        ]
-      },
-      "description": {
-        "es": "Rediseño de la interfaz del cajero Banelco para depositar efectivo sin tarjeta: con DNI y CBU o alias, confirmando a quién va la plata antes de ingresar un billete. Trabajo final de Ergonomía I.",
-        "en": "A redesign of the Banelco ATM interface for depositing cash without a card: with your ID and the CBU or alias, confirming who the money goes to before you insert a single bill. Final project for Ergonomics I."
-      }
-    },
-    {
-      "id": "perchero-c03",
-      "featured": true,
-      "name": {
-        "es": "Perchero C03",
-        "en": "C03 coat rack"
-      },
-      "type": {
-        "es": "Producto · Universidad de Palermo",
-        "en": "Product · Universidad de Palermo"
-      },
-      "url": "https://bymeliadesign.com/perchero",
-      "image": "/assets/img/work-perchero.webp",
-      "tags": {
-        "es": [
-          "Diseño de producto",
-          "Prototipo",
-          "Manual de armado"
-        ],
-        "en": [
-          "Product design",
-          "Prototype",
-          "Assembly manual"
-        ]
-      },
-      "description": {
-        "es": "Perchero recibidor pensado para esquinas: una barra de ganchos, un brazo regulable a 90° y una bandeja para llaves y billetera. Madera y hierro, pensado para armarse en casa. Prototipo a escala real, con planos, manual de armado y video.",
-        "en": "An entryway coat rack made for corners: a bar of hooks, an arm that swings 90° and a tray for keys and wallet. Wood and iron, designed to be put together at home. Built as a full-scale prototype, with drawings, an assembly manual and a video."
-      }
-    },
-    {
-      "id": "lena-kemna",
-      "featured": true,
-      "name": "Lena Kemna",
-      "type": {
-        "es": "Cliente · Póster, portadas y sitio web",
-        "en": "Client · Poster, covers & website"
-      },
-      "url": "https://bymeliadesign.com/lena-kemna",
-      "website": "https://www.lenakemna.com/",
-      "image": "/assets/img/shots/lena-desk.webp",
-      "tags": {
-        "es": [
-          "Póster de cine",
-          "Redes sociales",
-          "Diseño web",
-          "Squarespace"
-        ],
-        "en": [
-          "Film poster",
-          "Social media",
-          "Web design",
-          "Squarespace"
-        ]
-      },
-      "description": {
-        "es": "Trabajo con Lena Kemna —la primera surfista de olas gigantes de Alemania, apneísta y conferencista— como clienta fija. Diseñé el póster de su primera película, «LENA» (2025), con sus versiones para redes y YouTube, y las portadas de reels de «LENA × Women & The Wind». También diseñé y desarrollé su sitio en Squarespace, que sigo actualizando cuando lo necesita.",
-        "en": "I work with Lena Kemna — Germany’s first female big wave surfer, freediver and keynote speaker — as an ongoing client. I designed the poster for her first film, “LENA” (2025), with its versions for social media and YouTube, and the reel covers for “LENA × Women & The Wind”. I also designed and built her Squarespace website, which I keep updating whenever she needs."
-      }
-    },
-    {
       "id": "quintas-del-sol",
       "featured": true,
       "year": 2026,
@@ -399,6 +280,152 @@
       }
     },
     {
+      "id": "perchero-c03",
+      "featured": true,
+      "name": {
+        "es": "Perchero C03",
+        "en": "C03 coat rack"
+      },
+      "type": {
+        "es": "Producto · Universidad de Palermo",
+        "en": "Product · Universidad de Palermo"
+      },
+      "url": "https://bymeliadesign.com/perchero",
+      "image": "/assets/img/work-perchero.webp",
+      "tags": {
+        "es": [
+          "Diseño de producto",
+          "Prototipo",
+          "Manual de armado"
+        ],
+        "en": [
+          "Product design",
+          "Prototype",
+          "Assembly manual"
+        ]
+      },
+      "description": {
+        "es": "Perchero recibidor pensado para esquinas: una barra de ganchos, un brazo regulable a 90° y una bandeja para llaves y billetera. Madera y hierro, pensado para armarse en casa. Prototipo a escala real, con planos, manual de armado y video.",
+        "en": "An entryway coat rack made for corners: a bar of hooks, an arm that swings 90° and a tray for keys and wallet. Wood and iron, designed to be put together at home. Built as a full-scale prototype, with drawings, an assembly manual and a video."
+      }
+    },
+    {
+      "id": "costube",
+      "name": "Costube",
+      "type": {
+        "es": "UX/UI · App mobile",
+        "en": "UX/UI · Mobile app"
+      },
+      "url": "https://bymeliadesign.com/costube",
+      "prototype": "https://www.figma.com/proto/eJztLEna0YfUboXNtRku6q/Costube?type=design&scaling=min-zoom&page-id=0%3A1&node-id=2-970&starting-point-node-id=2%3A970&hide-ui=1",
+      "image": "/assets/img/screens/costube/inicio.webp",
+      "description": {
+        "es": "App mobile para cosplayers: encontrar tutoriales por categoría, seguirlos paso a paso con la lista de materiales y subir los propios. Diseñé el flujo completo —onboarding, registro, búsqueda, tutorial, perfil y carga de contenido— y lo prototipé en Figma.",
+        "en": "A mobile app for cosplayers: find tutorials by category, follow them step by step with the list of materials, and upload your own. I designed the whole flow — onboarding, sign-up, search, tutorial, profile and uploading content — and prototyped it in Figma."
+      },
+      "tags": {
+        "es": [
+          "UX/UI",
+          "Flujo de usuario",
+          "Prototipo"
+        ],
+        "en": [
+          "UX/UI",
+          "User flow",
+          "Prototype"
+        ]
+      },
+      "featured": true
+    },
+    {
+      "id": "lena-kemna",
+      "featured": true,
+      "name": "Lena Kemna",
+      "type": {
+        "es": "Cliente · Póster, portadas y sitio web",
+        "en": "Client · Poster, covers & website"
+      },
+      "url": "https://bymeliadesign.com/lena-kemna",
+      "website": "https://www.lenakemna.com/",
+      "image": "/assets/img/shots/lena-desk.webp",
+      "tags": {
+        "es": [
+          "Póster de cine",
+          "Redes sociales",
+          "Diseño web",
+          "Squarespace"
+        ],
+        "en": [
+          "Film poster",
+          "Social media",
+          "Web design",
+          "Squarespace"
+        ]
+      },
+      "description": {
+        "es": "Trabajo con Lena Kemna —la primera surfista de olas gigantes de Alemania, apneísta y conferencista— como clienta fija. Diseñé el póster de su primera película, «LENA» (2025), con sus versiones para redes y YouTube, y las portadas de reels de «LENA × Women & The Wind». También diseñé y desarrollé su sitio en Squarespace, que sigo actualizando cuando lo necesita.",
+        "en": "I work with Lena Kemna — Germany’s first female big wave surfer, freediver and keynote speaker — as an ongoing client. I designed the poster for her first film, “LENA” (2025), with its versions for social media and YouTube, and the reel covers for “LENA × Women & The Wind”. I also designed and built her Squarespace website, which I keep updating whenever she needs."
+      }
+    },
+    {
+      "id": "cajero-banelco",
+      "featured": true,
+      "name": {
+        "es": "Cajero Banelco",
+        "en": "Banelco ATM"
+      },
+      "type": {
+        "es": "UX/UI · Universidad de Palermo",
+        "en": "UX/UI · Universidad de Palermo"
+      },
+      "url": "https://bymeliadesign.com/banelco",
+      "prototype": "https://www.figma.com/proto/Zy103dJRJIK7uXpEfhhB6d/Dise%C3%B1o-interfaz-cajero-banco--Copy-?type=design&scaling=min-zoom&page-id=0%3A1&node-id=16-4&starting-point-node-id=16%3A4&hide-ui=1",
+      "image": "/assets/video/banelco-loop.webp",
+      "tags": {
+        "es": [
+          "UX/UI",
+          "Ergonomía",
+          "Prototipo"
+        ],
+        "en": [
+          "UX/UI",
+          "Ergonomics",
+          "Prototype"
+        ]
+      },
+      "description": {
+        "es": "Rediseño de la interfaz del cajero Banelco para depositar efectivo sin tarjeta: con DNI y CBU o alias, confirmando a quién va la plata antes de ingresar un billete. Trabajo final de Ergonomía I.",
+        "en": "A redesign of the Banelco ATM interface for depositing cash without a card: with your ID and the CBU or alias, confirming who the money goes to before you insert a single bill. Final project for Ergonomics I."
+      }
+    },
+    {
+      "id": "emails",
+      "year": 2026,
+      "name": "Emails",
+      "type": {
+        "es": "Diseño de emails · HTML y CSS",
+        "en": "Email design · HTML and CSS"
+      },
+      "url": "https://bymeliadesign.com/emails",
+      "image": "/assets/img/emails/og.jpg",
+      "tags": {
+        "es": [
+          "Diseño de emails",
+          "HTML/CSS",
+          "Responsive"
+        ],
+        "en": [
+          "Email design",
+          "HTML/CSS",
+          "Responsive"
+        ]
+      },
+      "description": {
+        "es": "Diseño y desarrollo de mails en HTML: los avisos automáticos de los formularios de mis sitios, en uso, y dos campañas de concepto para proyectos propios, CLEANUNIT_1 y Balance. Se ven bien en compu y celular y están armados para llegar a la bandeja de entrada.",
+        "en": "HTML email design and development: the automatic notices sent by the forms on my sites, in use, and two concept campaigns for my own projects, CLEANUNIT_1 and Balance. They look right on desktop and phones and are built to reach the inbox."
+      }
+    },
+    {
       "id": "coinverter",
       "year": 2026,
       "name": "Coinverter",
@@ -424,35 +451,6 @@
       "description": {
         "es": "Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, blue, MEP, CCL, tarjeta y cripto), otras monedas e historial guardado. Lo diseñé y desarrollé desde cero.",
         "en": "Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. I designed and built it from scratch."
-      },
-      "featured": true
-    },
-    {
-      "id": "emails",
-      "featured": true,
-      "year": 2026,
-      "name": "Emails",
-      "type": {
-        "es": "Diseño de emails · HTML y CSS",
-        "en": "Email design · HTML and CSS"
-      },
-      "url": "https://bymeliadesign.com/emails",
-      "image": "/assets/img/emails/og.jpg",
-      "tags": {
-        "es": [
-          "Diseño de emails",
-          "HTML/CSS",
-          "Responsive"
-        ],
-        "en": [
-          "Email design",
-          "HTML/CSS",
-          "Responsive"
-        ]
-      },
-      "description": {
-        "es": "Diseño y desarrollo de mails en HTML: los avisos automáticos de los formularios de mis sitios, en uso, y dos campañas de concepto para proyectos propios, CLEANUNIT_1 y Balance. Se ven bien en compu y celular y están armados para llegar a la bandeja de entrada.",
-        "en": "HTML email design and development: the automatic notices sent by the forms on my sites, in use, and two concept campaigns for my own projects, CLEANUNIT_1 and Balance. They look right on desktop and phones and are built to reach the inbox."
       }
     },
     {

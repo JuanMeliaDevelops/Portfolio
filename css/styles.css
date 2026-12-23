@@ -408,7 +408,7 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
 .archive-list { counter-reset: n; padding: 0; list-style: none; }
 .archive-list li { counter-increment: n; border-bottom: 1px solid var(--line); }
 .archive-list a, .archive-list .is-soon {
-  display: grid; grid-template-columns: 3.2rem minmax(0, 1.2fr) minmax(0, 1fr) auto; align-items: center; gap: 16px;
+  display: grid; grid-template-columns: 3.2rem minmax(0, 1.2fr) minmax(0, 1fr) 9rem; align-items: center; gap: 16px;
   padding: 22px 0; text-decoration: none; position: relative;
 }
 .archive-list a::before, .archive-list .is-soon::before {
