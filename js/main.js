@@ -329,20 +329,19 @@
       dlg.showModal();
       dv.play().catch(() => {});
     }));
-
-    const minis = $$('video[data-src]');
-    if (minis.length && !reduceMotion && 'IntersectionObserver' in window && !(navigator.connection || {}).saveData) {
-      const io = new IntersectionObserver(entries => entries.forEach(e => {
-        const v = e.target;
-        if (e.isIntersecting) {
-          // webm (VP9) pesa bastante menos; el mp4 queda para los navegadores que no lo reproducen
-          if (!v.getAttribute('src')) v.src = v.dataset.srcWebm && v.canPlayType('video/webm; codecs="vp9"') ? v.dataset.srcWebm : v.dataset.src;
-          v.play().catch(() => {});
-        }
-        else v.pause();
-      }), { threshold: .4 });
-      minis.forEach(v => io.observe(v));
-    }
+  }
+  const minis = $$('video[data-src]');
+  if (minis.length && !reduceMotion && 'IntersectionObserver' in window && !(navigator.connection || {}).saveData) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting) {
+        // webm (VP9) pesa bastante menos; el mp4 queda para los navegadores que no lo reproducen
+        if (!v.getAttribute('src')) v.src = v.dataset.srcWebm && v.canPlayType('video/webm; codecs="vp9"') ? v.dataset.srcWebm : v.dataset.src;
+        v.play().catch(() => {});
+      }
+      else v.pause();
+    }), { threshold: .4 });
+    minis.forEach(v => io.observe(v));
   }
 
   /* ---------- Copiar email ---------- */
@@ -431,7 +430,7 @@
       if (e.key === 'ArrowLeft') step(-1);
       if (e.key === 'ArrowRight') step(1);
     });
-    lb.addEventListener('close', () => fig.replaceChildren());
+    lb.addEventListener('close', () => { if (!lb.open) fig.replaceChildren(); });   // si ya se abrió otra, no la borra
   }
 
   /* Galería (Sobre mí): filtro por categoría */
