@@ -1039,3 +1039,12 @@ html[lang="en"] .quote-tr { display: none; }
 .stage:hover .frame-mail.m2 { transform: translateY(-5%); }
 .stage:hover .frame-mail.m3 { transform: translate(4%, -2%) rotate(2deg); }
 @media (max-width: 600px) { .frame-mail { border-radius: 6px; } .stage--emails .frame-phone { width: 26%; } }
+
+/* tarjeta metegol:ini */
+.stage--mt { background: radial-gradient(70% 60% at 50% 34%, #eceef0, #c9cbce 70%, #b4b5b8); }
+.stage--mt .mt-marca { position: absolute; left: 5%; top: 9%; width: 90%; height: auto; fill: #0a0a5a; }
+.stage--mt .mt-arco { position: absolute; left: 14%; bottom: -8%; width: 96%; fill: #fff; opacity: .4; }
+.stage--mt .frame-mt { left: 2%; width: 100%; bottom: 3%; overflow: visible; }
+.stage--mt .frame-mt img { height: auto; object-fit: contain; }
+.stage--mt:hover .frame-mt { transform: translateY(-3%); }
+/* tarjeta metegol:fin */

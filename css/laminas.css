@@ -317,5 +317,154 @@
   .lm-forma.lm-capa { left: -14%; width: 128%; bottom: calc(var(--u) * 310); }
   .lm-forma.lm-guino { width: calc(var(--u) * 230) !important; top: calc(var(--u) * 80) !important; }
 }
+/* metegol:ini — lámina del metegol: platino, azul marino y la letra de las láminas originales de Juani */
+.lm--metegol { --oscuro: #0a0a5a; --acento: #c23c24; --marca: #2a63d4; --claro: #ff8a70; --gris: #5d626b; --tinta: #14161a; --suave: #4a4f58; --linea: #dcdfe3; --fondo: #eceef0; --blanco: #fafbfb; --texto: "Jost", system-ui, sans-serif; --titulo: "Jost", system-ui, sans-serif; --peso: 600; line-height: 1.45; }
+.lm--metegol h2, .lm--metegol h3 { color: var(--oscuro); }
+.lm--metegol .lm-tapa { background: linear-gradient(180deg, #e4e6e9, #c6c8cb 62%, #b2b2b2); color: var(--oscuro); padding-bottom: calc(var(--u) * 100); }
+.lm--metegol .lm-tapa .lm-lead { color: #23263a; margin-top: calc(var(--u) * 26); }
+.lm--metegol .lm-top p { opacity: 1; }
+.lm--metegol .lm-meta { border-color: rgba(10, 10, 90, .28); margin-top: calc(var(--u) * 70) !important; }
+.lm--metegol .lm-meta dt { opacity: .8; }
+.lm--metegol h2.mt-titulo { max-width: none; margin-top: calc(var(--u) * 76); line-height: 0; }
+.mt-marca { display: block; width: 100%; height: auto; fill: #0a0a5a; }
+.mt-hero { display: grid; grid-template-columns: calc(var(--u) * 470) minmax(0, 1fr); align-items: end; gap: calc(var(--u) * 20); margin-top: calc(var(--u) * -40); }
+.mt-hero > div { padding-bottom: calc(var(--u) * 60); }
+.mt-hero figure { margin-right: calc(var(--u) * -110) !important; }
+.mt-hero img { display: block; width: 100%; height: auto; }
+.lm .mt-bajada { font: 600 max(22px, calc(var(--u) * 50))/1.12 var(--titulo); letter-spacing: -.015em; text-wrap: balance; }
+.mt-hero { position: relative; isolation: isolate; }
+.lm-forma.mt-arco { fill: #fff; opacity: .34; animation: none; z-index: -1; width: calc(var(--u) * 1080); right: calc(var(--u) * -160); bottom: calc(var(--u) * -70); }
+.mt-varilla { display: block; width: calc(100% + var(--lado) * 2); height: calc(var(--u) * 300); margin: calc(var(--u) * 120) calc(var(--lado) * -1) calc(var(--aire) * -1); fill: var(--c); }
+.mt-rojo { --c: #dd5237; } .mt-azul { --c: #2a63d4; }
+.mt-varilla .barra { fill: #8b9098; } .mt-varilla .eje { fill: #14161a; opacity: .45; } .mt-varilla .bola { fill: #fff; stroke: #c4c8cd; stroke-width: 3; }
+.mt-equipo { animation: mt-juego 7s ease-in-out infinite alternate; }
+@keyframes mt-juego { 0%, 12% { transform: translateX(-46px); } 45%, 55% { transform: translateX(34px); } 88%, 100% { transform: translateX(-10px); } }
+@media (prefers-reduced-motion: reduce) { .mt-equipo { animation: none; } }
+.lm .mt-kick { color: var(--oscuro); } .mt-kick b { color: inherit !important; }
+.mt-kick svg { width: 2.1em; height: auto; fill: currentColor; }
+.mt-cab { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: calc(var(--u) * 80); align-items: end; }
+.lm .mt-cab .lm-lead { margin: 0; max-width: 34em; }
+.mt-cab + * { margin-top: calc(var(--u) * 84) !important; }
+.mt-plata { background: #b2b2b2; }
+.lm-tapa + .mt-plata { margin-top: -1px; }
+.lm .mt-plata .lm-lead { color: #1c1f2c; }
+.mt-sangre { margin-inline: calc(var(--lado) * -1) !important; }
+.mt-sangre img { display: block; width: 100%; height: auto; }
+.mt-plata .mt-sangre { margin-top: calc(var(--u) * 10) !important; }
+.mt-plata .mt-sangre img { -webkit-mask: linear-gradient(transparent, #000 12%, #000 86%, transparent); mask: linear-gradient(transparent, #000 12%, #000 86%, transparent); }
+.mt-dos img { display: block; width: 100%; height: auto; border-radius: var(--radio); box-shadow: 0 0 0 1px rgba(10, 10, 90, .12); }
+.mt-pasos svg, .mt-pasos img { display: block; width: 100%; height: calc(var(--u) * 200); object-fit: contain; margin-bottom: calc(var(--u) * 40); }
+.mt-pasos svg path { fill: none; stroke: var(--oscuro); stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.mt-pasos svg .fino { stroke-width: 1px; stroke-dasharray: 5 5; opacity: .5; }
+.lm .mt-sub { margin: calc(var(--u) * 84) 0 calc(var(--u) * 26); }
+.mt-fotos { display: flex; gap: calc(var(--u) * 24); }
+.mt-fotos figure { flex: var(--ar) 1 0; min-width: 0; }
+.mt-fotos img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: calc(var(--u) * 24); }
+.lm .mt-ver { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.mt-ver figure { background: #b2b2b2; aspect-ratio: 900 / 632; display: grid; place-items: center; }
+.mt-ver img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mt-ver .mt-rec { width: 94%; height: auto; }
+.mt-ver > div { padding: calc(var(--u) * 32) calc(var(--u) * 32) calc(var(--u) * 38); }
+.lm .mt-fecha { display: flex; align-items: center; gap: .7em; font-size: var(--ts); color: var(--gris); margin-bottom: calc(var(--u) * 16); }
+.mt-fecha b { display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 50%; background: var(--oscuro); color: #fff; font-weight: 600; }
+.mt-noche { background: #0f1012; color: #fff; }
+.lm .mt-noche h2 { color: #fff; } .lm .mt-noche .mt-kick, .lm .lm-sec--noche .mt-kick { color: #c9ccd2; } .lm .mt-noche .lm-lead { color: rgba(255, 255, 255, .78); }
+.lm .mt-cab + .mt-oscuro { margin-top: calc(var(--u) * -170) !important; }
+.mt-oscuro { z-index: 0 !important; }
+.mt-oscuro img { -webkit-mask: linear-gradient(transparent, #000 26%, #000 82%, transparent); mask: linear-gradient(transparent, #000 26%, #000 82%, transparent); }
+.mt-datos { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: calc(var(--u) * 40); margin-top: calc(var(--u) * -30) !important; }
+.mt-datos dt { font: 600 calc(var(--u) * 60)/1.1 var(--titulo); letter-spacing: -.02em; white-space: nowrap; }
+.mt-datos dd { font-size: var(--tp); color: rgba(255, 255, 255, .72); margin-top: calc(var(--u) * 8) !important; }
+.lm .mt-det { margin-top: calc(var(--u) * 80); }
+.mt-det img { display: block; width: 100%; height: auto; border-radius: calc(var(--u) * 24); }
+.mt-despiece { position: relative; max-width: calc(var(--u) * 1500); margin-inline: auto !important; }
+.mt-despiece img { display: block; width: 100%; height: auto; }
+.mt-despiece i, .mt-piezas b { display: grid; place-items: center; width: max(20px, calc(var(--u) * 46)); height: max(20px, calc(var(--u) * 46)); border-radius: 50%; background: var(--oscuro); color: #fff; font: 600 max(11.5px, calc(var(--u) * 23))/1 var(--texto); }
+.mt-despiece i { position: absolute; translate: -50% -50%; box-shadow: 0 0 0 max(2px, calc(var(--u) * 4)) #fff; }
+.mt-piezas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 calc(var(--u) * 56); margin-top: calc(var(--u) * 50) !important; }
+.mt-piezas li { display: grid; grid-template-columns: auto 1fr auto; gap: calc(var(--u) * 24); align-items: center; padding: calc(var(--u) * 24) 0; border-top: 1px solid var(--linea); }
+.mt-piezas strong { display: block; font-weight: 600; font-size: var(--tl); line-height: 1.2; color: var(--oscuro); }
+.mt-piezas small { font-size: var(--ts); color: var(--gris); }
+.mt-piezas em { font: 600 var(--tl)/1 var(--titulo); color: var(--oscuro); white-space: nowrap; }
+.lm .mt-corte { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); margin-top: calc(var(--u) * 90); }
+.mt-corte > :first-child { display: flex; flex-direction: column; }
+.mt-corte > :first-child img { display: block; width: 100%; height: auto; margin: auto 0; padding-block: calc(var(--u) * 30); }
+.mt-buje { display: block; width: 100%; height: auto; max-height: calc(var(--u) * 400); margin-bottom: calc(var(--u) * 30); stroke-width: 2.5; stroke-linejoin: round; }
+.mt-buje .v { fill: rgba(255, 255, 255, .1); stroke: rgba(255, 255, 255, .5); stroke-dasharray: 8 6; } .mt-buje .p { fill: #b9bec8; stroke: #fff; } .mt-buje .b { fill: #ff8a70; stroke: #fff; }
+.lm--metegol .lm-card--noche h3 { color: #fff; }
+.mt-laser { background: #07073f; background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px); background-size: calc(var(--u) * 80) calc(var(--u) * 80); }
+.cor { --l: #fff; } .ple { --l: #ff6a4d; } .pas { --l: #6f93ff; } .gra { --l: #ff6be0; }
+.mt-ley { display: flex; flex-wrap: wrap; gap: 10px calc(var(--u) * 48); font-size: var(--tp); margin-top: calc(var(--u) * 56) !important; }
+.mt-ley li::before { content: ""; display: inline-block; width: 26px; border-top: 2.5px solid var(--l); margin-right: 10px; vertical-align: .3em; }
+.mt-chapas { --mm: calc(var(--u) * 1.48); display: grid; grid-template-columns: auto auto auto; align-items: end; justify-content: space-between; gap: calc(var(--u) * 74) calc(var(--u) * 24); margin-top: calc(var(--u) * 70) !important; }
+.mt-chapa svg { display: block; width: calc(var(--w) * var(--mm)); height: auto; overflow: visible; }
+.mt-chapa.P2, .mt-chapa.P4 { grid-column: 2 / 4; } .mt-chapa.P3 { grid-row: 2 / 4; align-self: start; } .mt-chapa.P4 { align-self: start; }
+.mt-chapa path { fill: none; stroke: var(--l); stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
+.mt-chapa path.cor { fill: rgba(255, 255, 255, .05); } .mt-chapa path.pas { stroke-width: 1px; opacity: .6; } .mt-chapa path.ple { stroke-dasharray: 7 5; }
+.mt-chapa p { white-space: nowrap; margin-top: calc(var(--u) * 24); font-weight: 600; line-height: 1.25; }
+.mt-chapa p b { color: #a9bcff; font-weight: 600; margin-right: .25em; } .mt-chapa em { font-style: normal; opacity: .75; }
+.mt-chapa small { font-size: var(--ts); color: rgba(255, 255, 255, .7); }
+.mt-planos .zoom { border-radius: calc(var(--u) * 14); }
+.mt-planos img { display: block; width: 100%; height: auto; border-radius: calc(var(--u) * 14); box-shadow: 0 0 0 1px var(--linea), 0 calc(var(--u) * 24) calc(var(--u) * 50) calc(var(--u) * -30) rgba(10, 10, 90, .35); }
+.mt-rev { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: calc(var(--u) * 48); align-items: center; margin-top: calc(var(--u) * 56); padding: calc(var(--u) * 40) calc(var(--u) * 46); background: #fff; border-radius: var(--radio); border: 1px solid var(--linea); }
+.mt-rev b { font: 600 max(20px, calc(var(--u) * 46))/1.1 var(--titulo); color: var(--oscuro); white-space: nowrap; }
+.mt-rev p { color: var(--suave); max-width: 62em; }
+.mt-cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * 40); }
+.lm--metegol .lm-cifra { font-size: calc(var(--u) * 150); font-weight: 600; line-height: .9; }
+.mt-cifras p + p { color: #1c1f2c; max-width: 20em; }
+.mt-cifras + .lm-grid { margin-top: calc(var(--u) * 80) !important; }
+.mt-cambio { border: 0; }
+.mt-cambio .lm-rot { margin-bottom: calc(var(--u) * 14) !important; }
+.mt-cambio svg { display: block; width: max(20px, calc(var(--u) * 34)); fill: none; stroke: var(--acento); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin: calc(var(--u) * 34) 0; }
+.lm--metegol .lm-pie .mt-pie { height: calc(var(--u) * 96); width: auto; fill: #fff; flex: none; }
+@container lm (max-width: 960px) {
+  .mt-cab { grid-template-columns: minmax(0, 1fr); gap: calc(var(--u) * 30); }
+  .mt-hero { grid-template-columns: calc(var(--u) * 380) minmax(0, 1fr); margin-top: calc(var(--u) * 50); }
+  .mt-hero > div { padding-bottom: calc(var(--u) * 20); }
+  .mt-hero figure { margin-top: calc(var(--u) * -110) !important; }
+  .lm-forma.mt-arco { width: calc(var(--u) * 800); right: calc(var(--u) * -84); }
+  .mt-varilla { height: calc(var(--u) * 230); }
+  .mt-hero figure { margin-right: calc(var(--u) * -70) !important; }
+  .lm .mt-cab + .mt-oscuro { margin-top: calc(var(--u) * -90) !important; }
+  .mt-datos { grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 44); }
+  .mt-piezas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lm .mt-corte { grid-template-columns: minmax(0, 1fr); }
+  .mt-corte > .lm-card--noche { display: grid; grid-template-columns: calc(var(--u) * 330) 1fr; column-gap: calc(var(--u) * 40); align-content: center; }
+  .mt-buje { grid-row: span 2; margin: 0; align-self: center; }
+  .mt-corte > .lm-card--noche h3 { align-self: end; }
+  .mt-chapas { --mm: calc(var(--u) * .98); }
+  .lm--metegol .mt-planos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container lm (max-width: 600px) {
+  .mt-hero { grid-template-columns: minmax(0, 1fr); margin-top: calc(var(--u) * 40); gap: calc(var(--u) * 30); }
+  .mt-hero > div { padding: 0; }
+  .mt-hero figure { margin: 0 calc(var(--u) * -34) !important; }
+  .lm--metegol .lm-top p { max-width: none; } .lm--metegol .lm-top { gap: 6px; }
+  .lm-forma.mt-arco { scale: 1; width: calc(var(--u) * 640); right: calc(var(--u) * -120); }
+  .lm .mt-dos { grid-template-columns: minmax(0, 1fr); }
+  .lm .mt-pasos, .lm .mt-vers, .lm .mt-cambios, .mt-piezas { grid-template-columns: minmax(0, 1fr); }
+  .mt-pasos svg, .mt-pasos img { height: calc(var(--u) * 190); margin-bottom: 18px; }
+  .mt-fotos { flex-wrap: wrap; gap: 10px; }
+  .mt-fotos figure:last-child { flex-basis: 100%; }
+  .lm .mt-ver { flex-direction: row; align-items: center; }
+  .mt-ver figure { flex: 0 0 42%; align-self: stretch; aspect-ratio: auto; min-height: 132px; }
+  .mt-ver > div { padding: 16px; }
+  .lm .mt-cab + .mt-oscuro { margin-top: 0 !important; }
+  .mt-oscuro { margin-inline: calc(var(--lado) * -1 - var(--u) * 90) !important; }
+  .mt-datos dt { font-size: calc(var(--u) * 54); } .mt-datos { margin-top: 6px !important; }
+  .lm .mt-det { grid-template-columns: 1fr 1fr; } .mt-det figure:last-child { grid-column: 1 / -1; } .mt-det figure:last-child img { aspect-ratio: 4 / 3; object-fit: cover; }
+  .mt-despiece { margin-inline: calc(var(--u) * -30) !important; }
+  .mt-piezas li { gap: 14px; padding: 12px 0; } .mt-piezas b { width: 26px; height: 26px; font-size: 13px; }
+  .mt-corte > .lm-card--noche { display: block; } .mt-buje { max-height: 210px; margin-bottom: 18px; }
+  .mt-chapas { --mm: calc(var(--u) * 1.05); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: flex-start; gap: 34px 26px; }
+  .lm--metegol .mt-planos { grid-template-columns: minmax(0, 1fr); }
+  .mt-rev { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 20px; }
+  .mt-cifras { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .mt-cifras li { display: grid; grid-template-columns: calc(var(--u) * 210) 1fr; align-items: center; } .mt-cifras p + p { margin: 0; }
+  .lm--metegol .lm-cifra { font-size: calc(var(--u) * 130); }
+  .lm--metegol .lm-pie .mt-pie { height: 46px; }
+  .mt-varilla { height: calc(var(--u) * 200); margin-top: 48px; }
+}
+/* metegol:fin */
 @supports not (container-type: inline-size) { .lm > * { --u: min(.6375px, .049vw); } }
 @media (prefers-reduced-motion: reduce) { .lm-forma, .lm-espera img:first-child, .lm-espera img:last-child { animation: none; } }
