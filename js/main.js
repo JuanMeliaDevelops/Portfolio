@@ -152,21 +152,31 @@
     const intro = $('.intro', hero);
     const loop = $('.loop', hero);
     const still = $('.hero-still', hero);
-    const mobile = matchMedia('(max-width: 820px)').matches;
+    const cel = matchMedia('(max-width: 820px) and (min-height: 501px), (max-width: 600px)');
+    const tablet = matchMedia('(min-width: 601px) and (max-aspect-ratio: 1/1)');   // vertical: cámara propia, dispositivo centrado
     const conn = navigator.connection || {};
     const lite = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
     // La variante más chica que no haya que estirar en esta pantalla (píxeles reales)
-    const px = innerWidth * devicePixelRatio;
-    const v = mobile ? (px > 800 ? 'm1080' : 'm720') : (px > 1920 ? 'd1440' : px > 1280 ? 'd1080' : 'd720');
+    const elegir = () => {
+      const px = innerWidth * devicePixelRatio;
+      if (tablet.matches) return px > 1200 ? 't1600' : 't1080';
+      if (cel.matches) return px > 800 ? 'm1080' : 'm720';
+      return px > 1920 ? 'd1440' : px > 1280 ? 'd1080' : 'd720';
+    };
+    let v = elegir();
     const light = () => hero.classList.add('lit');
+    const alGirar = fn => [cel, tablet].forEach(m => m.addEventListener('change', fn));
     const endStill = () => {
       $$('picture source', hero).forEach(s => s.remove());
       still.removeAttribute('srcset');
       still.src = `/assets/hero/hero-end-${v}.webp`;
     };
 
-    if (lite || reduceMotion) { endStill(); light(); }
-    else {
+    // tablet:quieta — la animación en vertical todavía se está renderizando; hasta entonces va la imagen final
+    if (lite || reduceMotion || tablet.matches) {
+      endStill(); light();
+      alGirar(() => { v = elegir(); endStill(); });
+    } else {
       const av1 = intro.canPlayType('video/mp4; codecs="av01.0.08M.08"') === 'probably';
       const src = part => `/assets/hero/hero-${part}-${v}.${av1 ? 'av1' : 'h264'}.mp4`;
 
@@ -183,6 +193,16 @@
         loop.play().then(() => { loop.classList.add('on'); intro.remove(); }).catch(() => {});
       });
       intro.addEventListener('error', () => { endStill(); light(); });
+      // Si giran la pantalla, sigue el loop en el encuadre de esa posición
+      alGirar(() => {
+        const antes = v;
+        v = elegir(); light();
+        if (v === antes) return;
+        intro.pause(); intro.remove();
+        if (tablet.matches) { loop.pause(); loop.classList.remove('on'); endStill(); return; }   // tablet:quieta
+        loop.src = src('loop');
+        loop.play().then(() => loop.classList.add('on')).catch(endStill);
+      });
       // Red lenta: si en 9 s no se prendió la luz, mostrar el texto igual
       setTimeout(light, 9000);
       // Si la persona scrollea antes de que termine la intro, el texto ya está

@@ -428,7 +428,7 @@
   .pc-ficha { grid-template-columns: 1fr 1fr; gap: 18px; padding-top: 26px !important; }
   .pc-iconos { gap: 26px; } .pc-iconos li { grid-template-columns: 50px 1fr; column-gap: 18px; } .pc-ico { width: 44px; height: 44px; }
   .pc-versiones { grid-template-columns: 1fr 1fr; gap: 26px 10px; } .pc-ver figure { height: 210px; border-radius: 10px; margin-bottom: 14px !important; }
-  .pc-ver:first-child { grid-column: 1 / -1; } .pc-ver:first-child figure { height: 260px; } .pc-ver--final figure { height: 400px; }
+  .pc-ver:first-child { grid-column: 1 / -1; } .pc-ver:first-child figure { height: 260px; } .pc-ver--final { grid-column: 1 / -1; } .pc-ver--final figure { height: 400px; }
   .pc-final, .pc-desp { grid-template-columns: minmax(0, 1fr); gap: 34px; } .pc-final > figure { order: 2; } .pc-explota { width: 62%; }
   .lm .pc-det { grid-template-columns: minmax(0, 1fr); } .pc-giro, .pc-union { gap: 16px; }
   .pc-mat { gap: 10px; } .pc-mat li { min-height: 150px; padding: 16px; } .pc-mat .tip span { font-size: 64px; }
