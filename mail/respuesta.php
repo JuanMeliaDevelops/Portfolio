@@ -31,7 +31,7 @@ function pf_respuesta(string $lang, string $name, string $email, string $subject
       'url'     => 'https://bymeliadesign.com/en/#work',
       'footer'  => 'Automatic confirmation from <a href="https://bymeliadesign.com/en/" style="color:#55534f;text-decoration:underline;">bymeliadesign.com</a>. If it wasn’t you who wrote, you can ignore this email.',
       'hola'    => 'Thanks for reaching out' . ($first !== '' ? ", $first" : '') . '.',
-      'firma'   => "Juani Melia\nProduct designer and web developer\nhttps://bymeliadesign.com/en/",
+      'firma'   => "Juani Melia\nProduct Designer · Creative Technologist\nhttps://bymeliadesign.com/en/",
     ] : [
       'asunto'  => 'Recibí tu mensaje — Juani Melia',
       'status'  => 'Mensaje recibido',
@@ -44,7 +44,7 @@ function pf_respuesta(string $lang, string $name, string $email, string $subject
       'url'     => 'https://bymeliadesign.com/#work',
       'footer'  => 'Confirmación automática de <a href="https://bymeliadesign.com/" style="color:#55534f;text-decoration:underline;">bymeliadesign.com</a>. Si no fuiste vos quien escribió, ignorá este mail.',
       'hola'    => 'Gracias por escribirme' . ($first !== '' ? ", $first" : '') . '.',
-      'firma'   => "Juani Melia\nDiseñador de productos y desarrollador web\nhttps://bymeliadesign.com/",
+      'firma'   => "Juani Melia\nProduct Designer · Creative Technologist\nhttps://bymeliadesign.com/",
     ];
 
     $texto = $t['hola'] . "\n\n" . $t['intro'] . "\n\n" . $t['label'] . ":\n" . $subject . "\n" . $copy

@@ -13,7 +13,7 @@
     const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'es');
     const L = a => (a && (a.lang === 'es' || a.lang === 'en') ? a.lang : lang());
     const tools = [
-      { name: 'get_profile', description: 'Who Juani Melia is: product designer and web developer in Buenos Aires, Argentina. Role, summary, services, skills, availability and profile links.',
+      { name: 'get_profile', description: 'Who Juani Melia is: product designer and creative technologist in Buenos Aires, Argentina. Role, summary, services, skills, availability and profile links.',
         inputSchema: { type: 'object', properties: langProp, additionalProperties: false },
         annotations: { readOnlyHint: true },
         execute: async a => { const d = await load(), p = d.person, l = L(a);

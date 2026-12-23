@@ -1,4 +1,4 @@
-# Juani Melia — Product designer and web developer
+# Juani Melia — Product Designer · Creative Technologist
 
 > Product designer from Universidad de Palermo, finishing a Bachelor’s in Design, and freelance web designer with divadigitaldesign. Designs objects, interfaces and websites, and builds them too. Available for work and open to job offers (2026).
 
