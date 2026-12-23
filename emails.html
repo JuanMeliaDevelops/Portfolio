@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Emails — HTML email design and development · Juani Melia">Emails — diseño y desarrollo de mails en HTML · Juani Melia</title>
+  <meta name="description" content="Diseño y desarrollo de emails en HTML: avisos automáticos de formularios en uso para sitios de clientes y dos campañas de concepto (lanzamiento y resumen mensual), responsive y armados para llegar a la bandeja de entrada." data-en-content="HTML email design and development: automatic form notices in use on client websites and two concept campaigns (a launch and a monthly summary), responsive and built to reach the inbox.">
+  <meta name="author" content="Juani Melia">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#edebe7">
+
+  <link rel="canonical" href="https://bymeliadesign.com/emails">
+  <link rel="alternate" hreflang="es" href="https://bymeliadesign.com/emails">
+  <link rel="alternate" hreflang="en" href="https://bymeliadesign.com/en/emails">
+  <link rel="alternate" hreflang="x-default" href="https://bymeliadesign.com/emails">
+  <link rel="terms-of-service" href="terms">
+  <link rel="privacy-policy" href="privacy">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Juani Melia — Portfolio">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Emails — mails en HTML que llegan y se ven bien" data-en-content="Emails — HTML emails that arrive and look right">
+  <meta property="og:description" content="Avisos de formularios en uso y campañas de concepto, en compu y celular. Diseño y desarrollo de Juani Melia." data-en-content="Form notices in use and concept campaigns, on desktop and phone. Designed and built by Juani Melia.">
+  <meta property="og:url" content="https://bymeliadesign.com/emails">
+  <meta property="og:image" content="https://bymeliadesign.com/assets/img/emails/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- jsonld:start (lo genera tools/build-i18n.js desde data/sitio.json; no editar a mano) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://bymeliadesign.com/#person",
+        "name": "Juani Melia",
+        "alternateName": "Juan Melia",
+        "url": "https://bymeliadesign.com/",
+        "image": "https://bymeliadesign.com/assets/img/avatar.webp",
+        "jobTitle": "Diseñador de producto y desarrollador web",
+        "description": "Diseñador de producto de la Universidad de Palermo, terminando la Licenciatura en Diseño, y freelance web con divadigitaldesign. Diseña objetos, interfaces y sitios web, y también los desarrolla.",
+        "email": "mailto:contact@bymeliadesign.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Buenos Aires",
+          "addressCountry": "AR"
+        },
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Universidad de Palermo"
+        },
+        "knowsAbout": [
+          "Diseño de productos",
+          "Render 3D",
+          "Prototipado",
+          "UX/UI",
+          "Desarrollo web",
+          "Fusion 360",
+          "KeyShot",
+          "Blender",
+          "Figma",
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "React"
+        ],
+        "knowsLanguage": [
+          "es",
+          "en"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/juanmelia/",
+          "https://github.com/JuanMeliaDevelops",
+          "https://www.behance.net/meliadesigns"
+        ]
+      },
+      {
+        "@type": [
+          "Organization",
+          "ProfessionalService"
+        ],
+        "@id": "https://bymeliadesign.com/#business",
+        "name": "Juani Melia — Diseño de productos y desarrollo web",
+        "url": "https://bymeliadesign.com/",
+        "logo": "https://bymeliadesign.com/assets/img/favicon-192.png",
+        "image": "https://bymeliadesign.com/assets/hero/og.jpg",
+        "description": "Diseñador de producto de la Universidad de Palermo, terminando la Licenciatura en Diseño, y freelance web con divadigitaldesign. Diseña objetos, interfaces y sitios web, y también los desarrolla. Disponible para trabajar y abierto a propuestas laborales (2026).",
+        "email": "contact@bymeliadesign.com",
+        "founder": {
+          "@id": "https://bymeliadesign.com/#person"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Buenos Aires",
+          "addressCountry": "AR"
+        },
+        "areaServed": "Todo el mundo (remoto)",
+        "knowsLanguage": [
+          "es",
+          "en"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/juanmelia/",
+          "https://github.com/JuanMeliaDevelops",
+          "https://www.behance.net/meliadesigns"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "Proyectos y propuestas de trabajo",
+          "email": "contact@bymeliadesign.com",
+          "url": "https://bymeliadesign.com/contact",
+          "availableLanguage": [
+            "Spanish",
+            "English"
+          ]
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Servicios",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Diseño y desarrollo de sitios web",
+                "provider": {
+                  "@id": "https://bymeliadesign.com/#person"
+                }
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Apps web y productos digitales",
+                "provider": {
+                  "@id": "https://bymeliadesign.com/#person"
+                }
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Diseño UX/UI",
+                "provider": {
+                  "@id": "https://bymeliadesign.com/#person"
+                }
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Diseño de producto, render 3D y prototipado",
+                "provider": {
+                  "@id": "https://bymeliadesign.com/#person"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://bymeliadesign.com/#website",
+        "url": "https://bymeliadesign.com/",
+        "name": "Juani Melia — Portfolio",
+        "inLanguage": [
+          "es",
+          "en"
+        ],
+        "author": {
+          "@id": "https://bymeliadesign.com/#person"
+        },
+        "publisher": {
+          "@id": "https://bymeliadesign.com/#person"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://bymeliadesign.com/emails#webpage",
+        "url": "https://bymeliadesign.com/emails",
+        "name": "Emails — diseño y desarrollo de mails en HTML · Juani Melia",
+        "inLanguage": "es",
+        "isPartOf": {
+          "@id": "https://bymeliadesign.com/#website"
+        },
+        "about": {
+          "@id": "https://bymeliadesign.com/#person"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://bymeliadesign.com/assets/img/emails/og.jpg",
+          "width": 1200,
+          "height": 630
+        },
+        "breadcrumb": {
+          "@id": "https://bymeliadesign.com/emails#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://bymeliadesign.com/emails#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Juani Melia",
+            "item": "https://bymeliadesign.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Emails",
+            "item": "https://bymeliadesign.com/emails"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- jsonld:end -->
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/css/styles.css?v=d6c58bea">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J5NZPCWP5F"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-J5NZPCWP5F');
+  </script>
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/js/webmcp.js" defer></script>
+  <script src="/js/main.js?v=ec76de3b" defer></script>
+</head>
+
+<body>
+  <a class="skip" href="#main" data-en="Skip to content">Saltar al contenido</a>
+
+  <header class="header">
+    <div class="wrap">
+      <a class="brand" href="./">Juani Melia <span>/ PF-01</span></a>
+
+      <nav class="nav" id="nav" aria-label="Principal" data-en-aria-label="Main">
+        <a href="./#work" data-en="Work">Trabajos</a>
+        <a href="about" data-en="About me">Sobre mí</a>
+        <a href="/cv/JuanMelia-CV-es.pdf" data-cv target="_blank" rel="noopener">CV</a>
+        <a href="./#contact" data-en="Contact">Contacto</a>
+        <span class="nav-social nav-social--menu">
+          <a href="https://www.linkedin.com/in/juanmelia/" target="_blank" rel="noopener" aria-label="LinkedIn de Juani Melia" data-en-aria-label="Juani Melia on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg></a>
+          <a href="https://github.com/JuanMeliaDevelops" target="_blank" rel="noopener" aria-label="GitHub de Juani Melia" data-en-aria-label="Juani Melia on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
+          <a href="https://www.behance.net/meliadesigns" target="_blank" rel="noopener" aria-label="Behance de Juani Melia" data-en-aria-label="Juani Melia on Behance"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 11.4c.9-.43 1.38-1.1 1.38-2.15C9.58 7.17 8.03 6.5 6.24 6.5H1.5v11h4.87c1.83 0 3.54-.88 3.54-2.92 0-1.26-.6-2.2-1.71-2.18zM3.65 8.38h2.07c.8 0 1.51.22 1.51 1.14 0 .85-.56 1.19-1.34 1.19H3.65zm2.36 7.24H3.65v-3.03h2.4c.97 0 1.58.4 1.58 1.43 0 1.01-.73 1.6-1.62 1.6zM16.7 8.9c-2.66 0-4.47 2-4.47 4.62 0 2.72 1.71 4.58 4.47 4.58 2.09 0 3.44-.94 4.09-2.94h-2.12c-.23.75-1.17 1.14-1.9 1.14-1.41 0-2.15-.83-2.15-2.23h6.3c.1-2.83-1.48-5.17-4.22-5.17zm-2.07 3.67c.08-1.15.84-1.86 1.98-1.86 1.2 0 1.8.7 1.9 1.86zM14.3 7.1h4.86V8.3H14.3z"/></svg></a>
+        </span>
+      </nav>
+
+      <div class="nav-tools">
+        <span class="nav-social nav-social--bar">
+          <a href="https://www.linkedin.com/in/juanmelia/" target="_blank" rel="noopener" aria-label="LinkedIn de Juani Melia" data-en-aria-label="Juani Melia on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg></a>
+          <a href="https://github.com/JuanMeliaDevelops" target="_blank" rel="noopener" aria-label="GitHub de Juani Melia" data-en-aria-label="Juani Melia on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
+          <a href="https://www.behance.net/meliadesigns" target="_blank" rel="noopener" aria-label="Behance de Juani Melia" data-en-aria-label="Juani Melia on Behance"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 11.4c.9-.43 1.38-1.1 1.38-2.15C9.58 7.17 8.03 6.5 6.24 6.5H1.5v11h4.87c1.83 0 3.54-.88 3.54-2.92 0-1.26-.6-2.2-1.71-2.18zM3.65 8.38h2.07c.8 0 1.51.22 1.51 1.14 0 .85-.56 1.19-1.34 1.19H3.65zm2.36 7.24H3.65v-3.03h2.4c.97 0 1.58.4 1.58 1.43 0 1.01-.73 1.6-1.62 1.6zM16.7 8.9c-2.66 0-4.47 2-4.47 4.62 0 2.72 1.71 4.58 4.47 4.58 2.09 0 3.44-.94 4.09-2.94h-2.12c-.23.75-1.17 1.14-1.9 1.14-1.41 0-2.15-.83-2.15-2.23h6.3c.1-2.83-1.48-5.17-4.22-5.17zm-2.07 3.67c.08-1.15.84-1.86 1.98-1.86 1.2 0 1.8.7 1.9 1.86zM14.3 7.1h4.86V8.3H14.3z"/></svg></a>
+        </span>
+        <div class="lang" role="group" aria-label="Idioma" data-en-aria-label="Language">
+          <button type="button" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menú" data-en-aria-label="Menu"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="wrap">
+        <a class="case-back" href="./#emails" data-en="← Back to work">← Volver a trabajos</a>
+        <p class="label"><span class="dot"></span><span data-en="Email design · HTML and CSS">Diseño de emails · HTML y CSS</span> <span class="tag-borrador" data-en="Draft">Borrador</span></p>
+        <h1>Emails</h1>
+        <p class="case-lead" data-en="I design and build HTML emails that hold up in the inbox: on desktop, on phones and with images turned off. Here are the automatic emails that the contact forms of my sites send every day, plus two concept campaigns for my own projects.">Diseño y desarrollo mails en HTML que se sostienen en la bandeja de entrada: en la compu, en el celular y con las imágenes apagadas. Acá están los mails automáticos que mandan todos los días los formularios de mis sitios y dos campañas de concepto para proyectos propios.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#en-uso"><span data-en="Emails in use">Mails en uso</span></a>
+          <a class="btn btn--ghost" href="#campanas"><span data-en="Concept campaigns">Campañas de concepto</span></a>
+        </div>
+        <dl class="facts">
+          <div><dt data-en="Emails">Mails</dt><dd data-en="5 in use · 2 concepts">5 en uso · 2 de concepto</dd></div>
+          <div><dt data-en="Build">Armado</dt><dd data-en="Tables and inline styles, 600 px">Tablas y estilos en línea, 600 px</dd></div>
+          <div><dt data-en="Responsive">Responsive</dt><dd data-en="Columns that stack or shrink on phones">Columnas que se apilan o achican en el celular</dd></div>
+          <div><dt data-en="Delivery">Entrega</dt><dd data-en="SPF, DKIM, DMARC and a plain-text version">SPF, DKIM, DMARC y versión en texto plano</dd></div>
+          <div><dt data-en="Tools">Herramientas</dt><dd>HTML · CSS · PHP</dd></div>
+        </dl>
+        <p class="case-note" data-en="Each email is shown whole, on desktop and on a phone, as it looks in the inbox. The emails in use are shown with made-up sample data.">Cada mail se ve entero, en la compu y en el celular, como llega a la bandeja. Los mails en uso se muestran con datos de ejemplo inventados.</p>
+      </div>
+    </section>
+
+    <section class="case-gallery" aria-label="Emails">
+      <div class="wrap">
+
+        <div class="gal-block" id="en-uso">
+          <h2 data-en="Emails in use">Mails en uso</h2>
+          <p data-en="When someone fills in the form on one of my sites, the owner gets a notice designed in the site's own look, with the data in order and buttons to reply or call in one tap. They go out from the site's domain with SPF, DKIM and DMARC set up, carry a plain-text version, and I tested them with real sends until they landed in the inbox and not in spam.">Cuando alguien completa el formulario de uno de mis sitios, al dueño le llega un aviso con la estética del sitio, los datos ordenados y botones para responder o llamar con un toque. Salen desde el dominio del sitio con SPF, DKIM y DMARC configurados, llevan una versión en texto plano y los probé con envíos reales hasta que llegaron a la bandeja de entrada y no a spam.</p>
+
+          <div class="mails">
+            <article class="mail">
+              <div class="mail-info">
+                <h3 data-en="Portfolio · contact notice">Portfolio · aviso de contacto</h3>
+                <p data-en="What reaches me when someone writes from bymeliadesign.com: who wrote, the subject, the message and a button that replies to them directly.">Lo que me llega cuando alguien escribe desde bymeliadesign.com: quién escribió, el asunto, el mensaje y un botón que le responde directo.</p>
+              </div>
+              <figure class="mail-view"><figcaption data-en="Desktop">Compu</figcaption><div class="mail-scroll"><img src="/assets/img/emails/portfolio-contacto-desk.webp" width="1200" height="1144" loading="lazy" decoding="async" alt="Aviso de contacto del portfolio en la compu" data-en-alt="Portfolio contact notice on desktop"></div></figure>
+              <figure class="mail-view mail-view--phone"><figcaption data-en="Phone">Celular</figcaption><div class="mail-scroll"><img src="/assets/img/emails/portfolio-contacto-mob.webp" width="600" height="1123" loading="lazy" decoding="async" alt="El mismo aviso en el celular" data-en-alt="The same notice on a phone"></div></figure>
+            </article>
+
+            <article class="mail">
+              <div class="mail-info">
+                <h3 data-en="Portfolio · automatic reply">Portfolio · respuesta automática</h3>
+                <p data-en="The confirmation the person who wrote gets, in Spanish or English depending on the site they used, with a copy of their message.">La confirmación que recibe quien escribió, en español o inglés según el idioma del sitio que usó, con una copia de su mensaje.</p>
+              </div>
+              <figure class="mail-view"><figcaption data-en="Desktop">Compu</figcaption><div class="mail-scroll"><img src="/assets/img/emails/portfolio-gracias-desk.webp" width="1200" height="1140" loading="lazy" decoding="async" alt="Respuesta automática del portfolio en la compu" data-en-alt="Portfolio automatic reply on desktop"></div></figure>
+              <figure class="mail-view mail-view--phone"><figcaption data-en="Phone">Celular</figcaption><div class="mail-scroll"><img src="/assets/img/emails/portfolio-gracias-mob.webp" width="600" height="1128" loading="lazy" decoding="async" alt="La misma respuesta en el celular" data-en-alt="The same reply on a phone"></div></figure>
+            </article>
+
+            <article class="mail">
+              <div class="mail-info">
+                <h3>Solariega</h3>
+                <p data-en="For a senior-care institute: the same warm, editorial look as the site, the reason for the enquiry up front and buttons to reply or call the family.">Para un instituto geriátrico: la misma estética editorial y cálida del sitio, el motivo de la consulta a la vista y botones para responder o llamar a la familia.</p>
+                <div class="card-links"><a href="https://www.solariega.com.ar/" target="_blank" rel="noopener" data-en="Website">Sitio web</a></div>
+              </div>
+              <figure class="mail-view"><figcaption data-en="Desktop">Compu</figcaption><div class="mail-scroll"><img src="/assets/img/emails/solariega-desk.webp" width="1200" height="1405" loading="lazy" decoding="async" alt="Aviso de consulta de Solariega en la compu" data-en-alt="Solariega enquiry notice on desktop"></div></figure>
+              <figure class="mail-view mail-view--phone"><figcaption data-en="Phone">Celular</figcaption><div class="mail-scroll"><img src="/assets/img/emails/solariega-mob.webp" width="600" height="1391" loading="lazy" decoding="async" alt="El mismo aviso en el celular" data-en-alt="The same notice on a phone"></div></figure>
+            </article>
+
+            <article class="mail">
+              <div class="mail-info">
+                <h3>HCSA · Hogar Construcciones</h3>
+                <p data-en="For a construction company: the contact's name and organisation as the headline and the type of work in the data, so they know what it is about before opening the message.">Para una constructora: el nombre y la organización de quien consulta como titular y el tipo de obra en los datos, para saber de qué se trata antes de leer el mensaje.</p>
+                <div class="card-links"><a href="https://hc-sa.com.ar/" target="_blank" rel="noopener" data-en="Website">Sitio web</a></div>
+              </div>
+              <figure class="mail-view"><figcaption data-en="Desktop">Compu</figcaption><div class="mail-scroll"><img src="/assets/img/emails/hcsa-desk.webp" width="1200" height="1395" loading="lazy" decoding="async" alt="Aviso de consulta de HCSA en la compu" data-en-alt="HCSA enquiry notice on desktop"></div></figure>
+              <figure class="mail-view mail-view--phone"><figcaption data-en="Phone">Celular</figcaption><div class="mail-scroll"><img src="/assets/img/emails/hcsa-mob.webp" width="600" height="1412" loading="lazy" decoding="async" alt="El mismo aviso en el celular" data-en-alt="The same notice on a phone"></div></figure>
+            </article>
+
+            <article class="mail">
+              <div class="mail-info">
+                <h3>Quintas del Sol</h3>
+                <p data-en="For a gated community: a tag says whether the person wants to build or to invest, so the sales team knows how to answer at a glance.">Para un barrio privado: una etiqueta dice si la persona quiere construir o invertir, así el equipo comercial sabe cómo responder de un vistazo.</p>
+                <div class="card-links"><a href="https://quintasdelsol.com/" target="_blank" rel="noopener" data-en="Website">Sitio web</a></div>
+              </div>
+              <figure class="mail-view"><figcaption data-en="Desktop">Compu</figcaption><div class="mail-scroll"><img src="/assets/img/emails/quintas-desk.webp" width="1200" height="1427" loading="lazy" decoding="async" alt="Aviso de consulta de Quintas del Sol en la compu" data-en-alt="Quintas del Sol enquiry notice on desktop"></div></figure>
+              <figure class="mail-view mail-view--phone"><figcaption data-en="Phone">Celular</figcaption><div class="mail-scroll"><img src="/assets/img/emails/quintas-mob.webp" width="600" height="1460" loading="lazy" decoding="async" alt="El mismo aviso en el celular" data-en-alt="The same notice on a phone"></div></figure>
+            </article>
+          </div>
+        </div>
+
+        <div class="gal-block" id="campanas">
+          <h2 data-en="Concept campaigns">Campañas de concepto</h2>
+          <p data-en="Two marketing emails for my own projects, built as if they were going out to a real list. They were never sent: they are here to show how I design a campaign and a lifecycle email.">Dos mails de marketing para proyectos propios, armados como si salieran a una lista real. No se enviaron: están para mostrar cómo diseño una campaña y un mail de ciclo de vida.</p>
+          <ul class="mail-list">
+            <li data-en="A short preheader that completes the subject line in the inbox.">Un preheader corto que completa el asunto en la bandeja.</li>
+            <li data-en="Everything that matters in live text, alt text on every image, and charts made with table cells so they read even with images off.">Todo lo importante en texto real, texto alternativo en cada imagen y gráficos hechos con celdas, para que se lean con las imágenes apagadas.</li>
+            <li data-en="Buttons and columns with fallbacks for Outlook, and an unsubscribe link in the footer.">Botones y columnas con respaldo para Outlook y link para darse de baja en el pie.</li>
+            <li data-en="Light images (JPG and PNG, under 40 KB each) so the email opens fast on mobile data.">Imágenes livianas (JPG y PNG, menos de 40 KB cada una) para que abra rápido con datos móviles.</li>
+          </ul>
+
+          <div class="mails">
+            <article class="mail">
+              <div class="mail-info">
+                <h3 data-en="CLEANUNIT_1 · new colors">CLEANUNIT_1 · colores nuevos</h3>
+                <p data-en="A launch campaign for my concept gel dispenser: three new finishes, the three gel capsules and two calls to action that take you to the interactive product site. In English, in the product's lowercase voice.">Campaña de lanzamiento para mi dispensador de gel de concepto: tres terminaciones nuevas, las tres cápsulas de gel y dos llamados a la acción que llevan al sitio interactivo del producto. En inglés, con la voz en minúsculas del producto.</p>
+                <div class="card-links">
+                  <a href="/assets/emails/cleanunit-colores.html" target="_blank" rel="noopener" data-en="Open the HTML email">Abrir el mail en HTML</a>
+                  <a href="https://cleanunit.bymeliadesign.com/" target="_blank" rel="noopener" data-en="Product site">Sitio del producto</a>
+                </div>
+              </div>
+              <figure class="mail-view"><figcaption data-en="Desktop">Compu</figcaption><div class="mail-scroll"><img src="/assets/img/emails/cleanunit-colores-desk.webp" width="1200" height="3764" loading="lazy" decoding="async" alt="Mail de campaña de CLEANUNIT_1 en la compu: titular, foto de las teclas, los tres colores y las cápsulas" data-en-alt="CLEANUNIT_1 campaign email on desktop: headline, close-up of the keys, the three colors and the capsules"></div></figure>
+              <figure class="mail-view mail-view--phone"><figcaption data-en="Phone">Celular</figcaption><div class="mail-scroll"><img src="/assets/img/emails/cleanunit-colores-mob.webp" width="600" height="2735" loading="lazy" decoding="async" alt="El mismo mail en el celular, con los colores en una fila" data-en-alt="The same email on a phone, with the colors in one row"></div></figure>
+            </article>
+
+            <article class="mail">
+              <div class="mail-info">
+                <h3 data-en="Balance · monthly summary">Balance · resumen del mes</h3>
+                <p data-en="A lifecycle email for Balance, my personal-finance app: what was left of the budget, fixed expenses paid, a comparison with last month, where the money went and a tip for next month. In Spanish, with sample data.">Un mail de ciclo de vida para Balance, mi app de finanzas personales: cuánto quedó del presupuesto, los fijos pagados, la comparación con el mes anterior, en qué se fue la plata y un consejo para el mes siguiente. Con datos de ejemplo.</p>
+                <div class="card-links">
+                  <a href="/assets/emails/balance-resumen.html" target="_blank" rel="noopener" data-en="Open the HTML email">Abrir el mail en HTML</a>
+                  <a href="https://balance.divadigitaldesign.com/?demo" target="_blank" rel="noopener" data-en="Try the app">Probar la app</a>
+                </div>
+              </div>
+              <figure class="mail-view"><figcaption data-en="Desktop">Compu</figcaption><div class="mail-scroll"><img src="/assets/img/emails/balance-resumen-desk.webp" width="1200" height="1836" loading="lazy" decoding="async" alt="Resumen mensual de Balance en la compu" data-en-alt="Balance monthly summary on desktop"></div></figure>
+              <figure class="mail-view mail-view--phone"><figcaption data-en="Phone">Celular</figcaption><div class="mail-scroll"><img src="/assets/img/emails/balance-resumen-mob.webp" width="600" height="1878" loading="lazy" decoding="async" alt="El mismo resumen en el celular" data-en-alt="The same summary on a phone"></div></figure>
+            </article>
+          </div>
+        </div>
+
+        <div class="hero-actions case-end">
+          <a class="btn" href="./#contact"><span data-en="Let's talk">Hablemos</span></a>
+          <a class="btn btn--ghost" href="/cv/JuanMelia-CV-es.pdf" data-cv target="_blank" rel="noopener"><span data-en="Résumé">CV</span></a>
+          <a class="btn btn--ghost" href="./#work"><span data-en="More work">Más trabajos</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> Juani Melia</span>
+      <nav aria-label="Pie" data-en-aria-label="Footer">
+        <a href="about" data-en="About me">Sobre mí</a>
+        <a href="contact" data-en="Contact">Contacto</a>
+        <a href="terms" data-en="Terms">Términos</a>
+        <a href="privacy" data-en="Privacy">Privacidad</a>
+        <a href="https://www.figma.com/file/5BBDaWjLmKsmbLaf7kASsb/Portfolio" target="_blank" rel="noopener" data-en="Design">Diseño</a>
+        <a href="https://github.com/JuanMeliaDevelops/Portfolio" target="_blank" rel="noopener" data-en="Code">Código</a>
+        <a href="#main" data-en="Back to top ↑">Volver arriba ↑</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
