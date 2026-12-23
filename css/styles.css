@@ -335,6 +335,8 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
 .case--webs .chips { margin: 16px 0 0; }
 .webs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 52px) clamp(14px, 2vw, 28px); }
 .webs li { scroll-margin-top: 96px; }
+@media (min-width: 761px) { .webs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .webs b { font-size: 1.2rem; } }
+@media (max-width: 760px) { .webs li:first-child { grid-column: 1 / -1; } }
 .webs a { display: block; color: inherit; text-decoration: none; }
 .webs .stage { order: 0; }
 .webs b { display: block; margin-top: 16px; font-weight: 500; font-size: clamp(1.15rem, 2vw, 1.5rem); letter-spacing: -.02em; line-height: 1.2; }
@@ -704,6 +706,9 @@ a.btn--sm::after { content: "↗"; }
 .facts div { background: var(--bg); padding: 16px 18px; }
 .facts dt { font-family: var(--mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
 .facts dd { margin: 4px 0 0; font-weight: 500; }
+.facts--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.facts--3 dd { font-size: .95rem; line-height: 1.45; }
+@media (max-width: 760px) { .facts--3 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) { .about-hero .wrap { grid-template-columns: 1fr; } .about-hero img { max-width: 300px; } }
 /* Papel del CV (blanco, puntos, corazones y cruces) detrás de la foto: lo dibuja main.js y se corta en píxeles */
 .about-hero { position: relative; isolation: isolate; overflow: hidden; }

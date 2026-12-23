@@ -1,6 +1,6 @@
 # Juani Melia — Product Designer · Creative Technologist
 
-> Diseñador de producto de la Universidad de Palermo, terminando la Licenciatura en Diseño, y freelance web con divadigitaldesign. Diseña objetos, interfaces y sitios web, y también los desarrolla. Disponible para trabajar y abierto a propuestas laborales (2026).
+> Product Designer y Creative Technologist. Diseña productos físicos, interfaces y sitios web, y los lleva a prototipos, planos y código. Termina la Licenciatura en Diseño en la Universidad de Palermo y desde 2021 diseña y desarrolla sitios y apps web con divadigitaldesign. Disponible para trabajar y abierto a propuestas laborales (2026).
 
 - Sitio: https://bymeliadesign.com/ (English: https://bymeliadesign.com/en/)
 - Email: contact@bymeliadesign.com
@@ -17,17 +17,17 @@
 
 ## Trabajos destacados
 
-### CLEANUNIT_1 — Producto · Concepto
-
-Dispensador de gel para estudios creativos, diseñado con el lenguaje de Teenage Engineering: tres cápsulas intercambiables, panel con display LED, rueda para expulsarlas y base de microfibra. Lo presento con un sitio propio: un recorrido por el producto que avanza con el scroll, renders de KeyShot y un display que se puede tocar, con sonido.
-
-Link: https://cleanunit.bymeliadesign.com/
-
 ### Korva — Desarrollo de producto · Bicis de triatlón · 2026
 
 Tres accesorios para bicis de triatlón y contrarreloj: soporte de GPS, empuñadura y portabidón. Van en el manillar aero, donde se apoyan los brazos. Modelé las piezas, revisé que se puedan armar, hice los planos y les inventé una marca. Trabajo para un cliente, que se canceló; se muestra con una marca inventada.
 
 Link: https://bymeliadesign.com/korva
+
+### CLEANUNIT_1 — Producto · Concepto
+
+Dispensador de gel para estudios creativos, diseñado con el lenguaje de Teenage Engineering: tres cápsulas intercambiables, panel con display LED, rueda para expulsarlas y base de microfibra. Lo presento con un sitio propio: un recorrido por el producto que avanza con el scroll, renders de KeyShot y un display que se puede tocar, con sonido.
+
+Link: https://cleanunit.bymeliadesign.com/
 
 ### Balance — Producto digital · 2026
 
@@ -41,9 +41,15 @@ Trabajo con Lena Kemna —la primera surfista de olas gigantes de Alemania, apne
 
 Link: https://bymeliadesign.com/lena-kemna
 
+### Perchero C03 — Producto · Universidad de Palermo
+
+Perchero recibidor pensado para esquinas: una barra de ganchos, un brazo regulable a 90° y una bandeja para llaves y billetera. Madera y hierro, pensado para armarse en casa. Prototipo a escala real, con planos, manual de armado y video.
+
+Link: https://bymeliadesign.com/perchero
+
 ### Metegol Platinum — Diseño industrial · Producto físico
 
-Metegol de mesa compacto y premium con forma paraboloide, en chapa de acero de 2 mm. Lo diseñé del boceto a los archivos para el taller: modelo 3D, renders, despiece, planos, DXF para corte láser, 52 puntos de soldadura y 42 piezas para imprimir en 3D. Va camino a un prototipo real.
+Metegol de mesa compacto y premium con forma paraboloide, en chapa de acero de 2 mm. Empezó como un concepto de una sola pieza, inviable de fabricar, y lo rediseñé para el taller: modelo 3D, renders, despiece, planos, DXF para corte láser, 52 puntos de soldadura y 42 piezas para imprimir en 3D. Va camino a un prototipo real.
 
 Link: https://bymeliadesign.com/metegol
 
@@ -71,12 +77,6 @@ Sitio para un instituto geriátrico y de rehabilitación en Canning: estética e
 
 Link: https://www.solariega.com.ar/
 
-### Perchero C03 — Producto · Universidad de Palermo
-
-Perchero recibidor pensado para esquinas: una barra de ganchos, un brazo regulable a 90° y una bandeja para llaves y billetera. Madera y hierro, pensado para armarse en casa. Prototipo a escala real, con planos, manual de armado y video.
-
-Link: https://bymeliadesign.com/perchero
-
 ### Costube — UX/UI · App mobile
 
 App mobile para cosplayers: encontrar tutoriales por categoría, seguirlos paso a paso con la lista de materiales y subir los propios. Con Carmen Niz hicimos en equipo todo el proceso de design thinking, de la investigación al prototipo en Figma y las pruebas; mi mayor foco fue el flujo, la interfaz y el prototipo.
@@ -97,7 +97,7 @@ Link: https://bymeliadesign.com/banelco
 
 ## Sobre mí
 
-Diseñador de producto de la Universidad de Palermo, freelance web con divadigitaldesign. Fuera del trabajo: música, arte visual, deportes, videojuegos y naturaleza.
+Product Designer y Creative Technologist, terminando la Licenciatura en Diseño en la Universidad de Palermo. Fuera del trabajo: música, arte visual, deportes, videojuegos y naturaleza.
 
 [Más sobre mí](https://bymeliadesign.com/about)
 

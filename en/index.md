@@ -1,6 +1,6 @@
 # Juani Melia — Product Designer · Creative Technologist
 
-> Product designer from Universidad de Palermo, finishing a Bachelor’s in Design, and freelance web designer with divadigitaldesign. Designs objects, interfaces and websites, and builds them too. Available for work and open to job offers (2026).
+> Product Designer and Creative Technologist. Designs physical products, interfaces and websites, and takes them to prototypes, drawings and code. Finishing a Bachelor’s in Design at Universidad de Palermo, and designing and building websites and web apps with divadigitaldesign since 2021. Available for work and open to job offers (2026).
 
 - Site: https://bymeliadesign.com/en/ (Español: https://bymeliadesign.com/)
 - Email: contact@bymeliadesign.com
@@ -17,17 +17,17 @@
 
 ## Featured work
 
-### CLEANUNIT_1 — Product · Concept
-
-A gel dispenser for creative studios, designed in the language of Teenage Engineering: three swappable capsules, a control panel with an LED display, a wheel to eject them and a microfiber mat. It has its own website: a scroll-driven tour of the product, KeyShot renders and a display you can play with, sound included.
-
-Link: https://cleanunit.bymeliadesign.com/
-
 ### Korva — Product development · Triathlon bikes · 2026
 
 Three accessories for triathlon and time-trial bikes: GPS mount, grip and bottle holder. They go on the aero bar, where you rest your forearms. I modeled the parts, checked that they can be assembled, made the drawings and gave them a brand of their own. Client work that was canceled, shown under a made-up brand.
 
 Link: https://bymeliadesign.com/korva
+
+### CLEANUNIT_1 — Product · Concept
+
+A gel dispenser for creative studios, designed in the language of Teenage Engineering: three swappable capsules, a control panel with an LED display, a wheel to eject them and a microfiber mat. It has its own website: a scroll-driven tour of the product, KeyShot renders and a display you can play with, sound included.
+
+Link: https://cleanunit.bymeliadesign.com/
 
 ### Balance — Digital product · 2026
 
@@ -41,9 +41,15 @@ I work with Lena Kemna — Germany’s first female big wave surfer, freediver a
 
 Link: https://bymeliadesign.com/lena-kemna
 
+### C03 coat rack — Product · Universidad de Palermo
+
+An entryway coat rack made for corners: a bar of hooks, an arm that swings 90° and a tray for keys and wallet. Wood and iron, designed to be put together at home. Built as a full-scale prototype, with drawings, an assembly manual and a video.
+
+Link: https://bymeliadesign.com/perchero
+
 ### Metegol Platinum — Industrial design · Physical product
 
-A compact, premium tabletop foosball with a paraboloid shape, in 2 mm sheet steel. I designed it from sketch to workshop files: 3D model, renders, exploded views, drawings, laser-cut DXFs, 52 weld points and 42 parts to 3D-print. Now heading to a real prototype.
+A compact, premium tabletop foosball with a paraboloid shape, in 2 mm sheet steel. It started as a one-piece concept that couldn’t be made, so I rethought it for the workshop: 3D model, renders, exploded views, drawings, laser-cut DXFs, 52 weld points and 42 parts to 3D-print. Now heading to a real prototype.
 
 Link: https://bymeliadesign.com/metegol
 
@@ -71,12 +77,6 @@ Website for a senior-care and rehabilitation institute in Canning: a warm, edito
 
 Link: https://www.solariega.com.ar/
 
-### C03 coat rack — Product · Universidad de Palermo
-
-An entryway coat rack made for corners: a bar of hooks, an arm that swings 90° and a tray for keys and wallet. Wood and iron, designed to be put together at home. Built as a full-scale prototype, with drawings, an assembly manual and a video.
-
-Link: https://bymeliadesign.com/perchero
-
 ### Costube — UX/UI · Mobile app
 
 A mobile app for cosplayers: find tutorials by category, follow them step by step with the list of materials, and upload your own. Carmen Niz and I did the whole design thinking process as a team, from research to the Figma prototype and testing; I focused more on flow, interface and prototype.
@@ -97,7 +97,7 @@ Link: https://bymeliadesign.com/banelco
 
 ## About
 
-Product designer from Universidad de Palermo, freelance web designer with divadigitaldesign. Outside of work: music, visual art, sports, video games and nature.
+Product Designer and Creative Technologist, finishing a Bachelor’s in Design at Universidad de Palermo. Outside of work: music, visual art, sports, video games and nature.
 
 [More about me](https://bymeliadesign.com/en/about)
 
