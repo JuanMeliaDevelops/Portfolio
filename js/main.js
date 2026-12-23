@@ -213,13 +213,12 @@
     check();
   }
 
-  /* ---------- Sobre mí: papel del CV alrededor del contenido ----------
-     El papel (puntos, corazones y cruces) cubre toda la sección y deja un claro, cortado en píxeles, donde va
-     el texto. Una ola suave agranda los puntos al pasar, las figuras suben despacio y los corazones laten.
-     En el celular queda solo arriba, con la foto, y abajo. */
+  /* ---------- Sobre mí: marco de papel del CV ----------
+     El papel (puntos, corazones y cruces) es un marco alrededor de la foto y el texto, que quedan juntos sobre el
+     color de fondo. El borde se corta en píxeles. Una ola suave agranda los puntos al pasar, las figuras suben despacio y los corazones laten. */
   const paper = $('.about-paper');
   if (paper) {
-    const ctx = paper.getContext('2d'), sec = paper.parentElement, text = $('.wrap > div', sec);
+    const ctx = paper.getContext('2d'), sec = paper.parentElement, items = $$('.wrap > *', sec);
     const rnd = (x, y, k = 0) => { const n = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return n - Math.floor(n); };
     const mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t), clamp = v => Math.min(1, Math.max(0, v));
     const noise = (x, y, t) => {   // ruido suave 3D: hace respirar el borde
@@ -235,18 +234,19 @@
       const p = ctx.createPattern(el, 'repeat'); p.setTransform(new DOMMatrix([1 / d, 0, 0, 1 / d, 0, 0])); return p;
     };
     const size = () => {
-      const r = sec.getBoundingClientRect(), q = text.getBoundingClientRect(), d = Math.min(Math.ceil(devicePixelRatio || 1), 2);
+      const r = sec.getBoundingClientRect(), q = items.map(el => el.getBoundingClientRect()), d = Math.min(Math.ceil(devicePixelRatio || 1), 2);
       W = r.width; H = r.height; paper.width = Math.round(W * d); paper.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
-      phone = W <= 760; C = phone ? 12 : 24;
-      const g = phone ? 6 : 14, l = q.left - r.left - g, R = q.right - r.left + g, T = q.top - r.top - g, B = q.bottom - r.top + g;
-      // el claro del texto y cuánto tarda en deshacerse el papel de cada lado (según el margen que haya)
-      const soft = (room, max) => Math.max(C, Math.min(max, room * .6));
-      box = { l, R, T, B, sl: soft(l, 84), sr: soft(W - R, 84), st: soft(T - 68, phone ? 40 : 60), sb: soft(H - B, phone ? 30 : 60) };
+      phone = W <= 760; C = phone ? 12 : W < 1100 ? 16 : 24;
+      const g = phone ? 6 : 14, most = phone ? 96 : 128;   // aire hasta el contenido y ancho máximo del marco
+      const l = Math.min(most, Math.min(...q.map(k => k.left)) - r.left - g), R = Math.max(W - most, Math.max(...q.map(k => k.right)) - r.left + g);
+      const T = Math.min(most, Math.min(...q.map(k => k.top)) - r.top - g), B = Math.max(H - most, Math.max(...q.map(k => k.bottom)) - r.top + g);
+      const soft = (room, max) => Math.max(C * .8, Math.min(max, room * .55));   // cuánto tarda en deshacerse cada lado
+      box = { l, R, T, B, sl: soft(l, 72), sr: soft(W - R, 72), st: soft(T - 68, 50), sb: soft(H - B, 50) };
       dots = tile(d, 2, 'rgba(30,30,30,.13)'); big = tile(d, 4, 'rgba(120,128,70,.5)');
     };
-    // 0 o menos: claro del texto; 1 o más: papel entero
+    // 0 o menos: adentro, color de fondo; 1 o más: papel entero
     const inside = (x, y) => {
-      const sx = phone ? -9 : Math.max((box.l - x) / box.sl, (x - box.R) / box.sr), sy = Math.max((box.T - y) / box.st, (y - box.B) / box.sb);
+      const sx = Math.max((box.l - x) / box.sl, (x - box.R) / box.sr), sy = Math.max((box.T - y) / box.st, (y - box.B) / box.sb);
       const s = sx > 0 && sy > 0 ? Math.hypot(sx, sy) : Math.max(sx, sy);
       return Math.min(s, (H - 12 - y) / 40);        // termina antes de la sección siguiente
     };
@@ -277,16 +277,16 @@
         ctx.fillStyle = rnd(i, j, 11) < .75 ? 'rgba(197,210,124,' + (a * .5).toFixed(3) + ')' : 'rgba(255,90,31,' + (a * .26).toFixed(3) + ')';
         ctx.fillRect(i * C, j * C, C, C);
       });
-      const G = phone ? 104 : 148, rise = t * (phone ? 5 : 8), n0 = Math.floor(rise / G), u0 = phone ? 3 : 5;
+      const G = phone ? 88 : 124, rise = t * (phone ? 5 : 8), n0 = Math.floor(rise / G), u0 = phone ? 3 : W < 1100 ? 4 : 5;
       for (let j = -1; j * G < H + G; j++) for (let i = 0; i * G < W + G; i++) {
         const b = j + n0, k = rnd(i, b, 3), heart = k < .62;
         const beat = Math.max(0, Math.sin(t * 1.7 + k * 40)) ** 6, u = heart ? u0 + beat : u0 * .75;
         const x = i * G + rnd(i, b, 4) * (G - 44) + Math.sin(t * .5 + k * 30) * 7, y = j * G - rise % G + rnd(i, b, 5) * (G - 44);
-        const cx = x + 3.5 * u0, cy = y + 3 * u0, a = clamp((inside(cx, cy) - .55) / .4) * clamp((cy - 84) / 40);   // nunca pegadas al texto ni detrás del menú
-        if (!a || (cx > box.R && W - box.R < 60)) continue;   // sin lugar al costado, no se cortan figuras
+        const m = 5 * u0, x0 = x + 3.5 * u0, cx = x0 > W - m ? W - m - (x0 - W + m) * .5 : Math.max(m, x0), cy = y + 3 * u0, a = clamp((inside(cx, cy) - .55) / .4) * clamp((cy - 84) / 40);   // nunca pegadas al texto ni detrás del menú
+        if (!a || x0 > W + m || (box.l < 60 && cy > box.T && cy < box.B)) continue;   // no se cortan contra el borde ni donde no hay lugar
         const o = phone ? .75 : 1;
         if (heart) shape(HEART, cx - 3.5 * u, cy - 3 * u, u, 'rgba(159,165,108,' + (a * o * (.44 + .22 * beat)).toFixed(3) + ')');
-        else shape(CROSS, x, y, u, 'rgba(217,120,75,' + (a * o * .5).toFixed(3) + ')');
+        else shape(CROSS, cx - 1.5 * u, cy - 1.5 * u, u, 'rgba(217,120,75,' + (a * o * .5).toFixed(3) + ')');
       }
       ctx.globalCompositeOperation = 'source-over';
     };
