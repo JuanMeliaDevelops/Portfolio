@@ -172,8 +172,7 @@
       still.src = `/assets/hero/hero-end-${v}.webp`;
     };
 
-    // tablet:quieta — la animación en vertical todavía se está renderizando; hasta entonces va la imagen final
-    if (lite || reduceMotion || tablet.matches) {
+    if (lite || reduceMotion) {
       endStill(); light();
       alGirar(() => { v = elegir(); endStill(); });
     } else {
@@ -199,7 +198,6 @@
         v = elegir(); light();
         if (v === antes) return;
         intro.pause(); intro.remove();
-        if (tablet.matches) { loop.pause(); loop.classList.remove('on'); endStill(); return; }   // tablet:quieta
         loop.src = src('loop');
         loop.play().then(() => loop.classList.add('on')).catch(endStill);
       });
