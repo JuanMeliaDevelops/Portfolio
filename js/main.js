@@ -436,11 +436,11 @@
       if (el.dataset.type === 'video') {
         media = Object.assign(document.createElement('video'), { src, autoplay: true, loop: true, muted: true, playsInline: true });
       } else {
-        media = Object.assign(document.createElement('img'), { src, alt: el.querySelector('img')?.alt || '' });
+        media = Object.assign(document.createElement('img'), { src, alt: el.querySelector('img')?.alt || el.getAttribute('aria-label') || '' });
       }
       fig.append(media);
       counter.textContent = `${idx + 1} / ${list.length}`;
-      if (cap) cap.textContent = el.matches('.screen, .zoom') ? (el.querySelector('img')?.alt || '') : '';
+      if (cap) cap.textContent = el.matches('.screen, .zoom') ? (el.querySelector('img')?.alt || el.getAttribute('aria-label') || '') : '';
       // precargar la siguiente para que pasar de una a otra no parpadee
       const next = list[(idx + 1) % list.length];
       if (next && next.dataset.type !== 'video') new Image().src = next.dataset.full;
