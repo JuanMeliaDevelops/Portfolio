@@ -17,17 +17,17 @@
 
 ## Trabajos destacados
 
-### Korva — Desarrollo de producto · Bicis de triatlón · 2026
-
-Tres accesorios para bicis de triatlón y contrarreloj: soporte de GPS, empuñadura y portabidón. Van en el manillar aero, donde se apoyan los brazos. Modelé las piezas, revisé que se puedan armar, hice los planos y les inventé una marca. Trabajo para un cliente, que se canceló; se muestra con una marca inventada.
-
-Link: https://bymeliadesign.com/korva
-
 ### CLEANUNIT_1 — Producto · Concepto
 
 Dispensador de gel para estudios creativos, diseñado con el lenguaje de Teenage Engineering: tres cápsulas intercambiables, panel con display LED, rueda para expulsarlas y base de microfibra. Lo presento con un sitio propio: un recorrido por el producto que avanza con el scroll, renders de KeyShot y un display que se puede tocar, con sonido.
 
 Link: https://cleanunit.bymeliadesign.com/
+
+### Korva — Desarrollo de producto · Bicis de triatlón · 2026
+
+Tres accesorios para bicis de triatlón y contrarreloj: soporte de GPS, empuñadura y portabidón. Van en el manillar aero, donde se apoyan los brazos. Modelé las piezas, revisé que se puedan armar, hice los planos y les inventé una marca. Trabajo para un cliente, que se canceló; se muestra con una marca inventada.
+
+Link: https://bymeliadesign.com/korva
 
 ### Balance — Producto digital · 2026
 

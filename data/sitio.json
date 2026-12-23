@@ -79,6 +79,33 @@
   },
   "projects": [
     {
+      "id": "cleanunit-1",
+      "featured": true,
+      "name": "CLEANUNIT_1",
+      "type": {
+        "es": "Producto · Concepto",
+        "en": "Product · Concept"
+      },
+      "url": "https://cleanunit.bymeliadesign.com/",
+      "image": "/assets/img/shots/cleanunit-desk.webp",
+      "tags": {
+        "es": [
+          "Diseño de producto",
+          "Render 3D",
+          "Sitio interactivo"
+        ],
+        "en": [
+          "Product design",
+          "3D render",
+          "Interactive site"
+        ]
+      },
+      "description": {
+        "es": "Dispensador de gel para estudios creativos, diseñado con el lenguaje de Teenage Engineering: tres cápsulas intercambiables, panel con display LED, rueda para expulsarlas y base de microfibra. Lo presento con un sitio propio: un recorrido por el producto que avanza con el scroll, renders de KeyShot y un display que se puede tocar, con sonido.",
+        "en": "A gel dispenser for creative studios, designed in the language of Teenage Engineering: three swappable capsules, a control panel with an LED display, a wheel to eject them and a microfiber mat. It has its own website: a scroll-driven tour of the product, KeyShot renders and a display you can play with, sound included."
+      }
+    },
+    {
       "id": "korva",
       "featured": true,
       "year": 2026,
@@ -108,33 +135,6 @@
       "description": {
         "es": "Tres accesorios para bicis de triatlón y contrarreloj: soporte de GPS, empuñadura y portabidón. Van en el manillar aero, donde se apoyan los brazos. Modelé las piezas, revisé que se puedan armar, hice los planos y les inventé una marca. Trabajo para un cliente, que se canceló; se muestra con una marca inventada.",
         "en": "Three accessories for triathlon and time-trial bikes: GPS mount, grip and bottle holder. They go on the aero bar, where you rest your forearms. I modeled the parts, checked that they can be assembled, made the drawings and gave them a brand of their own. Client work that was canceled, shown under a made-up brand."
-      }
-    },
-    {
-      "id": "cleanunit-1",
-      "featured": true,
-      "name": "CLEANUNIT_1",
-      "type": {
-        "es": "Producto · Concepto",
-        "en": "Product · Concept"
-      },
-      "url": "https://cleanunit.bymeliadesign.com/",
-      "image": "/assets/img/shots/cleanunit-desk.webp",
-      "tags": {
-        "es": [
-          "Diseño de producto",
-          "Render 3D",
-          "Sitio interactivo"
-        ],
-        "en": [
-          "Product design",
-          "3D render",
-          "Interactive site"
-        ]
-      },
-      "description": {
-        "es": "Dispensador de gel para estudios creativos, diseñado con el lenguaje de Teenage Engineering: tres cápsulas intercambiables, panel con display LED, rueda para expulsarlas y base de microfibra. Lo presento con un sitio propio: un recorrido por el producto que avanza con el scroll, renders de KeyShot y un display que se puede tocar, con sonido.",
-        "en": "A gel dispenser for creative studios, designed in the language of Teenage Engineering: three swappable capsules, a control panel with an LED display, a wheel to eject them and a microfiber mat. It has its own website: a scroll-driven tour of the product, KeyShot renders and a display you can play with, sound included."
       }
     },
     {

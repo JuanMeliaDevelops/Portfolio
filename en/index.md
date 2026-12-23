@@ -17,17 +17,17 @@
 
 ## Featured work
 
-### Korva — Product development · Triathlon bikes · 2026
-
-Three accessories for triathlon and time-trial bikes: GPS mount, grip and bottle holder. They go on the aero bar, where you rest your forearms. I modeled the parts, checked that they can be assembled, made the drawings and gave them a brand of their own. Client work that was canceled, shown under a made-up brand.
-
-Link: https://bymeliadesign.com/korva
-
 ### CLEANUNIT_1 — Product · Concept
 
 A gel dispenser for creative studios, designed in the language of Teenage Engineering: three swappable capsules, a control panel with an LED display, a wheel to eject them and a microfiber mat. It has its own website: a scroll-driven tour of the product, KeyShot renders and a display you can play with, sound included.
 
 Link: https://cleanunit.bymeliadesign.com/
+
+### Korva — Product development · Triathlon bikes · 2026
+
+Three accessories for triathlon and time-trial bikes: GPS mount, grip and bottle holder. They go on the aero bar, where you rest your forearms. I modeled the parts, checked that they can be assembled, made the drawings and gave them a brand of their own. Client work that was canceled, shown under a made-up brand.
+
+Link: https://bymeliadesign.com/korva
 
 ### Balance — Digital product · 2026
 
