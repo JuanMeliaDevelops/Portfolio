@@ -1,6 +1,8 @@
 /* Láminas de Costube y Banelco en HTML. --u es 1/1920 del ancho de la lámina en compu;
    en tablet y celular --u se agranda y las grillas se apilan. Colores y letras de cada marca, en .lm--costube y .lm--banelco. */
-.lm { container: lm / inline-size; border-radius: var(--radius); overflow: hidden; background: var(--blanco); color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; scroll-margin-top: 88px; }
+.lm { container: lm / inline-size; border-radius: var(--radius); overflow: hidden; background: var(--blanco); color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; scroll-margin-top: 20px; }
+.case-sheet { scroll-margin-top: 20px; }
+.lm > [id] { scroll-margin-top: -4px; }   /* el fondo de la sección arranca justo debajo del menú */
 .lm--costube { --oscuro: #36265a; --acento: #49757d; --marca: #a58ca1; --claro: #d9b8d3; --gris: #696c6b; --tinta: #1e1633; --suave: #5e5a6b; --linea: #e6e1ea; --fondo: #f5f2f6; --blanco: #fbfafc; --marco: #17121f; --texto: "Montserrat", system-ui, sans-serif; --titulo: "Raleway", system-ui, sans-serif; --peso: 700; box-shadow: 0 30px 60px -30px rgba(54, 38, 90, .45); }
 .lm--banelco { --oscuro: #071a54; --acento: #d10f42; --marca: #f0184d; --claro: #ff8aa6; --gris: #6d6a6a; --tinta: #0b1330; --suave: #5b6175; --linea: #e3e4ea; --fondo: #f4f4f6; --blanco: #fafafa; --marco: #151a2b; --texto: "Plus Jakarta Sans", system-ui, sans-serif; --titulo: "Plus Jakarta Sans", system-ui, sans-serif; --peso: 600; box-shadow: 0 30px 60px -30px rgba(8, 26, 84, .45); }
 

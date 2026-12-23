@@ -99,16 +99,16 @@
   }));
   const t = (es, en) => (lang === 'en' ? en : es);
 
-  /* ---------- Bajada animada: "Ver trabajos" y "Contacto" en el home, y los botones de los casos Metegol y Perchero ----------
+  /* ---------- Bajada animada: la misma para todos los links a una sección de la página ----------
      Curva suave de entrada y salida, con la duración según la distancia; la rueda o un toque
-     cortan la animación. El resto de los links de secciones sigue saltando directo. */
+     cortan la animación. Dónde frena lo deciden scroll-padding y scroll-margin en el CSS. */
   const smoothTo = (e, id) => {
     const target = document.getElementById(id);
     if (!target || reduceMotion) return;
     e.preventDefault();
     const pad = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
-    const from = scrollY, to = Math.max(0, Math.min(target.getBoundingClientRect().top + scrollY - pad, document.documentElement.scrollHeight - innerHeight));
-    const dist = to - from, dur = Math.min(1700, Math.max(650, Math.abs(dist) * 0.55));
+    const from = scrollY, goal = () => Math.max(0, Math.min(target.getBoundingClientRect().top + scrollY - pad, document.documentElement.scrollHeight - innerHeight));
+    const dist = goal() - from, dur = Math.min(1700, Math.max(650, Math.abs(dist) * 0.55));
     const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     let start = null, stop = false;
     const cancel = () => { stop = true; };
@@ -117,18 +117,18 @@
       if (stop) return;
       start ??= now;
       const t = Math.min(1, (now - start) / dur);
-      scrollTo(0, from + dist * ease(t));
+      scrollTo(0, from + (goal() - from) * ease(t));   // el destino se recalcula por si algo cambia de alto en el camino
       if (t < 1) requestAnimationFrame(step);
       else {
         ['wheel', 'touchstart', 'keydown'].forEach(ev => removeEventListener(ev, cancel));
         history.replaceState(history.state, '', '#' + id);
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });   // el teclado sigue desde la sección
       }
     };
     requestAnimationFrame(step);
   };
-  $$('.hero a.btn[href="#work"]').forEach(a => a.addEventListener('click', e => smoothTo(e, 'work')));
-  $$('.case-hero a.btn[href="#proceso"], .case-hero a.btn[href="#planos"], .case-hero a.btn[href="#manual"]').forEach(a => a.addEventListener('click', e => smoothTo(e, a.hash.slice(1))));
-  $$('a[href="#contact"]').forEach(a => a.addEventListener('click', e => smoothTo(e, 'contact')));
+  $$('a[href^="#"]:not(.skip)').forEach(a => { if (a.hash.length > 1) a.addEventListener('click', e => smoothTo(e, a.hash.slice(1))); });
 
   /* ---------- Header y menú móvil ---------- */
   const header = $('.header');

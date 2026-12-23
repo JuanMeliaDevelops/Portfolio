@@ -26,7 +26,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }   /* sin scroll animado: los links de sección saltan directo */
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }   /* la bajada animada la hace js/main.js, igual para todos los links */
+[tabindex="-1"]:focus { outline: none; }
 body {
   background: var(--bg);
   color: var(--ink);
@@ -257,7 +258,7 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
 /* ---------- Casos destacados ---------- */
 .cases { display: grid; gap: clamp(72px, 11vw, 160px); }
 .case {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 20px;
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: clamp(28px, 5vw, 80px); align-items: center;
 }
@@ -334,7 +335,7 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
 .case--webs .case-info p:not(.case-meta) { margin: 0; color: var(--ink-2); max-width: 46ch; text-wrap: pretty; }
 .case--webs .chips { margin: 16px 0 0; }
 .webs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 52px) clamp(14px, 2vw, 28px); }
-.webs li { scroll-margin-top: 96px; }
+.webs li { scroll-margin-top: 20px; }
 @media (min-width: 761px) { .webs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .webs b { font-size: 1.2rem; } }
 @media (max-width: 760px) { .webs li:first-child { grid-column: 1 / -1; } }
 .webs a { display: block; color: inherit; text-decoration: none; }
@@ -821,8 +822,8 @@ a.diva:hover, a.diva:focus-visible { text-decoration-color: currentColor; }
 .lamina { border-radius: var(--radius); overflow: hidden; background: #081a54; box-shadow: 0 30px 60px -30px rgba(8, 26, 84, .45); }
 .lamina img { display: block; width: 100%; height: auto; }
 /* Página de caso con galería de piezas (Lena Kemna): filas de igual alto, cada pieza crece según su proporción */
-.case-gallery { padding-bottom: clamp(48px, 8vw, 96px); scroll-margin-top: 28px; }
-.gal-block { margin-bottom: clamp(56px, 8vw, 104px); scroll-margin-top: 48px; }
+.case-gallery { padding-bottom: clamp(48px, 8vw, 96px); scroll-margin-top: 20px; }
+.gal-block { margin-bottom: clamp(56px, 8vw, 104px); scroll-margin-top: 20px; }
 .gal-block h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 500; letter-spacing: -.02em; margin: 0 0 12px; }
 .gal-block > p { max-width: 62ch; color: var(--ink-2); margin: 0 0 28px; }
 :where(.case-gallery) .gallery { display: flex; flex-wrap: wrap; gap: clamp(8px, 1.4vw, 16px); margin-bottom: clamp(8px, 1.4vw, 16px); }
@@ -865,7 +866,7 @@ html[lang="en"] .quote-tr { display: none; }
 @media (max-width: 600px) { .marcas-foto i { width: 24px; height: 24px; margin: -12px 0 0 -12px; font-size: .74rem; box-shadow: 0 0 0 3px rgba(255, 255, 255, .28); } }
 
 /* kv:start — Lámina de Korva: --u es 1/1920 del ancho de la lámina */
-.kv { container: kv / inline-size; border-radius: var(--radius); overflow: hidden; background: #f6f5f2; color: #141414; margin-bottom: clamp(40px, 6vw, 72px); box-shadow: 0 30px 60px -30px rgba(20, 20, 20, .45); scroll-margin-top: 88px; --rojo: #e4502a; }
+.kv { container: kv / inline-size; border-radius: var(--radius); overflow: hidden; background: #f6f5f2; color: #141414; margin-bottom: clamp(40px, 6vw, 72px); box-shadow: 0 30px 60px -30px rgba(20, 20, 20, .45); scroll-margin-top: 20px; --rojo: #e4502a; }
 .kv > * { --u: calc(100cqw / 1920); --lado: calc(var(--u) * 160); }
 .kv p, .kv ul, .kv ol, .kv dl, .kv dd, .kv figure { margin: 0; padding: 0; }
 .kv ul, .kv ol { list-style: none; }
@@ -877,7 +878,7 @@ html[lang="en"] .quote-tr { display: none; }
 .kv-kick { display: flex; align-items: center; gap: calc(var(--u) * 18); font: 500 max(11px, calc(var(--u) * 21))/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; margin-bottom: calc(var(--u) * 36) !important; }
 .kv-kick b { font-weight: 500; color: var(--rojo); }
 .kv-kick::after { content: ""; width: calc(var(--u) * 90); border-top: 1px dashed var(--rojo); }
-.kv-sec { padding: calc(var(--u) * 160) var(--lado); scroll-margin-top: 72px; }
+.kv-sec { padding: calc(var(--u) * 160) var(--lado); scroll-margin-top: -4px; }
 .kv-sec--piedra { background: #dcdad5; }
 .kv-sec--noche { background: #141414; color: #f6f5f2; }
 .kv-tapa { background: #141414; color: #f6f5f2; padding: calc(var(--u) * 110) var(--lado) 0; }
@@ -912,12 +913,12 @@ html[lang="en"] .quote-tr { display: none; }
 .kv-tres b { font: 500 max(11px, calc(var(--u) * 21))/1 var(--mono); color: #b83a17; }
 .kv-tres h3 { margin-top: calc(var(--u) * 18); }
 .kv-tres p { font-size: max(13.5px, calc(var(--u) * 25)); line-height: 1.45; opacity: .72; margin-top: calc(var(--u) * 12); }
-.kv-marca { display: grid; grid-template-columns: 1fr 2fr; margin-top: calc(var(--u) * 24); border-radius: calc(var(--u) * 20); overflow: hidden; background: #141414; color: #f6f5f2; scroll-margin-top: 88px; }
+.kv-marca { display: grid; grid-template-columns: 1fr 2fr; margin-top: calc(var(--u) * 24); border-radius: calc(var(--u) * 20); overflow: hidden; background: #141414; color: #f6f5f2; scroll-margin-top: 20px; }
 .kv-marca figure { aspect-ratio: 16 / 9; overflow: hidden; }
 .kv-marca img { width: 100%; height: 100%; object-fit: cover; }
 .kv-marca > div { padding: calc(var(--u) * 36) calc(var(--u) * 64); display: flex; flex-direction: column; justify-content: center; }
 .kv-marca p { font-size: max(13.5px, calc(var(--u) * 26)); line-height: 1.5; opacity: .78; margin-top: calc(var(--u) * 16); max-width: 40em; }
-.kv-pieza { display: grid; grid-template-columns: 1.12fr 1fr; margin-top: calc(var(--u) * 24); background: #e6e4df; border-radius: calc(var(--u) * 20); overflow: hidden; scroll-margin-top: 88px; }
+.kv-pieza { display: grid; grid-template-columns: 1.12fr 1fr; margin-top: calc(var(--u) * 24); background: #e6e4df; border-radius: calc(var(--u) * 20); overflow: hidden; scroll-margin-top: 20px; }
 .kv-lead + .kv-pieza { margin-top: calc(var(--u) * 80); }
 .kv-pieza--inv .kv-foto { order: 2; }
 .kv-pieza--inv { grid-template-columns: 1fr 1.12fr; }
