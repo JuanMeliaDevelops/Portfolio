@@ -35,9 +35,9 @@ A compact, premium tabletop foosball with a paraboloid shape, in 2 mm sheet stee
 
 Link: https://bymeliadesign.com/metegol
 
-### Korva — Product development · Cycling · 2026
+### Korva — Product development · Triathlon bikes · 2026
 
-Three accessories for the aero bar of a triathlon or time-trial bike: GPS mount, grip and bottle holder. I modeled the parts, checked that they can be assembled, made the drawings and gave them a brand of their own. Client work that was canceled, shown under a made-up brand.
+Three accessories for triathlon and time-trial bikes: GPS mount, grip and bottle holder. They go on the aero bar, where you rest your forearms. I modeled the parts, checked that they can be assembled, made the drawings and gave them a brand of their own. Client work that was canceled, shown under a made-up brand.
 
 Link: https://bymeliadesign.com/korva
 

@@ -35,9 +35,9 @@ Metegol de mesa compacto y premium con forma paraboloide, en chapa de acero de 2
 
 Link: https://bymeliadesign.com/metegol
 
-### Korva — Desarrollo de producto · Ciclismo · 2026
+### Korva — Desarrollo de producto · Bicis de triatlón · 2026
 
-Tres accesorios para el manillar aero de una bici de triatlón o contrarreloj: soporte de GPS, empuñadura y portabidón. Modelé las piezas, revisé que se puedan armar, hice los planos y les inventé una marca. Trabajo para un cliente, que se canceló; se muestra con una marca inventada.
+Tres accesorios para bicis de triatlón y contrarreloj: soporte de GPS, empuñadura y portabidón. Van en el manillar aero, donde se apoyan los brazos. Modelé las piezas, revisé que se puedan armar, hice los planos y les inventé una marca. Trabajo para un cliente, que se canceló; se muestra con una marca inventada.
 
 Link: https://bymeliadesign.com/korva
 

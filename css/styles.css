@@ -844,9 +844,17 @@ html[lang="en"] .quote-tr { display: none; }
 .kv-sec--piedra { background: #dcdad5; }
 .kv-sec--noche { background: #141414; color: #f6f5f2; }
 .kv-tapa { background: #141414; color: #f6f5f2; padding: calc(var(--u) * 110) var(--lado) 0; }
+.kv-tapa, .kv-sec, .kv-pie { position: relative; }
+.kv-tapa > :not(.kv-ciclista), .kv-sec > :not(.kv-trazo), .kv-pie > :not(.kv-trazo) { position: relative; z-index: 1; }
+/* Fondo que une la lámina: los trazos de la K, grandes, cruzan de una sección a la otra */
+.kv-trazo { position: absolute; z-index: 0; height: auto; fill: #8f897d; opacity: .2; pointer-events: none; }
+.kv-trazo--arco { width: calc(var(--u) * 620); right: calc(var(--u) * -120); top: calc(var(--u) * -150); }
+.kv-trazo--barra { width: calc(var(--u) * 330); right: calc(var(--u) * 110); top: calc(var(--u) * -300); }
+.kv-trazo--curva { width: calc(var(--u) * 700); right: calc(var(--u) * -90); top: calc(var(--u) * -270); }
+.kv-ciclista { position: absolute; z-index: 0; top: 0; right: 0; width: calc(var(--u) * 950); height: auto; opacity: .85; -webkit-mask: linear-gradient(90deg, transparent, #000 45%), linear-gradient(#000 45%, transparent 96%); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 45%), linear-gradient(#000 45%, transparent 96%); mask-composite: intersect; }
 .kv-top { display: flex; justify-content: space-between; align-items: center; }
 .kv-top .kv-w { height: calc(var(--u) * 58); }
-.kv-top p { font: 500 max(11px, calc(var(--u) * 21))/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
+.kv-top p { font: 500 max(11px, calc(var(--u) * 21))/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; opacity: .9; }
 .kv h2.kv-h1 { font-size: calc(var(--u) * 138); line-height: .96; letter-spacing: -.045em; max-width: none; margin-top: calc(var(--u) * 150); }
 .kv-h1 em { font-style: normal; color: var(--rojo); }
 .kv-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 40); margin-top: calc(var(--u) * 90) !important; padding-top: calc(var(--u) * 36) !important; border-top: 1px solid rgba(246, 245, 242, .2); }
@@ -856,7 +864,7 @@ html[lang="en"] .quote-tr { display: none; }
 .kv-w--fondo { position: absolute; left: 4%; top: 6%; width: 92%; color: #dcdad5; }
 .kv-escena img { position: absolute; left: 7%; bottom: 0; width: 86%; }
 .kv .marcas { margin-top: calc(var(--u) * 80); }
-.kv .marcas img, .kv-fotos img { width: 100%; border-radius: calc(var(--u) * 20); }
+.kv .marcas img { width: 100%; border-radius: calc(var(--u) * 20); }
 .case-gallery .kv figcaption { font: 400 max(10.5px, calc(var(--u) * 17))/1.4 var(--mono); letter-spacing: .03em; text-transform: uppercase; opacity: .62; margin-top: calc(var(--u) * 16); }
 .case-gallery .kv figcaption a { color: inherit; text-underline-offset: 3px; }
 .kv-tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 40); margin-top: calc(var(--u) * 56) !important; }
@@ -864,8 +872,6 @@ html[lang="en"] .quote-tr { display: none; }
 .kv-tres b { font: 500 max(11px, calc(var(--u) * 21))/1 var(--mono); color: #b83a17; }
 .kv-tres h3 { margin-top: calc(var(--u) * 18); }
 .kv-tres p { font-size: max(13.5px, calc(var(--u) * 25)); line-height: 1.45; opacity: .72; margin-top: calc(var(--u) * 12); }
-.kv-fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 24); margin-top: calc(var(--u) * 72); }
-.kv-fotos img { aspect-ratio: 5 / 4; object-fit: cover; }
 .kv-marca { display: grid; grid-template-columns: 1fr 2fr; margin-top: calc(var(--u) * 24); border-radius: calc(var(--u) * 20); overflow: hidden; background: #141414; color: #f6f5f2; scroll-margin-top: 88px; }
 .kv-marca figure { aspect-ratio: 16 / 9; overflow: hidden; }
 .kv-marca img { width: 100%; height: 100%; object-fit: cover; }
@@ -916,6 +922,7 @@ html[lang="en"] .quote-tr { display: none; }
 .kv-pie { background: #141414; color: #f6f5f2; display: grid; grid-template-columns: auto 1fr auto; gap: calc(var(--u) * 72); align-items: end; padding: calc(var(--u) * 100) var(--lado); }
 .kv-pie .kv-k { height: calc(var(--u) * 170); }
 .kv-pie p { font-size: max(12.5px, calc(var(--u) * 21)); line-height: 1.5; max-width: 44em; opacity: .7; }
+.kv-pie p a { color: inherit; text-underline-offset: 3px; }
 .kv-pie .kv-firma { font-family: var(--mono); text-align: right; white-space: nowrap; }
 @container kv (max-width: 720px) {
   .kv > * { --u: calc(100cqw / 780); --lado: calc(var(--u) * 48); }
@@ -924,6 +931,10 @@ html[lang="en"] .quote-tr { display: none; }
   .kv-lead { font-size: calc(var(--u) * 32); }
   .kv-kick, .kv-top p, .kv-letra, .kv-tres b { font-size: calc(var(--u) * 23); }
   .kv-top { flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 32); }
+  .kv-ciclista { width: calc(var(--u) * 600); opacity: .5; }
+  .kv-trazo--arco { width: calc(var(--u) * 340); right: calc(var(--u) * -90); top: calc(var(--u) * -90); }
+  .kv-trazo--barra { width: calc(var(--u) * 190); right: calc(var(--u) * 30); top: calc(var(--u) * -170); }
+  .kv-trazo--curva { width: calc(var(--u) * 380); right: calc(var(--u) * -60); top: calc(var(--u) * -150); }
   .kv-sec { padding-block: calc(var(--u) * 110); }
   .kv-meta { grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 36) calc(var(--u) * 28); }
   .kv-meta dt, .kv-rot { font-size: calc(var(--u) * 21); }
@@ -935,7 +946,6 @@ html[lang="en"] .quote-tr { display: none; }
   .kv-pieza--inv .kv-foto { order: 0; }
   .kv-txt { padding: calc(var(--u) * 52) calc(var(--u) * 44); }
   .kv-txt dl div { font-size: calc(var(--u) * 27); }
-  .kv-fotos { grid-template-columns: 1fr; gap: calc(var(--u) * 40); }
   .kv-datos { grid-template-columns: 1fr 1fr; }
   .kv-datos span { font-size: calc(var(--u) * 27); }
   .kv-cambios h3 { font-size: calc(var(--u) * 32); }
@@ -955,6 +965,8 @@ html[lang="en"] .quote-tr { display: none; }
 .stage--marca .kv-w { position: absolute; left: 6%; top: 11%; width: 88%; color: #dcdad5; }
 .stage--marca .frame-trio { left: 5%; width: 90%; bottom: 12%; }
 .stage--marca .frame-trio img { height: auto; object-fit: contain; }
+.stage--marca .stage-para { position: absolute; left: 26px; bottom: 30px; max-width: 17em; text-wrap: balance; font: 500 11px/1.5 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: #dcdad5; }
+@media (max-width: 600px) { .stage--marca .stage-para { left: 18px; bottom: 18px; font-size: 10px; } }
 .stage--marca:hover .frame-trio { transform: translateY(-3%); }
 /* kv:end */
 
