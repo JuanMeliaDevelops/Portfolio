@@ -213,69 +213,92 @@
     check();
   }
 
-  /* ---------- Sobre mí: papel del CV que se deshace en píxeles ----------
-     El papel ocupa solo la zona de la foto y nunca llega al texto. El borde respira muy despacio, con
-     cuadraditos que aparecen y se van con un fundido, y los corazones casi flotan quietos. */
+  /* ---------- Sobre mí: papel del CV alrededor del contenido ----------
+     El papel (puntos, corazones y cruces) cubre toda la sección y deja un claro, cortado en píxeles, donde va
+     el texto. Una ola suave agranda los puntos al pasar, las figuras suben despacio y los corazones laten.
+     En el celular queda solo arriba, con la foto, y abajo. */
   const paper = $('.about-paper');
   if (paper) {
-    const ctx = paper.getContext('2d'), sec = paper.parentElement, photo = $('.wrap > img', sec), text = $('.wrap > div', sec);
+    const ctx = paper.getContext('2d'), sec = paper.parentElement, text = $('.wrap > div', sec);
     const rnd = (x, y, k = 0) => { const n = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return n - Math.floor(n); };
-    const mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
+    const mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t), clamp = v => Math.min(1, Math.max(0, v));
     const noise = (x, y, t) => {   // ruido suave 3D: hace respirar el borde
       const X = Math.floor(x), Y = Math.floor(y), T = Math.floor(t), u = ease(x - X), v = ease(y - Y), w = ease(t - T);
       const plane = k => mix(mix(rnd(X, Y, k), rnd(X + 1, Y, k), u), mix(rnd(X, Y + 1, k), rnd(X + 1, Y + 1, k), u), v);
       return mix(plane(T), plane(T + 1), w);
     };
     const HEART = [[1, 0, 2, 1], [4, 0, 2, 1], [0, 1, 7, 2], [1, 3, 5, 1], [2, 4, 3, 1], [3, 5, 1, 1]], CROSS = [[1, 0, 1, 3], [0, 1, 3, 1]];
-    let W, H, C, xr, yb, band, dots, t0 = 0;
-    const size = () => {
-      const r = sec.getBoundingClientRect(), p = photo.getBoundingClientRect(), q = text.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
-      W = r.width; H = r.height; paper.width = Math.round(W * d); paper.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
-      const phone = W <= 760;
-      C = phone ? 12 : 24; band = phone ? 40 : 90;
-      xr = phone ? W + 999 : q.left - r.left - band - 12;           // el corte: termina antes del texto (compu)…
-      yb = phone ? q.top - r.top - band - 6 : H - 130;              // …o antes de que empiece el texto (celu)
-      const tile = document.createElement('canvas'); tile.width = tile.height = 12 * d;
-      const c = tile.getContext('2d'); c.fillStyle = 'rgba(30,30,30,.13)'; c.fillRect(5 * d, 5 * d, 2 * d, 2 * d);
-      dots = ctx.createPattern(tile, 'repeat'); dots.setTransform(new DOMMatrix([1 / d, 0, 0, 1 / d, 0, 0]));
+    let W, H, C, phone, box, dots, big, t0 = 0;
+    const tile = (d, n, color) => {   // baldosa de 12 px con un punto de n px en el centro
+      const el = document.createElement('canvas'); el.width = el.height = 12 * d;
+      const c = el.getContext('2d'); c.fillStyle = color; c.fillRect((6 - n / 2) * d, (6 - n / 2) * d, n * d, n * d);
+      const p = ctx.createPattern(el, 'repeat'); p.setTransform(new DOMMatrix([1 / d, 0, 0, 1 / d, 0, 0])); return p;
     };
-    const shape = (list, x, y, u, color) => { ctx.fillStyle = color; list.forEach(([a, b, w, h]) => ctx.fillRect(x + a * u, y + b * u, w * u, h * u)); };
+    const size = () => {
+      const r = sec.getBoundingClientRect(), q = text.getBoundingClientRect(), d = Math.min(Math.ceil(devicePixelRatio || 1), 2);
+      W = r.width; H = r.height; paper.width = Math.round(W * d); paper.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
+      phone = W <= 760; C = phone ? 12 : 24;
+      const g = phone ? 6 : 14, l = q.left - r.left - g, R = q.right - r.left + g, T = q.top - r.top - g, B = q.bottom - r.top + g;
+      // el claro del texto y cuánto tarda en deshacerse el papel de cada lado (según el margen que haya)
+      const soft = (room, max) => Math.max(C, Math.min(max, room * .6));
+      box = { l, R, T, B, sl: soft(l, 84), sr: soft(W - R, 84), st: soft(T - 68, phone ? 40 : 60), sb: soft(H - B, phone ? 30 : 60) };
+      dots = tile(d, 2, 'rgba(30,30,30,.13)'); big = tile(d, 4, 'rgba(120,128,70,.5)');
+    };
+    // 0 o menos: claro del texto; 1 o más: papel entero
+    const inside = (x, y) => {
+      const sx = phone ? -9 : Math.max((box.l - x) / box.sl, (x - box.R) / box.sr), sy = Math.max((box.T - y) / box.st, (y - box.B) / box.sb);
+      const s = sx > 0 && sy > 0 ? Math.hypot(sx, sy) : Math.max(sx, sy);
+      return Math.min(s, (H - 12 - y) / 40);        // termina antes de la sección siguiente
+    };
+    const shape = (list, x, y, u, color) => { ctx.fillStyle = color; const e = Math.round; list.forEach(([a, b, w, h]) => ctx.fillRect(e(x + a * u), e(y + b * u), e(x + (a + w) * u) - e(x + a * u), e(y + (b + h) * u) - e(y + b * u))); };   // bordes en píxeles enteros
     const draw = t => {
       ctx.clearRect(0, 0, W, H);
-      const accents = [];
+      const accents = [], waves = [];
       ctx.fillStyle = '#fdfcfa';
       for (let j = 0; j * C < H; j++) for (let i = 0; i * C < W; i++) {
-        const x = i * C + C / 2, y = j * C + C / 2, wave = Math.sin(y / 160 + t * .1) * 10;
-        let s = Math.min((xr + wave - x) / band, (yb + Math.sin(x / 190 - t * .08) * (W > 760 ? 10 : 4) - y) / band);
-        s = Math.min(s, (H - 34 - y) / 40);   // termina antes de la sección siguiente
-        if (s < -1) continue;
-        const a = Math.min(1, (s + (noise(i * .22, j * .22, t * .08) - .5) * .7 - (rnd(i, j) - .5) * .9) / .16);   // cada cuadradito entra y sale de a poco
-        if (a > 0) {
-          ctx.globalAlpha = a; ctx.fillRect(i * C, j * C, C, C);
-          if (s < .4 && y > 90 && rnd(i, j, 9) < .022) accents.push([i, j]);
-        }
+        const x = i * C + C / 2, y = j * C + C / 2, s = inside(x, y);
+        if (s < -.2) continue;
+        // cada cuadradito del borde entra y sale de a poco
+        const a = s > 1.6 ? 1 : clamp((s - .35 + (noise(i * .22, j * .22, t * .28) - .5) * .9 - (rnd(i, j) - .5) * .8) / .16);
+        if (!a) continue;
+        ctx.globalAlpha = a; ctx.fillRect(i * C, j * C, C, C);
+        if (y < 90) continue;                         // detrás del menú, papel liso
+        if (rnd(i, j, 9) < (s < 1 ? .05 : .012)) accents.push([i, j]);
+        const w = Math.sin(x / 210 + y / 150 - t * .9 + noise(i * .1, j * .1, t * .1) * 3);
+        if (w > .35) waves.push([i, j, (w - .35) / .65 * a]);
       }
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = 'source-atop';   // de acá en más, solo sobre el papel
       ctx.fillStyle = dots; ctx.fillRect(0, 0, W, H);
-      const T = W > 760 ? 250 : 190, off = (t * 2) % T, n0 = Math.floor(t * 2 / T), u = W > 760 ? 5 : 4;
-      for (let j = -1; j * T < H + T; j++) for (let i = -1; i * T < W + T; i++) {
-        const a = i + n0, b = j + n0, k = rnd(a, b, 3), x = i * T - off + rnd(a, b, 4) * 130, y = j * T - off + rnd(a, b, 5) * 130, top = Math.min(1, Math.max(0, (y - 64) / 50));   // detrás del menú no hay figuras
-        if (!top) continue;
-        if (k < .5) shape(HEART, x, y, u, 'rgba(159,165,108,' + (top * (.34 + .08 * Math.sin(t * .5 + k * 20))).toFixed(3) + ')');
-        else shape(CROSS, x, y, u * .75, 'rgba(217,120,75,' + (top * .4).toFixed(3) + ')');
+      ctx.fillStyle = big; waves.forEach(([i, j, a]) => { ctx.globalAlpha = a; ctx.fillRect(i * C, j * C, C, C); });
+      ctx.globalAlpha = 1;
+      accents.forEach(([i, j]) => {
+        const a = clamp(Math.sin(t * .8 + rnd(i, j, 12) * 6.28) * .9 + .35);
+        ctx.fillStyle = rnd(i, j, 11) < .75 ? 'rgba(197,210,124,' + (a * .5).toFixed(3) + ')' : 'rgba(255,90,31,' + (a * .26).toFixed(3) + ')';
+        ctx.fillRect(i * C, j * C, C, C);
+      });
+      const G = phone ? 104 : 148, rise = t * (phone ? 5 : 8), n0 = Math.floor(rise / G), u0 = phone ? 3 : 5;
+      for (let j = -1; j * G < H + G; j++) for (let i = 0; i * G < W + G; i++) {
+        const b = j + n0, k = rnd(i, b, 3), heart = k < .62;
+        const beat = Math.max(0, Math.sin(t * 1.7 + k * 40)) ** 6, u = heart ? u0 + beat : u0 * .75;
+        const x = i * G + rnd(i, b, 4) * (G - 44) + Math.sin(t * .5 + k * 30) * 7, y = j * G - rise % G + rnd(i, b, 5) * (G - 44);
+        const cx = x + 3.5 * u0, cy = y + 3 * u0, a = clamp((inside(cx, cy) - .55) / .4) * clamp((cy - 84) / 40);   // nunca pegadas al texto ni detrás del menú
+        if (!a || (cx > box.R && W - box.R < 60)) continue;   // sin lugar al costado, no se cortan figuras
+        const o = phone ? .75 : 1;
+        if (heart) shape(HEART, cx - 3.5 * u, cy - 3 * u, u, 'rgba(159,165,108,' + (a * o * (.44 + .22 * beat)).toFixed(3) + ')');
+        else shape(CROSS, x, y, u, 'rgba(217,120,75,' + (a * o * .5).toFixed(3) + ')');
       }
-      accents.forEach(([i, j]) => { ctx.fillStyle = rnd(i, j, 11) < .75 ? 'rgba(197,210,124,.42)' : 'rgba(255,90,31,.2)'; ctx.fillRect(i * C, j * C, C, C); });
       ctx.globalCompositeOperation = 'source-over';
     };
     size(); draw(0);
     new ResizeObserver(() => { size(); draw(t0); }).observe(sec);
+    if (document.fonts) document.fonts.ready.then(() => { size(); draw(t0); });
     if (!reduceMotion) {
       let seen = true, last = 0;
       new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(sec);
       const loop = now => {
         requestAnimationFrame(loop);
-        if (!seen || now - last < 70) return;          // ~14 cuadros por segundo: se siente píxel y casi no consume
+        if (!seen || now - last < 48) return;          // ~20 cuadros por segundo: se siente píxel y casi no consume
         t0 += Math.min(now - last, 200) / 1000; last = now;
         draw(t0);
       };

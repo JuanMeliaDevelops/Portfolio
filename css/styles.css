@@ -704,6 +704,7 @@ a.btn--sm::after { content: "↗"; }
 .diva { font-family: "Inter", var(--font); font-weight: 500; text-transform: none; letter-spacing: -.01em; }   /* la marca: junta, en minúsculas y en Inter */
 a.diva { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: text-decoration-color .2s; }
 a.diva:hover, a.diva:focus-visible { text-decoration-color: currentColor; }
+.about-band a.diva { color: #f4f6e0; }   /* sobre el panel oscuro del inicio */
 .bio b { color: var(--ink); font-weight: 500; }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 40px; }
 .facts div { background: var(--bg); padding: 16px 18px; }
@@ -714,10 +715,11 @@ a.diva:hover, a.diva:focus-visible { text-decoration-color: currentColor; }
 @media (max-width: 760px) { .facts--3 { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 761px) and (max-width: 1000px) { .about-hero .facts--3 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) { .about-hero .wrap { grid-template-columns: 1fr; } .about-hero img { max-width: 300px; } }
-/* Papel del CV (blanco, puntos, corazones y cruces) detrás de la foto: lo dibuja main.js y se corta en píxeles */
+/* Papel del CV (blanco, puntos, corazones y cruces) alrededor del contenido: lo dibuja main.js y deja libre el texto */
 .about-hero { position: relative; isolation: isolate; overflow: hidden; }
 .about-paper { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
 .about-hero .wrap { align-items: center; }
+@media (max-width: 760px) { .about-hero { padding-bottom: 132px; } } /* papel:celu */
 .about-hero .wrap > img { background: #dfddd7; box-shadow: 0 0 0 1px rgba(20,20,20,.07), 0 30px 60px -34px rgba(20,20,20,.45); }
 
 .gallery { columns: 3 280px; column-gap: 16px; }
