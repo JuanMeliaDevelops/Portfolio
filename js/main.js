@@ -214,11 +214,11 @@
   }
 
   /* ---------- Sobre mí: papel del CV que se deshace en píxeles ----------
-     El papel ocupa la zona de la foto y se corta en cuadraditos hacia el texto. El borde se mueve
-     despacio, los corazones se desplazan como en la banda de la home y el mouse va pintando papel. */
+     El papel ocupa solo la zona de la foto y nunca llega al texto. El borde respira muy despacio, con
+     cuadraditos que aparecen y se van con un fundido, y los corazones casi flotan quietos. */
   const paper = $('.about-paper');
   if (paper) {
-    const ctx = paper.getContext('2d'), sec = paper.parentElement, photo = $('.wrap > img', sec);
+    const ctx = paper.getContext('2d'), sec = paper.parentElement, photo = $('.wrap > img', sec), text = $('.wrap > div', sec);
     const rnd = (x, y, k = 0) => { const n = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return n - Math.floor(n); };
     const mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
     const noise = (x, y, t) => {   // ruido suave 3D: hace respirar el borde
@@ -227,14 +227,14 @@
       return mix(plane(T), plane(T + 1), w);
     };
     const HEART = [[1, 0, 2, 1], [4, 0, 2, 1], [0, 1, 7, 2], [1, 3, 5, 1], [2, 4, 3, 1], [3, 5, 1, 1]], CROSS = [[1, 0, 1, 3], [0, 1, 3, 1]];
-    let W, H, C, xr, yb, band, dots, trail = [], t0 = 0;
+    let W, H, C, xr, yb, band, dots, t0 = 0;
     const size = () => {
-      const r = sec.getBoundingClientRect(), p = photo.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+      const r = sec.getBoundingClientRect(), p = photo.getBoundingClientRect(), q = text.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
       W = r.width; H = r.height; paper.width = Math.round(W * d); paper.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
       const phone = W <= 760;
-      C = phone ? 12 : 24; band = phone ? 48 : 110;
-      xr = phone ? W + 999 : p.right - r.left + 16;                // el corte: a la derecha de la foto (compu)…
-      yb = phone ? p.bottom - r.top + 12 : H - 120;                 // …o debajo de la foto (celu)
+      C = phone ? 12 : 24; band = phone ? 40 : 90;
+      xr = phone ? W + 999 : q.left - r.left - band - 12;           // el corte: termina antes del texto (compu)…
+      yb = phone ? q.top - r.top - band - 6 : H - 130;              // …o antes de que empiece el texto (celu)
       const tile = document.createElement('canvas'); tile.width = tile.height = 12 * d;
       const c = tile.getContext('2d'); c.fillStyle = 'rgba(30,30,30,.13)'; c.fillRect(5 * d, 5 * d, 2 * d, 2 * d);
       dots = ctx.createPattern(tile, 'repeat'); dots.setTransform(new DOMMatrix([1 / d, 0, 0, 1 / d, 0, 0]));
@@ -245,27 +245,27 @@
       const accents = [];
       ctx.fillStyle = '#fdfcfa';
       for (let j = 0; j * C < H; j++) for (let i = 0; i * C < W; i++) {
-        const x = i * C + C / 2, y = j * C + C / 2, wave = Math.sin(y / 120 + t * .25) * 20;
-        let s = Math.min((xr + wave - x) / band, (yb + Math.sin(x / 150 - t * .2) * 18 - y) / band);
-        if (W > 760) s = Math.max(s, .75 - Math.hypot(W - x, (H - 130 - y) * 1.6) / 300);   // un resto de papel en la otra esquina
-        trail.forEach(p => { const q = 1 - Math.hypot(p.x - x, p.y - y) / 120; if (q > 0) s = Math.max(s, -.45 + q * 1.5 * p.life); });
+        const x = i * C + C / 2, y = j * C + C / 2, wave = Math.sin(y / 160 + t * .1) * 10;
+        let s = Math.min((xr + wave - x) / band, (yb + Math.sin(x / 190 - t * .08) * (W > 760 ? 10 : 4) - y) / band);
         s = Math.min(s, (H - 34 - y) / 40);   // termina antes de la sección siguiente
         if (s < -1) continue;
-        if (s + (noise(i * .22, j * .22, t * .22) - .5) * 1.1 > (rnd(i, j) - .5) * 1.1) {
-          ctx.fillRect(i * C, j * C, C, C);
-          if (s < .5 && y > 90 && rnd(i, j, 9) < .05) accents.push([i, j]);
+        const a = Math.min(1, (s + (noise(i * .22, j * .22, t * .08) - .5) * .7 - (rnd(i, j) - .5) * .9) / .16);   // cada cuadradito entra y sale de a poco
+        if (a > 0) {
+          ctx.globalAlpha = a; ctx.fillRect(i * C, j * C, C, C);
+          if (s < .4 && y > 90 && rnd(i, j, 9) < .022) accents.push([i, j]);
         }
       }
+      ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = 'source-atop';   // de acá en más, solo sobre el papel
       ctx.fillStyle = dots; ctx.fillRect(0, 0, W, H);
-      const T = 192, off = (t * 4.8) % T, n0 = Math.floor(t * 4.8 / T), u = W > 760 ? 6 : 5;
+      const T = W > 760 ? 250 : 190, off = (t * 2) % T, n0 = Math.floor(t * 2 / T), u = W > 760 ? 5 : 4;
       for (let j = -1; j * T < H + T; j++) for (let i = -1; i * T < W + T; i++) {
         const a = i + n0, b = j + n0, k = rnd(a, b, 3), x = i * T - off + rnd(a, b, 4) * 130, y = j * T - off + rnd(a, b, 5) * 130, top = Math.min(1, Math.max(0, (y - 64) / 50));   // detrás del menú no hay figuras
         if (!top) continue;
-        if (k < .5) shape(HEART, x, y, u, 'rgba(159,165,108,' + (top * (.42 + .16 * Math.sin(t * 1.05 + k * 20))).toFixed(3) + ')');
-        else shape(CROSS, x, y, u * .75, 'rgba(217,120,75,' + (top * .62).toFixed(3) + ')');
+        if (k < .5) shape(HEART, x, y, u, 'rgba(159,165,108,' + (top * (.34 + .08 * Math.sin(t * .5 + k * 20))).toFixed(3) + ')');
+        else shape(CROSS, x, y, u * .75, 'rgba(217,120,75,' + (top * .4).toFixed(3) + ')');
       }
-      accents.forEach(([i, j]) => { ctx.fillStyle = rnd(i, j, 11) < .75 ? 'rgba(197,210,124,.6)' : 'rgba(255,90,31,.32)'; ctx.fillRect(i * C, j * C, C, C); });
+      accents.forEach(([i, j]) => { ctx.fillStyle = rnd(i, j, 11) < .75 ? 'rgba(197,210,124,.42)' : 'rgba(255,90,31,.2)'; ctx.fillRect(i * C, j * C, C, C); });
       ctx.globalCompositeOperation = 'source-over';
     };
     size(); draw(0);
@@ -273,14 +273,10 @@
     if (!reduceMotion) {
       let seen = true, last = 0;
       new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(sec);
-      if (matchMedia('(hover: hover)').matches) sec.addEventListener('pointermove', e => {
-        const r = sec.getBoundingClientRect(); trail.push({ x: e.clientX - r.left, y: e.clientY - r.top, life: 1 }); if (trail.length > 14) trail.shift();
-      });
       const loop = now => {
         requestAnimationFrame(loop);
         if (!seen || now - last < 70) return;          // ~14 cuadros por segundo: se siente píxel y casi no consume
         t0 += Math.min(now - last, 200) / 1000; last = now;
-        trail = trail.filter(p => (p.life -= .05) > 0);
         draw(t0);
       };
       requestAnimationFrame(loop);
