@@ -845,7 +845,8 @@ html[lang="en"] .quote-tr { display: none; }
 }
 
 /* Láminas que se abren en grande (planos, manual) y muestras de color */
-.zoom { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 10px; cursor: zoom-in; }
+[data-full], [data-zoom] button, [data-video], [data-screens] { cursor: pointer; }   /* todo lo que se agranda lleva la manito, siempre */
+.zoom { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 10px; cursor: pointer; }
 .zoom img { background: #fff; transition: transform .45s var(--ease); }
 .zoom:hover img { transform: translateY(-3px); }
 .zoom:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
