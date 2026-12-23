@@ -344,6 +344,53 @@
     minis.forEach(v => io.observe(v));
   }
 
+  /* ---------- Tarjetas vivas: luz que se mueve y detalles animados solo mientras se ven ---------- */
+  const stages = $$('.cases .stage');
+  if (stages.length) {
+    stages.forEach(s => {
+      if (s.matches('.stage--mt, .stage--perchero')) return;   // fondos claros: sin luz de color
+      const luz = document.createElement('span');
+      luz.className = 'stage-luz';
+      luz.setAttribute('aria-hidden', 'true');
+      s.prepend(luz);
+    });
+    // CLEANUNIT_1: cuadros de KeyShot con fondo transparente, ida y vuelta, despacio
+    const cu = $('.cu-prod canvas');
+    let cuPlay = null;
+    if (cu && !reduceMotion && !(navigator.connection || {}).saveData) {
+      const n = +cu.dataset.n, base = cu.dataset.frames, ctx = cu.getContext('2d');
+      const imgs = [];
+      let loaded = 0, i = 0, dir = 1, last = 0, raf = 0;
+      const cargar = () => {
+        if (imgs.length) return;
+        for (let k = 0; k < n; k++) {
+          const im = new Image();
+          im.decoding = 'async';
+          im.onload = () => { if (++loaded === n) { cu.parentElement.classList.add('listo'); draw(); } };
+          im.src = base + String(k).padStart(2, '0') + '.webp';
+          imgs.push(im);
+        }
+      };
+      const draw = () => { ctx.clearRect(0, 0, cu.width, cu.height); ctx.drawImage(imgs[i], 0, 0, cu.width, cu.height); };
+      const tick = now => {
+        raf = requestAnimationFrame(tick);
+        if (loaded < n || now - last < 110) return;   // ~9 cuadros por segundo
+        last = now;
+        i += dir;
+        if (i === n - 1 || i === 0) dir = -dir;
+        draw();
+      };
+      cuPlay = on => { if (on) { cargar(); if (!raf) raf = requestAnimationFrame(tick); } else { cancelAnimationFrame(raf); raf = 0; } };
+    }
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      const io = new IntersectionObserver(entries => entries.forEach(e => {
+        e.target.classList.toggle('vivo', e.isIntersecting);
+        if (cuPlay && e.target.classList.contains('stage--cu')) cuPlay(e.isIntersecting);
+      }), { threshold: .15 });
+      stages.forEach(s => io.observe(s));
+    }
+  }
+
   /* ---------- Copiar email ---------- */
   $$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
     try {
