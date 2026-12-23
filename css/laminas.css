@@ -243,7 +243,9 @@
   .lm--banelco .lm-flujo > li { flex-basis: calc(var(--u) * 480); }
   .lm-pruebas .lm-tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lm .lm-flujo > li::after { display: none; }
-  .lm-forma { scale: .72; translate: var(--tb, 0) 0; }
+  .lm-forma { scale: .72; translate: var(--tb, 0) var(--ty, 0); }
+  .lm-forma.lm-solo-pc { display: none; }
+  .lm-forma.lm-guino { scale: 1; width: calc(var(--u) * 250) !important; right: calc(var(--u) * 48) !important; top: calc(var(--u) * 176) !important; }
 }
 
 /* Celular */
@@ -307,7 +309,8 @@
   .lm-enespera .lm-espera { width: 104px; height: 52px; }
   .lm-pie { flex-direction: column; align-items: flex-start; gap: 18px; }
   .lm-pie { padding-block: 32px; }
-  .lm-forma { scale: .5; translate: var(--mb, 0) 0; }
+  .lm-forma { scale: .5; translate: var(--mb, 0) var(--my, 0); }
+  .lm-forma.lm-guino { width: calc(var(--u) * 230) !important; top: calc(var(--u) * 80) !important; }
 }
 @supports not (container-type: inline-size) { .lm > * { --u: min(.6375px, .049vw); } }
 @media (prefers-reduced-motion: reduce) { .lm-forma, .lm-espera img:first-child, .lm-espera img:last-child { animation: none; } }

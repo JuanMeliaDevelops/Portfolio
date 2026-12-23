@@ -134,8 +134,8 @@
         ]
       },
       "description": {
-        "es": "App web de finanzas personales que diseñé y desarrollé de punta a punta. Está publicada en versión beta: amigos y familiares la prueban y su feedback guía las mejoras de flujos, íconos y funciones. Presupuesto del mes, gastos fijos que se marcan como pagados, varias cuentas y monedas sin conversiones, transferencias, notificaciones y carga de movimientos desde una foto o un resumen que lee una IA. Con login, modo oscuro y versión para celular.",
-        "en": "A personal-finance web app I designed and built end to end. It is live as a beta: friends and family test it, and their feedback drives the improvements to flows, icons and features. Monthly budget, fixed expenses you tick off as paid, several accounts and currencies with no conversions, transfers, notifications, and transactions imported from a photo or a statement that AI reads. With sign-in, dark mode and a mobile version."
+        "es": "App web de finanzas personales que diseñé y desarrollé de punta a punta. Está publicada en versión beta: usuarios reales la prueban y su feedback guía las mejoras de flujos, íconos y funciones. Presupuesto del mes, gastos fijos que se marcan como pagados, varias cuentas y monedas sin conversiones, transferencias, notificaciones y carga de movimientos desde una foto o un resumen que lee una IA. Con login, modo oscuro y versión para celular.",
+        "en": "A personal-finance web app I designed and built end to end. It is live as a beta: real users test it, and their feedback drives the improvements to flows, icons and features. Monthly budget, fixed expenses you tick off as paid, several accounts and currencies with no conversions, transfers, notifications, and transactions imported from a photo or a statement that AI reads. With sign-in, dark mode and a mobile version."
       },
       "featured": true
     },
