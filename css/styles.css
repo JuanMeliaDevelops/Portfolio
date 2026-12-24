@@ -1140,7 +1140,8 @@ html[lang="en"] .quote-tr { display: none; }
 .stage.vivo .stage-luz, .stage.vivo .frame-phone, .stage.vivo .frame-reel, .stage.vivo .frame-poster,
 .stage.vivo .bnc-forma, .stage.vivo .mt-equipo { animation-play-state: running; }
 
-/* CLEANUNIT_1: fija. El producto casi del alto de la card y el nombre a la izquierda, a media altura */
+/* CLEANUNIT_1: el producto casi del alto de la card y el nombre a la izquierda, a media altura. Quieta hasta que pasan
+   el mouse (en pantallas táctiles, hasta que la card está a la vista): ahí js/main.js suma .on y se prende el display */
 .stage--cu { container-type: inline-size; background: radial-gradient(62% 78% at 74% 44%, #48484b, #232325 52%, #111112); }
 .cu-prod { left: 34%; top: 3.4%; width: 82.4%; }
 .stage--cu .cu-prod img { height: auto; object-fit: contain; }
@@ -1149,6 +1150,16 @@ html[lang="en"] .quote-tr { display: none; }
 .cu-word b { color: #ff5a1f; font-weight: 400; }
 .cu-sub { font: 400 max(12px, 2.5cqw)/1.3 var(--font); color: #c2c0bc; }
 .stage--cu .stage-pill { left: 4%; right: auto; }
+/* El display: video ya deformado a la perspectiva del vidrio (laminas/cleanunit-card/encendido.sh). Va en una capa
+   igual a la del producto, que se suma como luz sobre la card: el negro no se ve */
+.cu-luz { aspect-ratio: 1200 / 1010; mix-blend-mode: screen; pointer-events: none; }
+.cu-disp { position: absolute; left: 31%; top: 2.97%; width: 40%; height: auto; opacity: 0; transition: opacity .4s; }
+.stage--cu.on .cu-disp { opacity: 1; transition-duration: .1s; }
+.cu-texto { transition: transform .9s var(--ease); }
+.stage--cu.on .cu-prod { transform: translate(calc(var(--mx, 0) * 1.6%), calc(var(--my, 0) * 1.1% - 1.1%)) scale(1.02); }
+.stage--cu.on .cu-texto { transform: translate(calc(var(--mx, 0) * -1.1cqw + .9cqw), calc(var(--my, 0) * -.8cqw)); }
+.stage--cu.on .cu-word b { animation: cu-led 1.1s steps(1) .5s infinite; }
+@keyframes cu-led { 0%, 100% { opacity: 1; } 50% { opacity: .15; } }
 
 /* Banelco: fondo liso y las formas de la marca asomando desde los bordes */
 .stage--bnc { background: var(--stage); }

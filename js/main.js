@@ -404,6 +404,44 @@
     }
   }
 
+  /* ---------- CLEANUNIT_1: al pasar el mouse se prende el display y el producto acompaña apenas ----------
+     Sin mouse (celular, tablet) se prende cuando la card está bien a la vista. */
+  const cu = $('.stage--cu'), disp = $('.cu-disp');
+  if (cu && disp && !reduceMotion && !(navigator.connection || {}).saveData) {
+    const INTERFAZ = 2.8;               // segundo del video en que la interfaz ya está prendida: de ahí en más se repite
+    let off;
+    const baja = () => {
+      if (disp.getAttribute('src')) return;
+      disp.src = disp.dataset.encendido;
+      disp.preload = 'auto';
+    };
+    const prende = () => {
+      if (cu.classList.contains('on')) return;
+      clearTimeout(off); baja();
+      disp.currentTime = 0;
+      cu.classList.add('on');
+      disp.play().catch(() => {});
+    };
+    const apaga = () => {
+      cu.classList.remove('on');
+      clearTimeout(off); off = setTimeout(() => disp.pause(), 400);   // termina de apagarse y recién ahí frena
+    };
+    disp.addEventListener('ended', () => { if (cu.classList.contains('on')) { disp.currentTime = INTERFAZ; disp.play().catch(() => {}); } });
+    cu.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') prende(); });
+    cu.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') apaga(); });
+    cu.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      prende();
+      const r = cu.getBoundingClientRect();
+      cu.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+      cu.style.setProperty('--my', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e], io) => { if (e.isIntersecting) { baja(); io.disconnect(); } }, { rootMargin: '200px' }).observe(cu);
+      if (matchMedia('(hover: none)').matches) new IntersectionObserver(([e]) => { e.intersectionRatio >= .75 ? prende() : apaga(); }, { threshold: [.4, .75] }).observe(cu);
+    }
+  }
+
   /* ---------- Aero: las líneas de viento corren solo mientras la escena se ve ---------- */
   const escenas = $$('.kv-escena');
   if (escenas.length && 'IntersectionObserver' in window && !reduceMotion) {
@@ -506,9 +544,28 @@
     const tabs = $$('[data-filters="gallery"] button');
     const items = $$('.gallery > [data-category]');
     const show = cat => items.forEach(i => { i.hidden = cat !== 'all' && i.dataset.category !== cat; });
+    // Al cambiar de categoría lo anterior se desvanece y lo nuevo entra de a uno, subiendo apenas
+    let turno = 0;
+    const change = async cat => {
+      const n = ++turno;
+      if (reduceMotion || !gallery.animate) return show(cat);
+      items.forEach(i => i.getAnimations().forEach(a => a.cancel()));
+      const sale = gallery.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: 'ease-out', fill: 'forwards' });
+      await sale.finished.catch(() => {});
+      if (n !== turno) return sale.cancel();
+      show(cat);
+      // El orden sigue la posición en pantalla (de arriba abajo), no el orden de las columnas
+      const enPantalla = items.filter(i => !i.hidden).map(i => [i, i.getBoundingClientRect()]).filter(([, r]) => r.top < innerHeight && r.bottom > 0)
+        .sort(([, a], [, b]) => a.top - b.top || a.left - b.left);
+      enPantalla.forEach(([i], k) => i.animate(
+        [{ opacity: 0, transform: 'translateY(18px) scale(.985)' }, { opacity: 1, transform: 'none' }],
+        { duration: 520, delay: Math.min(k, 9) * 45, easing: 'cubic-bezier(.2, .7, .2, 1)', fill: 'backwards' }));
+      sale.cancel();
+    };
     tabs.forEach(b => b.addEventListener('click', () => {
+      if (b.getAttribute('aria-pressed') === 'true') return;
       tabs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      show(b.dataset.filter);
+      change(b.dataset.filter);
     }));
     show(tabs.find(b => b.getAttribute('aria-pressed') === 'true')?.dataset.filter);
     gallery.addEventListener('click', e => {
