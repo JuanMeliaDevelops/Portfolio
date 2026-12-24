@@ -231,87 +231,45 @@
     check();
   }
 
-  /* ---------- Sobre mí: marco de papel del CV ----------
-     Un marco blanco y quieto rodea la foto y el texto, que van sobre el color de fondo; se aclara hacia adentro en
-     cuadraditos. Lo que se mueve son los corazones, que suben y laten, y una ola que agranda los puntos. En todo el
-     fondo hay además unos pocos píxeles muy tenues. Detrás del texto no se dibuja nada. */
-  const paper = $('.about-paper');
-  if (paper) {
-    const ctx = paper.getContext('2d'), front = $('.about-frente'), fx = front.getContext('2d'), sec = paper.parentElement;
-    const texts = $$('.about-texto, .about-hero .facts, .about-foto .hero-actions'), photo = $('.about-foto img');
-    const rnd = (x, y, k = 0) => { const n = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return n - Math.floor(n); };
-    const clamp = v => Math.min(1, Math.max(0, v)), ease = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+  /* Sobre mí: pocos corazones y cruces en píxeles, puestos a mano alrededor de la foto y en el margen, nunca sobre el texto */
+  const hearts = $('.about-frente');
+  if (hearts) {
+    const ctx = hearts.getContext('2d'), sec = hearts.parentElement;
     const HEART = [[1, 0, 2, 1], [4, 0, 2, 1], [0, 1, 7, 2], [1, 3, 5, 1], [2, 4, 3, 1], [3, 5, 1, 1]], CROSS = [[1, 0, 1, 3], [0, 1, 3, 1]];
-    const base = document.createElement('canvas'), bx = base.getContext('2d');   // lo que no se mueve se dibuja una sola vez
-    let W, H, C, phone, free, pic, big, cells, t0 = 0;
-    const tile = (d, n, color) => {   // baldosa de 12 px con un punto de n px en el centro
-      const el = document.createElement('canvas'); el.width = el.height = 12 * d;
-      const c = el.getContext('2d'); c.fillStyle = color; c.fillRect((6 - n / 2) * d, (6 - n / 2) * d, n * d, n * d);
-      const p = ctx.createPattern(el, 'repeat'); p.setTransform(new DOMMatrix([1 / d, 0, 0, 1 / d, 0, 0])); return p;
-    };
-    const out = (b, x, y) => Math.max(b.l - x, x - b.r, b.t - y, y - b.b);          // distancia a un bloque (negativa: adentro)
-    const far = (x, y) => Math.min(...free.map(b => out(b, x, y)));                 // al texto más cercano: detrás del texto no va nada
-    const foot = y => clamp((H - 8 - y) / 40);                                      // se apaga antes de la sección siguiente
+    let W, H, list, cross, t = 0;
     const size = () => {
       const r = sec.getBoundingClientRect(), d = Math.min(Math.ceil(devicePixelRatio || 1), 2);
-      const rect = el => { const q = el.getBoundingClientRect(); return { l: q.left - r.left, r: q.right - r.left, t: q.top - r.top, b: q.bottom - r.top }; };
-      W = r.width; H = r.height; free = texts.map(rect); pic = rect(photo);
-      [[paper, ctx], [base, bx], [front, fx]].forEach(([el, c]) => { el.width = Math.round(W * d); el.height = Math.round(H * d); c.setTransform(d, 0, 0, d, 0, 0); });
-      phone = W <= 760; C = phone ? 12 : W < 1100 ? 16 : 24;
-      big = tile(d, 4, 'rgba(120,128,70,.5)');
-      cells = [];
-      bx.clearRect(0, 0, W, H); bx.fillStyle = '#fdfcfa';
-      for (let j = 0; j * C < H; j++) for (let i = 0; i * C < W; i++) {
-        const x = i * C + C / 2, y = j * C + C / 2, v = clamp((far(x, y) - 8) / 36) * foot(y);
-        const a = Math.round(ease((H - 6 - y) / 46 + (rnd(i, j) - .5) * .28) * 5) / 5;   // papel entero, con el borde de abajo en píxeles
-        if (a) { bx.globalAlpha = a; bx.fillRect(i * C, j * C, C, C); }
-        if (v > .02 && y > 84 && out(pic, x, y) > -C) cells.push([i, j, x, y, v, rnd(i, j, 9) < .07 ? rnd(i, j, 12) * 6.28 : -1]);
-      }
-      bx.fillStyle = tile(d, 2, 'rgba(30,30,30,.13)');
-      for (let j = 0; j * C < H; j++) for (let i = 0; i * C < W; i++) {
-        const y = j * C + C / 2, v = clamp((far(i * C + C / 2, y) - 8) / 36) * foot(y); if (v < .02) continue;
-        bx.globalAlpha = v; bx.fillRect(i * C, j * C, C, C);
-      }
-      bx.globalAlpha = 1;
+      const p = $('.about-foto img', sec).getBoundingClientRect(), l = p.left - r.left, R = p.right - r.left, T = p.top - r.top, B = p.bottom - r.top;
+      const under = $('.about-foto .hero-actions', sec).getBoundingClientRect().bottom - r.top;
+      W = r.width; H = r.height;
+      hearts.width = Math.round(W * d); hearts.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
+      // cada uno: x, y, tamaño del píxel y opacidad
+      list = W <= 760 ? [[R + 4, T + 34, 6, 1], [R + 26, T + 86, 3.4, .5], [l + 8, B - 26, 4.4, .8], [W - 40, H - 48, 4, .6]]
+        : W < 1100 ? [[l + 6, T + 34, 6, 1], [R - 6, B - 40, 4.4, .8], [l + 40, under + 60, 5, .7], [l + 84, under + 96, 3.4, .45]]
+        : [[l + 4, T + 58, 10, 1], [l - 40, T + 128, 5, .55], [R - 4, B - 92, 8, .9], [R + 34, B - 40, 4, .5], [W - l * .42, H * .3, 6, .6], [W - l * .62, H * .37, 3.6, .4]];
+      if (W >= 1100) list.forEach(h => { const m = h[2] * 4 + 8; h[0] = Math.min(W - m, Math.max(m, h[0])); });   // enteros, sin cortarse contra el borde
+      cross = W < 1100 ? [] : [[R + 38, T + 120], [W - l * .3, H * .46]];
     };
-    const shape = (list, x, y, u, color) => { const e = Math.round; fx.fillStyle = color; list.forEach(([a, b, w, h]) => fx.fillRect(e(x + a * u), e(y + b * u), e(x + (a + w) * u) - e(x + a * u), e(y + (b + h) * u) - e(y + b * u))); };   // bordes en píxeles enteros
-    const draw = t => {
-      ctx.clearRect(0, 0, W, H); fx.clearRect(0, 0, W, H);
-      ctx.drawImage(base, 0, 0, W, H);
-      cells.forEach(([i, j, x, y, v, p]) => {
-        if (p >= 0) {                                  // píxeles sueltos: apenas se notan y cambian muy lento
-          const a = v * .16 * (.5 + .5 * Math.sin(t * .35 + p));
-          ctx.fillStyle = rnd(i, j, 11) < .8 ? 'rgba(197,210,124,' + a.toFixed(3) + ')' : 'rgba(255,90,31,' + (a * .5).toFixed(3) + ')';
-          ctx.fillRect(i * C, j * C, C, C);
-        }
-        const w = Math.sin(x / 210 + y / 150 - t * .9 + Math.sin(x / 330 - y / 260 + t * .12) * 1.4);
-        if (w > .2) { ctx.globalAlpha = ease((w - .2) / .8) * v; ctx.fillStyle = big; ctx.fillRect(i * C, j * C, C, C); ctx.globalAlpha = 1; }
+    const shape = (parts, x, y, u, color) => { const e = Math.round; ctx.fillStyle = color; parts.forEach(([a, b, w, h]) => ctx.fillRect(e(x + a * u), e(y + b * u), e(x + (a + w) * u) - e(x + a * u), e(y + (b + h) * u) - e(y + b * u))); };   // bordes en píxeles enteros
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      list.forEach(([x, y, u, a], i) => {   // flotan apenas y laten de a uno
+        const k = u * (1 + .12 * Math.max(0, Math.sin(t * 1.7 + i * 5.2)) ** 6);
+        shape(HEART, x + Math.sin(t * .5 + i * 2) * 3 - 3.5 * k, y + Math.sin(t * .7 + i * 1.7) * 6 - 3 * k, k, 'rgba(143,151,88,' + a + ')');
       });
-      // Corazones y cruces, en la capa de adelante: pasan por encima del borde de la foto, nunca del texto ni de la cara
-      const G = phone ? 88 : 124, rise = t * (phone ? 6 : 10), n0 = Math.floor(rise / G), u0 = phone ? 4 : W < 1100 ? 5 : 6, m = 5 * u0;
-      for (let j = -1; j * G < H + G; j++) for (let i = 0; i * G < W + G; i++) {
-        const b = j + n0, k = rnd(i, b, 3), heart = k < .66;
-        const beat = Math.max(0, Math.sin(t * 1.7 + k * 40)) ** 6, u = heart ? u0 + beat : u0 * .75;
-        const x0 = i * G + rnd(i, b, 4) * (G - 44) + Math.sin(t * .5 + k * 30) * 9 + 3.5 * u0, cy = j * G - rise % G + rnd(i, b, 5) * (G - 44) + 3 * u0;
-        if (x0 > W + m) continue;
-        const cx = x0 > W - m ? W - m - (x0 - W + m) * .5 : Math.max(m, x0);   // no se cortan contra el borde
-        const a = clamp((far(cx, cy) - 4 * u0) / 24) * clamp((out(pic, cx, cy) + 24) / 12) * foot(cy + 3 * u0) * clamp((cy - 84) / 40);   // ni detrás del menú
-        if (a < .02) continue;
-        if (heart) shape(HEART, cx - 3.5 * u, cy - 3 * u, u, 'rgba(159,165,108,' + (a * (.78 + .22 * beat)).toFixed(3) + ')');
-        else shape(CROSS, cx - 1.5 * u, cy - 1.5 * u, u, 'rgba(217,120,75,' + (a * .75).toFixed(3) + ')');
-      }
+      cross.forEach(([x, y]) => shape(CROSS, x - 7.5, y - 7.5, 5, 'rgba(217,120,75,.8)'));
     };
-    size(); draw(0);
-    new ResizeObserver(() => { size(); draw(t0); }).observe(sec);
-    if (document.fonts) document.fonts.ready.then(() => { size(); draw(t0); });
+    size(); draw();
+    new ResizeObserver(() => { size(); draw(); }).observe(sec);
+    if (document.fonts) document.fonts.ready.then(() => { size(); draw(); });
     if (!reduceMotion) {
       let seen = true, last = 0;
       new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(sec);
       const loop = now => {
         requestAnimationFrame(loop);
         if (!seen || now - last < 40) return;          // ~24 cuadros por segundo: fluido y casi no consume
-        t0 += Math.min(now - last, 200) / 1000; last = now;
-        draw(t0);
+        t += Math.min(now - last, 200) / 1000; last = now;
+        draw();
       };
       requestAnimationFrame(loop);
     }

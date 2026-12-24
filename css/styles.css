@@ -741,6 +741,7 @@ a.btn--sm::after { content: "↗"; }
 .about-foto img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius); background: #dfddd7; box-shadow: 0 0 0 1px rgba(20,20,20,.07), 0 30px 60px -34px rgba(20,20,20,.45); }
 .about-foto .hero-actions { margin: 0; }
 .about-foto .btn { flex: 1; justify-content: center; white-space: nowrap; }
+.about-foto .btn--ghost:not(:hover) { background: #f8f7f3; }
 .about-texto { grid-area: texto; }
 .about-hero .facts { grid-area: datos; margin-top: 32px; }
 .about-hero h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1; letter-spacing: -.045em; font-weight: 500; margin: 16px 0 28px; }
@@ -758,7 +759,7 @@ a.diva:hover, a.diva:focus-visible { text-decoration-color: currentColor; }
 .facts--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .facts--3 dd { font-size: .95rem; line-height: 1.45; }
 @media (max-width: 760px) { .facts--3 { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 1000px) { .about-foto { align-self: start; } .about-foto img { flex: none; height: auto; aspect-ratio: 900 / 1180; } }
+@media (max-width: 1000px) { .about-hero { min-height: 0; } .about-foto { align-self: start; } .about-foto img { flex: none; height: auto; aspect-ratio: 900 / 1180; } }
 @media (min-width: 761px) and (max-width: 1000px) {
   .about-hero .wrap { grid-template: "foto texto" auto "datos datos" auto / 270px minmax(0, 1fr); column-gap: 40px; }
   .about-foto .hero-actions { flex-direction: column; align-items: stretch; } .about-foto .btn { flex: none; }
@@ -768,9 +769,8 @@ a.diva:hover, a.diva:focus-visible { text-decoration-color: currentColor; }
   .about-hero .wrap { grid-template: "foto" auto "texto" auto "datos" auto / minmax(0, 1fr); row-gap: 32px; }
   .about-foto { width: min(100%, 320px); } .about-hero .facts { margin-top: 0; }
 }
-/* Papel del CV a pantalla completa. main.js dibuja el papel y los puntos atrás, y los corazones y cruces en otra capa, adelante */
-.about-paper, .about-frente { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.about-paper { z-index: -1; } .about-frente { z-index: 1; }
+/* Fondo liso con pocos corazones puestos a mano: los dibuja main.js adelante, por encima del borde de la foto */
+.about-frente { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
 
 .gallery { columns: 3 280px; column-gap: 16px; }
 .gallery > * { break-inside: avoid; margin-bottom: 16px; }
