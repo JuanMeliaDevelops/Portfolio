@@ -237,57 +237,46 @@
      fondo hay además unos pocos píxeles muy tenues. Detrás del texto no se dibuja nada. */
   const paper = $('.about-paper');
   if (paper) {
-    const ctx = paper.getContext('2d'), sec = paper.parentElement, items = $$('.wrap > *', sec), text = $('.wrap > div', sec);
+    const ctx = paper.getContext('2d'), front = $('.about-frente'), fx = front.getContext('2d'), sec = paper.parentElement;
+    const texts = $$('.about-texto, .about-hero .facts, .about-foto .hero-actions'), photo = $('.about-foto img');
     const rnd = (x, y, k = 0) => { const n = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return n - Math.floor(n); };
     const clamp = v => Math.min(1, Math.max(0, v)), ease = v => { v = clamp(v); return v * v * (3 - 2 * v); };
     const HEART = [[1, 0, 2, 1], [4, 0, 2, 1], [0, 1, 7, 2], [1, 3, 5, 1], [2, 4, 3, 1], [3, 5, 1, 1]], CROSS = [[1, 0, 1, 3], [0, 1, 3, 1]];
     const base = document.createElement('canvas'), bx = base.getContext('2d');   // lo que no se mueve se dibuja una sola vez
-    let W, H, C, phone, box, free, big, cells, t0 = 0;
+    let W, H, C, phone, free, pic, big, cells, t0 = 0;
     const tile = (d, n, color) => {   // baldosa de 12 px con un punto de n px en el centro
       const el = document.createElement('canvas'); el.width = el.height = 12 * d;
       const c = el.getContext('2d'); c.fillStyle = color; c.fillRect((6 - n / 2) * d, (6 - n / 2) * d, n * d, n * d);
       const p = ctx.createPattern(el, 'repeat'); p.setTransform(new DOMMatrix([1 / d, 0, 0, 1 / d, 0, 0])); return p;
     };
-    // 0 o menos: adentro, color de fondo; 1 o más: papel entero
-    const inside = (x, y) => {
-      const sx = Math.max((box.l - x) / box.sl, (x - box.R) / box.sr), sy = Math.max((box.T - y) / box.st, (y - box.B) / box.sb);
-      return Math.min(sx > 0 && sy > 0 ? Math.hypot(sx, sy) : Math.max(sx, sy), (H - 6 - y) / 46);   // termina antes de la sección siguiente
-    };
-    // cuánto se ve una figura en cada lugar: entera en el marco, tenue adentro y nada cerca del texto
-    const show = (x, y, dim) => {
-      const far = Math.max(free.l - x, x - free.r, free.t - y, y - free.b);
-      return clamp(far / 36) * (dim + (1 - dim) * ease((inside(x, y) - .2) / .6)) * clamp((H - 8 - y) / 40);
-    };
+    const out = (b, x, y) => Math.max(b.l - x, x - b.r, b.t - y, y - b.b);          // distancia a un bloque (negativa: adentro)
+    const far = (x, y) => Math.min(...free.map(b => out(b, x, y)));                 // al texto más cercano: detrás del texto no va nada
+    const foot = y => clamp((H - 8 - y) / 40);                                      // se apaga antes de la sección siguiente
     const size = () => {
-      const r = sec.getBoundingClientRect(), q = items.map(el => el.getBoundingClientRect()), k = text.getBoundingClientRect(), d = Math.min(Math.ceil(devicePixelRatio || 1), 2);
-      W = r.width; H = r.height;
-      [[paper, ctx], [base, bx]].forEach(([el, c]) => { el.width = Math.round(W * d); el.height = Math.round(H * d); c.setTransform(d, 0, 0, d, 0, 0); });
+      const r = sec.getBoundingClientRect(), d = Math.min(Math.ceil(devicePixelRatio || 1), 2);
+      const rect = el => { const q = el.getBoundingClientRect(); return { l: q.left - r.left, r: q.right - r.left, t: q.top - r.top, b: q.bottom - r.top }; };
+      W = r.width; H = r.height; free = texts.map(rect); pic = rect(photo);
+      [[paper, ctx], [base, bx], [front, fx]].forEach(([el, c]) => { el.width = Math.round(W * d); el.height = Math.round(H * d); c.setTransform(d, 0, 0, d, 0, 0); });
       phone = W <= 760; C = phone ? 12 : W < 1100 ? 16 : 24;
-      const g = phone ? 6 : 14, most = phone ? 96 : 128;   // aire hasta el contenido y ancho máximo del marco
-      const l = Math.min(most, Math.min(...q.map(e => e.left)) - r.left - g), R = Math.max(W - most, Math.max(...q.map(e => e.right)) - r.left + g);
-      const T = Math.min(most, Math.min(...q.map(e => e.top)) - r.top - g), B = Math.max(H - most, Math.max(...q.map(e => e.bottom)) - r.top + g);
-      const soft = (room, max) => Math.max(C, Math.min(max, room * .8));   // en cuánto se aclara cada lado
-      box = { l, R, T, B, sl: soft(l, 96), sr: soft(W - R, 96), st: soft(T - 60, 64), sb: soft(H - B, 64) };
-      free = { l: k.left - r.left - 8, r: k.right - r.left + 8, t: k.top - r.top - 8, b: k.bottom - r.top + 8 };
       big = tile(d, 4, 'rgba(120,128,70,.5)');
       cells = [];
       bx.clearRect(0, 0, W, H); bx.fillStyle = '#fdfcfa';
       for (let j = 0; j * C < H; j++) for (let i = 0; i * C < W; i++) {
-        const x = i * C + C / 2, y = j * C + C / 2, s = inside(x, y), v = show(x, y, .4);
-        const a = Math.round(ease(s * .9 + (rnd(i, j) - .5) * .28) * 5) / 5;   // cinco tonos, sin parpadeo
+        const x = i * C + C / 2, y = j * C + C / 2, v = clamp((far(x, y) - 8) / 36) * foot(y);
+        const a = Math.round(ease((H - 6 - y) / 46 + (rnd(i, j) - .5) * .28) * 5) / 5;   // papel entero, con el borde de abajo en píxeles
         if (a) { bx.globalAlpha = a; bx.fillRect(i * C, j * C, C, C); }
-        if (v > .02 && y > 84) cells.push([i, j, x, y, v, rnd(i, j, 9) < .07 ? rnd(i, j, 12) * 6.28 : -1]);
+        if (v > .02 && y > 84 && out(pic, x, y) > -C) cells.push([i, j, x, y, v, rnd(i, j, 9) < .07 ? rnd(i, j, 12) * 6.28 : -1]);
       }
       bx.fillStyle = tile(d, 2, 'rgba(30,30,30,.13)');
       for (let j = 0; j * C < H; j++) for (let i = 0; i * C < W; i++) {
-        const v = show(i * C + C / 2, j * C + C / 2, .5); if (v < .02) continue;
+        const y = j * C + C / 2, v = clamp((far(i * C + C / 2, y) - 8) / 36) * foot(y); if (v < .02) continue;
         bx.globalAlpha = v; bx.fillRect(i * C, j * C, C, C);
       }
       bx.globalAlpha = 1;
     };
-    const shape = (list, x, y, u, color) => { const e = Math.round; ctx.fillStyle = color; list.forEach(([a, b, w, h]) => ctx.fillRect(e(x + a * u), e(y + b * u), e(x + (a + w) * u) - e(x + a * u), e(y + (b + h) * u) - e(y + b * u))); };   // bordes en píxeles enteros
+    const shape = (list, x, y, u, color) => { const e = Math.round; fx.fillStyle = color; list.forEach(([a, b, w, h]) => fx.fillRect(e(x + a * u), e(y + b * u), e(x + (a + w) * u) - e(x + a * u), e(y + (b + h) * u) - e(y + b * u))); };   // bordes en píxeles enteros
     const draw = t => {
-      ctx.clearRect(0, 0, W, H);
+      ctx.clearRect(0, 0, W, H); fx.clearRect(0, 0, W, H);
       ctx.drawImage(base, 0, 0, W, H);
       cells.forEach(([i, j, x, y, v, p]) => {
         if (p >= 0) {                                  // píxeles sueltos: apenas se notan y cambian muy lento
@@ -298,17 +287,18 @@
         const w = Math.sin(x / 210 + y / 150 - t * .9 + Math.sin(x / 330 - y / 260 + t * .12) * 1.4);
         if (w > .2) { ctx.globalAlpha = ease((w - .2) / .8) * v; ctx.fillStyle = big; ctx.fillRect(i * C, j * C, C, C); ctx.globalAlpha = 1; }
       });
-      const G = phone ? 88 : 124, rise = t * (phone ? 6 : 10), n0 = Math.floor(rise / G), u0 = phone ? 3 : W < 1100 ? 4 : 5, m = 5 * u0;
+      // Corazones y cruces, en la capa de adelante: pasan por encima del borde de la foto, nunca del texto ni de la cara
+      const G = phone ? 88 : 124, rise = t * (phone ? 6 : 10), n0 = Math.floor(rise / G), u0 = phone ? 4 : W < 1100 ? 5 : 6, m = 5 * u0;
       for (let j = -1; j * G < H + G; j++) for (let i = 0; i * G < W + G; i++) {
         const b = j + n0, k = rnd(i, b, 3), heart = k < .66;
         const beat = Math.max(0, Math.sin(t * 1.7 + k * 40)) ** 6, u = heart ? u0 + beat : u0 * .75;
         const x0 = i * G + rnd(i, b, 4) * (G - 44) + Math.sin(t * .5 + k * 30) * 9 + 3.5 * u0, cy = j * G - rise % G + rnd(i, b, 5) * (G - 44) + 3 * u0;
         if (x0 > W + m) continue;
         const cx = x0 > W - m ? W - m - (x0 - W + m) * .5 : Math.max(m, x0);   // no se cortan contra el borde
-        const a = show(cx, cy, .5) * clamp((cy - 84) / 40);   // ni pegadas al texto ni detrás del menú
-        if (a < .02 || (box.l < 60 && cy > free.t && cy < free.b && (cx < box.l || cx > box.R))) continue;
-        if (heart) shape(HEART, cx - 3.5 * u, cy - 3 * u, u, 'rgba(159,165,108,' + (a * (.5 + .2 * beat)).toFixed(3) + ')');
-        else shape(CROSS, cx - 1.5 * u, cy - 1.5 * u, u, 'rgba(217,120,75,' + (a * .5).toFixed(3) + ')');
+        const a = clamp((far(cx, cy) - 4 * u0) / 24) * clamp((out(pic, cx, cy) + 24) / 12) * foot(cy + 3 * u0) * clamp((cy - 84) / 40);   // ni detrás del menú
+        if (a < .02) continue;
+        if (heart) shape(HEART, cx - 3.5 * u, cy - 3 * u, u, 'rgba(159,165,108,' + (a * (.78 + .22 * beat)).toFixed(3) + ')');
+        else shape(CROSS, cx - 1.5 * u, cy - 1.5 * u, u, 'rgba(217,120,75,' + (a * .75).toFixed(3) + ')');
       }
     };
     size(); draw(0);
@@ -507,9 +497,11 @@
     const cap = $('.lb-cap', lb);
     let list = [], idx = 0;
 
+    // las láminas con texto ([data-movil]) tienen una versión vertical, para que se lean en el celular
+    const fileOf = el => el.hasAttribute('data-movil') && innerWidth < innerHeight && innerWidth < 760 ? el.dataset.full.replace('.webp', '-m.webp') : el.dataset.full;
     const render = () => {
       const el = list[idx];
-      const src = el.dataset.full;
+      const src = fileOf(el);
       fig.replaceChildren();
       let media;
       if (el.dataset.type === 'video') {
@@ -519,10 +511,10 @@
       }
       fig.append(media);
       counter.textContent = `${idx + 1} / ${list.length}`;
-      if (cap) cap.textContent = el.matches('.screen, .zoom') ? (el.querySelector('img')?.alt || el.getAttribute('aria-label') || '') : '';
+      if (cap) cap.textContent = el.matches('.screen:not([data-movil]), .zoom') ? (el.querySelector('img')?.alt || el.getAttribute('aria-label') || '') : '';
       // precargar la siguiente para que pasar de una a otra no parpadee
       const next = list[(idx + 1) % list.length];
-      if (next && next.dataset.type !== 'video') new Image().src = next.dataset.full;
+      if (next && next.dataset.type !== 'video') new Image().src = fileOf(next);
     };
     const step = d => { idx = (idx + d + list.length) % list.length; render(); };
     openLightbox = (items, el) => { list = items; idx = Math.max(0, items.indexOf(el)); render(); lb.showModal(); };

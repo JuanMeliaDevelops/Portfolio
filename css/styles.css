@@ -539,10 +539,10 @@ a.btn--sm::after { content: "↗"; }
 .stage--costube .frame-phone:nth-of-type(2) { left: 37.5%; top: 21%; z-index: 2; }
 .stage--costube .frame-phone:nth-of-type(3) { left: 66%; top: 34%; rotate: 7deg; }
 .stage--costube .cos-circ { /* la capa del onboarding, detrás de los celulares */
-  position: absolute; z-index: 0; left: -2%; top: 47%; width: 110%; aspect-ratio: 1089 / 344;
+  position: absolute; z-index: 0; left: -17%; top: 43%; width: 142%; aspect-ratio: 1089 / 344;   /* cruza la card entera: las puntas quedan afuera */
   background: url("/assets/img/costube/capa.svg") center / contain no-repeat; transition: transform .6s var(--ease);
 }
-.stage--costube:hover .cos-circ { transform: translateX(-2%); }
+.stage--costube:hover .cos-circ { transform: translateX(-3%); }
 .stage--costube:hover::before { transform: translate(-3%, 4%) rotate(6deg); }
 .stage--costube:hover .frame-phone:nth-of-type(1) { transform: translateY(-4%) rotate(-2deg); }
 .stage--costube:hover .frame-phone:nth-of-type(2) { transform: translateY(-6%); }
@@ -578,16 +578,11 @@ a.btn--sm::after { content: "↗"; }
 .stage:hover .frame-clip { transform: translateY(-5%) rotate(1.5deg); }
 /* Perchero: el video manda, grande a la derecha, y la lámina queda detrás */
 .stage--perchero .frame-clip { width: 37%; right: 5%; bottom: auto; top: 4%; border-radius: 18px; }
-.stage--perchero .frame-clip::after { /* botón de play */
-  content: ""; position: absolute; left: 12px; bottom: 12px; width: 44px; height: 44px; border-radius: 50%;
-  background: rgba(14,13,12,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M8.6 6.6v8.8l7-4.4z' fill='%23fff'/%3E%3C/svg%3E") center / 100% no-repeat;
-}
 .stage--print.stage--perchero .frame-print { width: 62%; translate: -22% -4%; }
 .stage--perchero:hover .frame-clip { transform: translateY(-1%); }
 @media (max-width: 600px) {
   .frame-clip { width: 28%; right: 5%; border-radius: 12px; }
   .stage--perchero .frame-clip { width: 46%; border-radius: 14px; }
-  .stage--perchero .frame-clip::after { width: 36px; height: 36px; left: 8px; bottom: 8px; }
   .clip-thumb { height: 132px; }
 }
 
@@ -739,9 +734,15 @@ a.btn--sm::after { content: "↗"; }
 /* ==========================================================================
    Sobre mí
    ========================================================================== */
-.about-hero { padding-top: calc(68px + clamp(48px, 8vw, 110px)); padding-bottom: clamp(48px, 8vw, 96px); }
-.about-hero .wrap { display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
-.about-hero img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+/* Dos columnas parejas: a la izquierda la foto con los botones abajo, a la derecha el texto y los datos */
+.about-hero { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: center; min-height: 100svh; padding-block: calc(68px + clamp(28px, 4vw, 56px)) clamp(56px, 6vw, 84px); }
+.about-hero .wrap { width: 100%; display: grid; grid-template: "foto texto" auto "foto datos" auto / minmax(0, 420px) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 96px); }
+.about-foto { grid-area: foto; display: flex; flex-direction: column; gap: 18px; }
+.about-foto img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius); background: #dfddd7; box-shadow: 0 0 0 1px rgba(20,20,20,.07), 0 30px 60px -34px rgba(20,20,20,.45); }
+.about-foto .hero-actions { margin: 0; }
+.about-foto .btn { flex: 1; justify-content: center; white-space: nowrap; }
+.about-texto { grid-area: texto; }
+.about-hero .facts { grid-area: datos; margin-top: 32px; }
 .about-hero h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1; letter-spacing: -.045em; font-weight: 500; margin: 16px 0 28px; }
 .bio p { font-size: 1.08rem; color: var(--ink-2); max-width: 58ch; }
 .bio p + p { margin-top: 1em; }
@@ -757,15 +758,19 @@ a.diva:hover, a.diva:focus-visible { text-decoration-color: currentColor; }
 .facts--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .facts--3 dd { font-size: .95rem; line-height: 1.45; }
 @media (max-width: 760px) { .facts--3 { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 761px) and (max-width: 1000px) { .about-hero .facts--3 { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 760px) { .about-hero .wrap { grid-template-columns: 1fr; } .about-hero img { max-width: 300px; } }
-/* Papel del CV (blanco, puntos, corazones y cruces) alrededor del contenido: lo dibuja main.js y deja libre el texto */
-.about-hero { position: relative; isolation: isolate; overflow: hidden; }
-.about-paper { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
-.about-hero .wrap { align-items: center; }
-@media (max-width: 760px) { .about-hero { padding-bottom: 132px; } } /* papel:celu */
-@media (min-width: 761px) and (max-width: 1000px) { .about-hero { padding-bottom: 104px; } .about-hero .wrap { grid-template-columns: 270px 1fr; gap: 40px; } }
-.about-hero .wrap > img { background: #dfddd7; box-shadow: 0 0 0 1px rgba(20,20,20,.07), 0 30px 60px -34px rgba(20,20,20,.45); }
+@media (max-width: 1000px) { .about-foto { align-self: start; } .about-foto img { flex: none; height: auto; aspect-ratio: 900 / 1180; } }
+@media (min-width: 761px) and (max-width: 1000px) {
+  .about-hero .wrap { grid-template: "foto texto" auto "datos datos" auto / 270px minmax(0, 1fr); column-gap: 40px; }
+  .about-foto .hero-actions { flex-direction: column; align-items: stretch; } .about-foto .btn { flex: none; }
+}
+@media (max-width: 760px) {
+  .about-hero { padding-bottom: 96px; }
+  .about-hero .wrap { grid-template: "foto" auto "texto" auto "datos" auto / minmax(0, 1fr); row-gap: 32px; }
+  .about-foto { width: min(100%, 320px); } .about-hero .facts { margin-top: 0; }
+}
+/* Papel del CV a pantalla completa. main.js dibuja el papel y los puntos atrás, y los corazones y cruces en otra capa, adelante */
+.about-paper, .about-frente { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.about-paper { z-index: -1; } .about-frente { z-index: 1; }
 
 .gallery { columns: 3 280px; column-gap: 16px; }
 .gallery > * { break-inside: avoid; margin-bottom: 16px; }
@@ -799,6 +804,7 @@ a.diva:hover, a.diva:focus-visible { text-decoration-color: currentColor; }
 .lb-count { position: fixed; bottom: 20px; left: 50%; translate: -50% 0; color: #aaa; font-family: var(--mono); font-size: .75rem; }
 .lb-cap { position: fixed; bottom: 44px; left: 50%; translate: -50% 0; width: min(90vw, 720px); margin: 0; text-align: center; color: #eee; font-size: .95rem; line-height: 1.4; text-wrap: balance; }
 .lb-cap:empty { display: none; }
+@media (max-width: 760px) and (orientation: portrait) { .lightbox:has(.lb-cap:empty) :is(.lb-prev, .lb-next) { top: auto; bottom: 12px; translate: none; } }   /* en el celular, abajo: no tapan la imagen */
 .lightbox:has(.lb-cap:not(:empty)) figure { padding-bottom: 104px; }
 .lightbox:has(.lb-cap:not(:empty)) img { max-height: calc(100vh - 168px); }
 
@@ -1132,7 +1138,7 @@ html[lang="en"] .quote-tr { display: none; }
   100% { transform: translate3d(-2%, 7%, 0) rotate(-7deg) scale(.97); }
 }
 @keyframes flota { from { translate: 0 0; } to { translate: 0 -2.2%; } }
-@keyframes flota-giro { from { translate: 0 0; rotate: -1.5deg; } to { translate: 2% -3%; rotate: 2deg; } }
+@keyframes flota-giro { from { translate: -3% 3%; rotate: -5deg; } to { translate: 6% -8%; rotate: 6deg; } }
 .stage .frame-phone, .stage .frame-reel, .stage .frame-poster, .stage--costube .frame-phone { animation: flota 4.8s ease-in-out infinite alternate paused; }
 .stage .frame-poster { animation-duration: 6.2s; animation-delay: -2s; }
 .stage--costube .frame-phone:nth-of-type(2) { animation-delay: -1.6s; }
@@ -1165,11 +1171,48 @@ html[lang="en"] .quote-tr { display: none; }
 .stage--bnc { background: var(--stage); }
 .stage--bnc .frame-print, .stage--bnc .frame-atm { z-index: 2; }
 .stage--bnc .frame-atm { filter: drop-shadow(0 14px 16px rgba(4,12,44,.35)); }
-.stage--bnc .bnc-forma { position: absolute; z-index: 1; height: auto; pointer-events: none; animation: flota-giro 9s ease-in-out infinite alternate paused; }
+.stage--bnc .bnc-forma { position: absolute; z-index: 1; height: auto; pointer-events: none; animation: flota-giro 7.5s ease-in-out infinite alternate paused; }
 .stage--bnc .f1 { left: -13%; top: 84%; width: 34%; }
-.stage--bnc .f2 { left: 80%; top: -8%; width: 27%; transform: scaleX(-1); animation-duration: 11s; animation-delay: -3s; }
-.stage--bnc .f3 { left: 93%; top: 62%; width: 15%; animation-duration: 8s; animation-delay: -1s; }
-.stage--bnc .f4 { left: -9%; top: -9%; width: 27%; animation-duration: 12s; animation-delay: -5s; }
+.stage--bnc .f2 { left: 80%; top: -8%; width: 27%; transform: scaleX(-1); animation-duration: 9s; animation-delay: -3s; }
+.stage--bnc .f3 { left: 88.5%; top: 59%; width: 20%; animation-duration: 7s; animation-delay: -1s; }
+.stage--bnc .f4 { left: -9%; top: -9%; width: 27%; animation-duration: 10s; animation-delay: -5s; }
+
+/* Balance y Coinverter: el logo de la app arriba, como en Costube, y el isotipo con vida al lado del celular */
+.stage--app .frame-desk { left: 5%; top: 20%; width: 74%; }
+.app-logo { position: absolute; z-index: 1; left: 5%; top: 6.6%; width: 25%; display: flex; align-items: center; gap: 6%; }
+.app-logo svg { flex: none; width: 14.5%; overflow: visible; fill: #fff; }
+.app-logo img { width: auto; min-width: 0; flex: 1; height: auto; object-fit: contain; }
+.app-marca { position: absolute; z-index: 0; right: 6.5%; top: 8%; width: 13%; overflow: visible; }
+.stage--app rect, .stage--app path { transform-box: fill-box; }
+/* Coinverter: las barras suben al aparecer y se agachan al pasar el mouse, igual que en la app; la grande guiña */
+.stage--coin rect:nth-of-type(1) { fill: #7b87ff; --i: 0; } .stage--coin rect:nth-of-type(2) { fill: #9388fb; --i: 1; } .stage--coin rect:nth-of-type(3) { fill: #ab88f6; --i: 2; }
+.stage--coin rect { transform-origin: 50% 100%; animation: coin-sube .6s var(--ease) calc(.15s + var(--i) * .1s) backwards paused; }
+.stage--coin.vivo rect { animation-play-state: running; }
+.stage--coin:hover .app-logo rect { animation: coin-baja .5s var(--ease) calc(var(--i) * .06s); }
+.stage--coin .app-marca rect:nth-of-type(3) { transform-origin: 50% 50%; animation: coin-guino 6s infinite paused; }
+.stage--coin .app-marca { animation: coin-ladea 6s infinite paused; }
+.sonrisa { fill: none; stroke: #c9b8ff; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1 2; stroke-dashoffset: 1; opacity: 0; animation: coin-sonrisa 6s infinite paused; }
+.stage--coin.vivo .app-marca, .stage--coin.vivo .app-marca rect, .stage--coin.vivo .sonrisa { animation-play-state: running; }
+@keyframes coin-sube { from { transform: scaleY(0); opacity: 0; } }
+@keyframes coin-baja { 45% { transform: scaleY(.78); } }
+@keyframes coin-guino { 0%, 40%, 58%, 100% { transform: scaleY(1); } 46%, 52% { transform: scaleY(.1); } }
+@keyframes coin-ladea { 0%, 38%, 62%, 100% { rotate: 0deg; } 46%, 54% { rotate: 7deg; } }
+@keyframes coin-sonrisa { 0%, 38%, 64%, 100% { stroke-dashoffset: 1; opacity: 0; } 40% { opacity: 1; stroke-dashoffset: 1; } 46%, 56% { stroke-dashoffset: 0; opacity: 1; } }
+/* Balance: las dos mitades de la B entran de lados opuestos y después se corren y se equilibran */
+.stage--bal .app-marca { width: 12%; }
+.stage--bal .b1, .stage--bal .b2 { animation: bal-entra .8s var(--ease) .15s backwards paused; }
+.stage--bal .b2 { --s: -1; }
+.stage--bal .app-marca .b1, .stage--bal .app-marca .b2 { animation: bal-entra .8s var(--ease) .25s backwards paused, bal-equilibra 6s ease-in-out 1.2s infinite paused; }
+.stage--bal.vivo .b1, .stage--bal.vivo .b2 { animation-play-state: running !important; }
+.stage--bal:hover .app-logo .b1, .stage--bal:hover .app-logo .b2 { animation: bal-toque .7s var(--ease); }
+@keyframes bal-entra { from { transform: translateX(calc(var(--s, 1) * -60%)); opacity: 0; } }
+@keyframes bal-toque { 45% { transform: translateX(calc(var(--s, 1) * 16%)); } }
+@keyframes bal-equilibra { 0%, 34%, 100% { transform: none; } 46% { transform: translateX(calc(var(--s, 1) * 20%)); } 60% { transform: translateX(calc(var(--s, 1) * -13%)); } 72% { transform: translateX(calc(var(--s, 1) * 5%)); } 82% { transform: none; } }
+@media (max-width: 600px) {
+  .stage--app .frame-desk { left: 5%; top: 23%; width: 74%; }
+  .app-logo { width: 32%; }
+  .app-marca { width: 12.5%; right: 6%; top: 6%; } .stage--bal .app-marca { width: 11.5%; }
+}
 
 /* Metegol: el producto adelante; atrás, chicos, los muñecos dibujados de la presentación */
 .stage--mt .frame-mt { top: 20%; bottom: auto; left: 7%; width: 88%; }
@@ -1179,7 +1222,7 @@ html[lang="en"] .quote-tr { display: none; }
 @keyframes mt-juego { 0%, 12% { transform: translateX(-150px); } 45%, 55% { transform: translateX(150px); } 88%, 100% { transform: translateX(-30px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .stage-luz, .stage .frame-phone, .stage .frame-reel, .stage .frame-poster, .stage .bnc-forma, .mt-equipo { animation: none !important; }
+  .stage-luz, .stage .frame-phone, .stage .frame-reel, .stage .frame-poster, .stage .bnc-forma, .mt-equipo, .stage--app rect, .stage--app path, .stage--app .app-marca { animation: none !important; }
 }
 /* tarjetas vivas:fin */
 

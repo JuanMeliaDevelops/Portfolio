@@ -235,7 +235,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500&text=divagtlesn&display=swap">
-  <link rel="stylesheet" href="/css/styles.css?v=ad8e4100">
+  <link rel="stylesheet" href="/css/styles.css?v=8f0f84f5">
 
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-J5NZPCWP5F"></script>
@@ -247,7 +247,7 @@
   </script>
   <script>document.documentElement.classList.add("js")</script>
   <script src="/js/webmcp.js" defer></script>
-  <script src="/js/main.js?v=97a5d1dd" defer></script>
+  <script src="/js/main.js?v=d3ddc94e" defer></script>
 </head>
 
 <body>
@@ -288,8 +288,15 @@
     <section class="about-hero">
       <canvas class="about-paper" aria-hidden="true"></canvas>
       <div class="wrap">
-        <img src="/assets/img/avatar.webp" width="900" height="1180" alt="Retrato de Juani Melia" data-en-alt="Portrait of Juani Melia">
-        <div>
+        <div class="about-foto">
+          <img src="/assets/img/avatar.webp" width="900" height="1180" alt="Retrato de Juani Melia" data-en-alt="Portrait of Juani Melia">
+          <div class="hero-actions">
+            <a class="btn" href="/cv/JuanMelia-CV-es.pdf" data-cv target="_blank" rel="noopener"><span data-en="Download CV">Descargar CV</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+            <a class="btn btn--ghost" href="./#contact"><span data-en="Get in touch">Escribime</span></a>
+          </div>
+        </div>
+        <div class="about-texto">
           <p class="label"><span class="dot"></span><span data-en="About me">Sobre mí</span></p>
           <h1 data-en="Hi! I’m Juani Melia.">¡Hola! Soy Juani Melia.</h1>
           <div class="bio">
@@ -298,21 +305,17 @@
             <p data-en="I’m passionate about <b>action sports</b>, <b>music</b> and <b>video games</b>. I’d love to design for any of those worlds and get to know them even better.">Soy un apasionado de los <b>deportes de acción</b>, la <b>música</b> y los <b>videojuegos</b>. Me encantaría diseñar para cualquiera de esos mundos y conocerlos cada vez más a fondo.</p>
             <p data-en="<b>I’m looking to join a team</b> that gives me experience and helps me grow as a designer. I aim to create physical and digital products from start to finish, from the first idea to manufacturing."><b>Busco sumarme a un equipo</b> que me dé experiencia y me ayude a desarrollarme como diseñador. Apunto a crear productos físicos y digitales de principio a fin, desde la primera idea hasta la fabricación.</p>
           </div>
-          <dl class="facts facts--3">
-            <div><dt data-en="Product">Producto</dt><dd data-en="Fusion 360, KeyShot, technical drawings, prototyping">Fusion 360, KeyShot, planos técnicos, prototipado</dd></div>
-            <div><dt data-en="Interfaces">Interfaces</dt><dd data-en="Figma, UX/UI, clickable prototypes, Photoshop, Illustrator">Figma, UX/UI, prototipos navegables, Photoshop, Illustrator</dd></div>
-            <div><dt>Web</dt><dd data-en="Front-end, interaction design &amp; 3D, React, WordPress">Front-end, diseño de interacción y 3D, React, WordPress</dd></div>
-            <div><dt data-en="Studying">Estudio</dt><dd data-en="Bachelor’s in Design · UP">Licenciatura en Diseño · UP</dd></div>
-            <div><dt data-en="Languages">Idiomas</dt><dd data-en="Spanish (native), English (C1)">Español nativo, inglés C1</dd></div>
-            <div><dt data-en="Based in">Base</dt><dd data-en="Buenos Aires, Argentina · Remote worldwide">Buenos Aires, Argentina · Remoto global</dd></div>
-          </dl>
-          <div class="hero-actions">
-            <a class="btn" href="/cv/JuanMelia-CV-es.pdf" data-cv target="_blank" rel="noopener"><span data-en="Download CV">Descargar CV</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
-            <a class="btn btn--ghost" href="./#contact"><span data-en="Get in touch">Escribime</span></a>
-          </div>
         </div>
+        <dl class="facts facts--3">
+          <div><dt data-en="Product">Producto</dt><dd data-en="Fusion 360, KeyShot, technical drawings, prototyping">Fusion 360, KeyShot, planos técnicos, prototipado</dd></div>
+          <div><dt data-en="Interfaces">Interfaces</dt><dd data-en="Figma, UX/UI, clickable prototypes, Photoshop, Illustrator">Figma, UX/UI, prototipos navegables, Photoshop, Illustrator</dd></div>
+          <div><dt>Web</dt><dd data-en="Front-end, interaction design &amp; 3D, React, WordPress">Front-end, diseño de interacción y 3D, React, WordPress</dd></div>
+          <div><dt data-en="Studying">Estudio</dt><dd data-en="Bachelor’s in Design · UP">Licenciatura en Diseño · UP</dd></div>
+          <div><dt data-en="Languages">Idiomas</dt><dd data-en="Spanish (native), English (C1)">Español nativo, inglés C1</dd></div>
+          <div><dt data-en="Based in">Base</dt><dd data-en="Buenos Aires, Argentina · Remote worldwide">Buenos Aires, Argentina · Remoto global</dd></div>
+        </dl>
       </div>
+      <canvas class="about-frente" aria-hidden="true"></canvas>
     </section>
 
     <section class="section" style="padding-top:0" aria-labelledby="gallery-title">
