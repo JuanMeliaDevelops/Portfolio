@@ -517,7 +517,7 @@
 .mt-buje .v { fill: rgba(255, 255, 255, .1); stroke: rgba(255, 255, 255, .5); stroke-dasharray: 8 6; } .mt-buje .p { fill: #b9bec8; stroke: #fff; } .mt-buje .b { fill: #ff8a70; stroke: #fff; }
 .lm--metegol .lm-card--noche h3 { color: #fff; }
 .mt-clip { border-radius: var(--radio); overflow: hidden; background: #cfd1d5; }
-.mt-clip video { display: block; width: 100%; height: auto; } .mt-clip .alto { display: none; }
+.mt-clip { isolation: isolate; } .mt-clip video { display: block; width: 100%; height: auto; border-radius: inherit; } .mt-clip .alto { display: none; }
 .mt-orden { counter-reset: o; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--u) * 40); margin-top: calc(var(--u) * 40) !important; }
 .mt-orden li { counter-increment: o; display: grid; grid-template-columns: auto 1fr; column-gap: calc(var(--u) * 20); align-items: center; align-content: start; }
 .mt-orden li::before { content: counter(o); display: grid; place-items: center; width: max(24px, calc(var(--u) * 46)); height: max(24px, calc(var(--u) * 46)); border-radius: 50%; background: var(--oscuro); color: #fff; font: 600 max(12px, calc(var(--u) * 23))/1 var(--texto); }
