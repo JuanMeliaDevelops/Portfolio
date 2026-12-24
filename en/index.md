@@ -5,7 +5,7 @@
 - Site: https://bymeliadesign.com/en/ (Español: https://bymeliadesign.com/)
 - Email: contact@bymeliadesign.com
 - Based in: Buenos Aires, Argentina (America/Argentina/Buenos_Aires (GMT-3))
-- CV: https://bymeliadesign.com/cv/JuanMelia-CV-en.pdf
+- Resume (CV): https://bymeliadesign.com/cv/JuanMelia-CV-en.pdf
 - Profiles: https://www.linkedin.com/in/juanmelia/ · https://github.com/JuanMeliaDevelops · https://www.behance.net/meliadesigns
 
 ## Services

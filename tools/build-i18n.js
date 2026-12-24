@@ -217,7 +217,7 @@ for (const page of PAGES) {
 function markdown(lang) {
   const L = P[lang], en = lang === 'en', home = S + (en ? '/en/' : '/');
   const T = en
-    ? { site: 'Site', other: 'Español', email: 'Email', base: 'Based in', cv: 'CV', profiles: 'Profiles', services: 'Services', featured: 'Featured work', more: 'More projects', open: 'Link', code: 'Code', about: 'About', aboutTxt: 'Product Designer and Creative Technologist, finishing a Bachelor’s in Design at Universidad de Palermo. Outside of work: music, visual art, sports, video games and nature.', more2: 'More about me', contact: 'Contact', contactTxt: 'Write to ' + P.email + ' or use the form at', pages: 'Pages', terms: 'Terms of use', privacy: 'Privacy policy' }
+    ? { site: 'Site', other: 'Español', email: 'Email', base: 'Based in', cv: 'Resume (CV)', profiles: 'Profiles', services: 'Services', featured: 'Featured work', more: 'More projects', open: 'Link', code: 'Code', about: 'About', aboutTxt: 'Product Designer and Creative Technologist, finishing a Bachelor’s in Design at Universidad de Palermo. Outside of work: music, visual art, sports, video games and nature.', more2: 'More about me', contact: 'Contact', contactTxt: 'Write to ' + P.email + ' or use the form at', pages: 'Pages', terms: 'Terms of use', privacy: 'Privacy policy' }
     : { site: 'Sitio', other: 'English', email: 'Email', base: 'Base', cv: 'CV', profiles: 'Perfiles', services: 'Servicios', featured: 'Trabajos destacados', more: 'Más proyectos', open: 'Link', code: 'Código', about: 'Sobre mí', aboutTxt: 'Product Designer y Creative Technologist, terminando la Licenciatura en Diseño en la Universidad de Palermo. Fuera del trabajo: música, arte visual, deportes, videojuegos y naturaleza.', more2: 'Más sobre mí', contact: 'Contacto', contactTxt: 'Escribile a ' + P.email + ' o usá el formulario en', pages: 'Páginas', terms: 'Términos de uso', privacy: 'Política de privacidad' };
   const pre = en ? '/en' : '';
   const lines = [
@@ -258,7 +258,7 @@ write('llms.txt', [
   `- [Home as Markdown](${S}/en/index.md): compact version for agents (Spanish: ${S}/index.md)`,
   `- [About](${S}/en/about): who ${P.name} is, studies and interests`,
   `- [Contact](${S}/en/contact): email, profiles and a link to the contact form (${S}/en/#contact)`,
-  `- [CV (PDF)](${S}${P.cv.en}): résumé in English (Spanish: ${S}${P.cv.es})`, '',
+  `- [Resume / CV (PDF)](${S}${P.cv.en}): in English (Spanish: ${S}${P.cv.es})`, '',
   '## Featured work', '',
   ...data.projects.filter(p => p.featured).map(p => `- [${pick(p.name, 'en')}](${p.url}): ${pick(p.type, 'en')}. ${pick(p.description, 'en')}`), '',
   '## Profiles', '',

@@ -338,24 +338,25 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
 .stage figure { position: absolute; margin: 0; transition: transform .9s var(--ease); }
 .stage img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
+/* La captura manda en el alto del marco: se ve entera, sin recortes a los costados ni tapada por la barra */
 .frame-desk {
-  left: 8%; top: 12%; width: 78%; aspect-ratio: 16 / 10.6;
+  left: 8%; top: 12%; width: 78%;
   border-radius: 10px; overflow: hidden; background: #111;
   box-shadow: 0 40px 80px -30px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08);
-  padding-top: 3.2%;
+  padding-top: 14px;
 }
 .frame-desk i { /* barra del navegador */
-  position: absolute; inset: 0 0 auto 0; height: 3.2%; min-height: 14px; background: #1c1c1e;
+  position: absolute; inset: 0 0 auto 0; height: 14px; background: #1c1c1e;
   background-image: radial-gradient(circle, #ff5f57 3px, transparent 3.5px), radial-gradient(circle, #febc2e 3px, transparent 3.5px), radial-gradient(circle, #28c840 3px, transparent 3.5px);
   background-size: 14px 100%; background-repeat: no-repeat; background-position: 10px 50%, 24px 50%, 38px 50%;
 }
-.frame-desk img { border-radius: 0 0 10px 10px; }
+.frame-desk img { height: auto; border-radius: 0 0 10px 10px; }
 .frame-phone {
-  right: 6%; bottom: -6%; width: 22%; aspect-ratio: 9 / 19.5;
+  right: 6%; bottom: -6%; width: 22%;
   border-radius: 22px; padding: 1.2%; background: #0c0c0c; overflow: hidden;
   box-shadow: 0 30px 60px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.1);
 }
-.frame-phone img { border-radius: 18px; }
+.frame-phone img { height: auto; border-radius: 18px; }
 .stage:hover .frame-desk { transform: translate(-1%, -1.5%) scale(1.01); }
 .stage:hover .frame-phone { transform: translateY(-6%) rotate(-1.5deg); }
 
@@ -382,7 +383,8 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
   .webs .stage { --esq: 12px; }
   .webs .frame-phone { border-radius: 9px; }
   .webs .frame-phone img { border-radius: 7px; }
-  .webs .frame-desk, .webs .frame-desk img { border-radius: 6px; }
+  .webs .frame-desk { border-radius: 6px; }
+  .webs .frame-desk img { border-radius: 0 0 6px 6px; }
   .webs b { margin-top: 10px; font-size: 1rem; }
   .webs small { font-size: .82rem; line-height: 1.4; }
 }
@@ -532,7 +534,7 @@ a.btn--sm::after { content: "↗"; }
   filter: brightness(0) invert(1); opacity: .92;
 }
 .stage--costube .frame-phone {
-  right: auto; bottom: auto; z-index: 1; width: 25%; aspect-ratio: 9 / 16;
+  right: auto; bottom: auto; z-index: 1; width: 25%;
   padding: .8%; border-radius: 20px; background: #17121F;
   box-shadow: 0 40px 70px -28px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.06);
 }
@@ -1198,6 +1200,9 @@ html[lang="en"] .quote-tr { display: none; }
 
 /* Balance y Coinverter: el logo de la app arriba a la izquierda. Entra una vez al aparecer la card y se mueve apenas con el mouse */
 .stage--app .frame-desk { left: 5%; top: 18.5%; width: 79%; }
+/* Balance: el menú oscuro se perdía contra el fondo (borde más claro) y el celular entra entero, con su barra de abajo */
+.stage--bal .frame-desk { box-shadow: 0 40px 80px -30px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.2); }
+.stage--bal .frame-phone { bottom: 4.5%; }
 .app-logo { position: absolute; z-index: 1; left: 5%; top: 6.4%; width: 25%; display: flex; align-items: center; gap: 6%; }
 .app-logo svg { flex: none; width: 14.5%; overflow: visible; fill: #fff; }
 .app-logo img { width: auto; min-width: 0; flex: 1; height: auto; object-fit: contain; }
@@ -1213,6 +1218,7 @@ html[lang="en"] .quote-tr { display: none; }
 @keyframes bal-toque { 45% { transform: translateX(calc(var(--s, 1) * 9%)); } }
 @media (max-width: 600px) {
   .stage--app .frame-desk { top: 20.5%; width: 80%; }
+  .stage--bal .frame-phone { width: 28%; }
   .app-logo { width: 32%; }
 }
 

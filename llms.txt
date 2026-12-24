@@ -11,7 +11,7 @@ Juani Melia works across product and industrial design, UX/UI and front-end/web 
 - [Home as Markdown](https://bymeliadesign.com/en/index.md): compact version for agents (Spanish: https://bymeliadesign.com/index.md)
 - [About](https://bymeliadesign.com/en/about): who Juani Melia is, studies and interests
 - [Contact](https://bymeliadesign.com/en/contact): email, profiles and a link to the contact form (https://bymeliadesign.com/en/#contact)
-- [CV (PDF)](https://bymeliadesign.com/cv/JuanMelia-CV-en.pdf): résumé in English (Spanish: https://bymeliadesign.com/cv/JuanMelia-CV-es.pdf)
+- [Resume / CV (PDF)](https://bymeliadesign.com/cv/JuanMelia-CV-en.pdf): in English (Spanish: https://bymeliadesign.com/cv/JuanMelia-CV-es.pdf)
 
 ## Featured work
 
