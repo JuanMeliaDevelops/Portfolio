@@ -231,12 +231,13 @@
     check();
   }
 
-  /* Sobre mí: pocos corazones y cruces en píxeles, puestos a mano alrededor de la foto y en el margen, nunca sobre el texto */
+  /* Sobre mí: corazones y cruces en píxeles. Unos pocos fijos junto a la foto y otros que suben despacio por los costados; nunca sobre el texto */
   const hearts = $('.about-frente');
   if (hearts) {
     const ctx = hearts.getContext('2d'), sec = hearts.parentElement;
     const HEART = [[1, 0, 2, 1], [4, 0, 2, 1], [0, 1, 7, 2], [1, 3, 5, 1], [2, 4, 3, 1], [3, 5, 1, 1]], CROSS = [[1, 0, 1, 3], [0, 1, 3, 1]];
-    let W, H, list, cross, t = 0;
+    const clamp = v => Math.min(1, Math.max(0, v)), rnd = (a, b) => { const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return n - Math.floor(n); };
+    let W, H, list, cross, fly, avoid, t = 0;
     const size = () => {
       const r = sec.getBoundingClientRect(), d = Math.min(Math.ceil(devicePixelRatio || 1), 2);
       const p = $('.about-foto img', sec).getBoundingClientRect(), l = p.left - r.left, R = p.right - r.left, T = p.top - r.top, B = p.bottom - r.top;
@@ -246,9 +247,15 @@
       // cada uno: x, y, tamaño del píxel y opacidad
       list = W <= 760 ? [[R + 4, T + 34, 6, 1], [R + 26, T + 86, 3.4, .5], [l + 8, B - 26, 4.4, .8], [W - 40, H - 48, 4, .6]]
         : W < 1100 ? [[l + 6, T + 34, 6, 1], [R - 6, B - 40, 4.4, .8], [l + 40, under + 60, 5, .7], [l + 84, under + 96, 3.4, .45]]
-        : [[l + 4, T + 58, 10, 1], [l - 40, T + 128, 5, .55], [R - 4, B - 92, 8, .9], [R + 34, B - 40, 4, .5], [W - l * .42, H * .3, 6, .6], [W - l * .62, H * .37, 3.6, .4]];
+        : [[l + 4, T + 58, 10, 1], [R - 4, B - 92, 8, .9], [R + 34, B - 40, 4, .5]];
       if (W >= 1100) list.forEach(h => { const m = h[2] * 4 + 8; h[0] = Math.min(W - m, Math.max(m, h[0])); });   // enteros, sin cortarse contra el borde
-      cross = W < 1100 ? [] : [[R + 38, T + 120], [W - l * .3, H * .46]];
+      cross = W < 1100 ? [] : [[R + 38, T + 120]];
+      // lo que no se pisa: cada bloque de texto por su ancho real, los botones, los datos y la foto
+      const box = n => { const g = document.createRange(); g.selectNodeContents(n); const q = g.getBoundingClientRect(); return [q.left - r.left, q.top - r.top, q.right - r.left, q.bottom - r.top]; };
+      avoid = [...sec.querySelectorAll('.about-texto > .label, h1, .bio p, .facts, .about-foto .hero-actions')].map(box).concat([[l, T, R, B]]);
+      // carriles por donde suben: [desde, hasta, cuántos, tamaño]
+      const right = Math.max(...avoid.slice(0, -1).filter(q => q[1] < T + (B - T) * .6).map(q => q[2]));
+      fly = W <= 760 ? [[R + 14, W - 14, 2, 3]] : W < 1100 ? [[12, l - 12, 2, 2.6], [W - l + 12, W - 12, 2, 2.6]] : [[16, l - 16, 4, 4.4], [right + 34, W - 18, 7, 4.4]];
     };
     const shape = (parts, x, y, u, color) => { const e = Math.round; ctx.fillStyle = color; parts.forEach(([a, b, w, h]) => ctx.fillRect(e(x + a * u), e(y + b * u), e(x + (a + w) * u) - e(x + a * u), e(y + (b + h) * u) - e(y + b * u))); };   // bordes en píxeles enteros
     const draw = () => {
@@ -256,6 +263,16 @@
       list.forEach(([x, y, u, a], i) => {   // flotan apenas y laten de a uno
         const k = u * (1 + .12 * Math.max(0, Math.sin(t * 1.7 + i * 5.2)) ** 6);
         shape(HEART, x + Math.sin(t * .5 + i * 2) * 3 - 3.5 * k, y + Math.sin(t * .7 + i * 1.7) * 6 - 3 * k, k, 'rgba(143,151,88,' + a + ')');
+      });
+      fly.forEach(([x0, x1, n, u], c) => {
+        for (let i = 0; i < n; i++) {
+          const life = (i + .6 * rnd(i, c)) / n + t * (.017 + .008 * rnd(i, c + 9)), p = life % 1, turn = Math.floor(life);   // cada vuelta, otro lugar y otro tamaño
+          const k = u * (.7 + .5 * rnd(i + turn * 7, c + 3)), half = 3.5 * k;
+          const x = x0 + half + rnd(i + turn * 7, c + 5) * Math.max(0, x1 - x0 - 2 * half) + Math.sin(t * .5 + i * 2.4) * Math.min(6, half), y = H + 20 - p * (H - 50);
+          const gap = Math.min(...avoid.map(q => Math.max(q[0] - x, x - q[2], q[1] - y, y - q[3]))) - half;
+          const a = (.3 + .3 * rnd(i + turn * 7, c + 7)) * clamp((y - 76) / 90) * clamp((H - y) / 70) * clamp((gap - 4) / 22);
+          if (a > .02) i % 4 === 3 ? shape(CROSS, x - 1.5 * k, y - 1.5 * k, k, 'rgba(217,120,75,' + a + ')') : shape(HEART, x - half, y - 3 * k, k, 'rgba(143,151,88,' + a + ')');
+        }
       });
       cross.forEach(([x, y]) => shape(CROSS, x - 7.5, y - 7.5, 5, 'rgba(217,120,75,.8)'));
     };
