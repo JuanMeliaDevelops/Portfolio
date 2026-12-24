@@ -499,6 +499,7 @@
 
     // las láminas con texto ([data-movil]) tienen una versión vertical, para que se lean en el celular
     const fileOf = el => el.hasAttribute('data-movil') && innerWidth < innerHeight && innerWidth < 760 ? el.dataset.full.replace('.webp', '-m.webp') : el.dataset.full;
+    const srcsetOf = src => src.includes('-m.webp') ? '' : src + ' 1x, ' + src.replace('.webp', '-2x.webp') + ' 2x';   // en alta para pantallas retina
     const render = () => {
       const el = list[idx];
       const src = fileOf(el);
@@ -507,14 +508,16 @@
       if (el.dataset.type === 'video') {
         media = Object.assign(document.createElement('video'), { src, autoplay: true, loop: true, muted: true, playsInline: true });
       } else {
-        media = Object.assign(document.createElement('img'), { src, alt: el.querySelector('img')?.alt || el.getAttribute('aria-label') || '' });
+        media = Object.assign(document.createElement('img'), { alt: el.querySelector('img')?.alt || el.getAttribute('aria-label') || '' });
+        if (el.hasAttribute('data-movil')) { media.className = 'lb-lamina'; media.srcset = srcsetOf(src); }
+        media.src = src;
       }
       fig.append(media);
       counter.textContent = `${idx + 1} / ${list.length}`;
       if (cap) cap.textContent = el.matches('.screen:not([data-movil]), .zoom') ? (el.querySelector('img')?.alt || el.getAttribute('aria-label') || '') : '';
       // precargar la siguiente para que pasar de una a otra no parpadee
       const next = list[(idx + 1) % list.length];
-      if (next && next.dataset.type !== 'video') new Image().src = fileOf(next);
+      if (next && next.dataset.type !== 'video') { const pre = new Image(); if (next.hasAttribute('data-movil')) pre.srcset = srcsetOf(fileOf(next)); pre.src = fileOf(next); }
     };
     const step = d => { idx = (idx + d + list.length) % list.length; render(); };
     openLightbox = (items, el) => { list = items; idx = Math.max(0, items.indexOf(el)); render(); lb.showModal(); };

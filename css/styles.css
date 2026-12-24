@@ -799,6 +799,8 @@ a.diva:hover, a.diva:focus-visible { text-decoration-color: currentColor; }
 }
 .lb-btn:hover { background: rgba(255,255,255,.22); }
 .lb-close { top: 16px; right: 16px; }
+/* Láminas de Balance: vienen sin fondo; el degradado lo dibuja el navegador, así no se pixela al comprimirlo */
+.lightbox img.lb-lamina { background: radial-gradient(70% 90% at 88% 20%, #1b86cc 0, #125f9a 38%, transparent 78%), radial-gradient(60% 70% at 0 100%, #133a63, transparent 70%), #0a1226; }
 .lb-prev { left: 16px; top: 50%; translate: 0 -50%; }
 .lb-next { right: 16px; top: 50%; translate: 0 -50%; }
 .lb-count { position: fixed; bottom: 20px; left: 50%; translate: -50% 0; color: #aaa; font-family: var(--mono); font-size: .75rem; }
@@ -1177,41 +1179,24 @@ html[lang="en"] .quote-tr { display: none; }
 .stage--bnc .f3 { left: 88.5%; top: 59%; width: 20%; animation-duration: 7s; animation-delay: -1s; }
 .stage--bnc .f4 { left: -9%; top: -9%; width: 27%; animation-duration: 10s; animation-delay: -5s; }
 
-/* Balance y Coinverter: el logo de la app arriba, como en Costube, y el isotipo con vida al lado del celular */
-.stage--app .frame-desk { left: 5%; top: 20%; width: 74%; }
-.app-logo { position: absolute; z-index: 1; left: 5%; top: 6.6%; width: 25%; display: flex; align-items: center; gap: 6%; }
+/* Balance y Coinverter: el logo de la app arriba a la izquierda. Entra una vez al aparecer la card y se mueve apenas con el mouse */
+.stage--app .frame-desk { left: 5%; top: 18.5%; width: 79%; }
+.app-logo { position: absolute; z-index: 1; left: 5%; top: 6.4%; width: 25%; display: flex; align-items: center; gap: 6%; }
 .app-logo svg { flex: none; width: 14.5%; overflow: visible; fill: #fff; }
 .app-logo img { width: auto; min-width: 0; flex: 1; height: auto; object-fit: contain; }
-.app-marca { position: absolute; z-index: 0; right: 6.5%; top: 8%; width: 13%; overflow: visible; }
-.stage--app rect, .stage--app path { transform-box: fill-box; }
-/* Coinverter: las barras suben al aparecer y se agachan al pasar el mouse, igual que en la app; la grande guiña */
-.stage--coin rect:nth-of-type(1) { fill: #7b87ff; --i: 0; } .stage--coin rect:nth-of-type(2) { fill: #9388fb; --i: 1; } .stage--coin rect:nth-of-type(3) { fill: #ab88f6; --i: 2; }
-.stage--coin rect { transform-origin: 50% 100%; animation: coin-sube .6s var(--ease) calc(.15s + var(--i) * .1s) backwards paused; }
-.stage--coin.vivo rect { animation-play-state: running; }
-.stage--coin:hover .app-logo rect { animation: coin-baja .5s var(--ease) calc(var(--i) * .06s); }
-.stage--coin .app-marca rect:nth-of-type(3) { transform-origin: 50% 50%; animation: coin-guino 6s infinite paused; }
-.stage--coin .app-marca { animation: coin-ladea 6s infinite paused; }
-.sonrisa { fill: none; stroke: #c9b8ff; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1 2; stroke-dashoffset: 1; opacity: 0; animation: coin-sonrisa 6s infinite paused; }
-.stage--coin.vivo .app-marca, .stage--coin.vivo .app-marca rect, .stage--coin.vivo .sonrisa { animation-play-state: running; }
+.app-logo :is(rect, path) { transform-box: fill-box; transform-origin: 50% 100%; animation: .7s var(--ease) calc(.15s + var(--i, 0) * .1s) backwards paused; }
+.stage--app.vivo .app-logo :is(rect, path) { animation-play-state: running; }
+.stage--coin rect { fill: #7b87ff; animation-name: coin-sube; } .stage--coin rect:nth-of-type(2) { fill: #9388fb; --i: 1; } .stage--coin rect:nth-of-type(3) { fill: #ab88f6; --i: 2; }
+.stage--coin:hover .app-logo rect { animation: coin-baja .5s var(--ease) calc(var(--i, 0) * .06s); }
+.stage--bal .app-logo path { animation-name: bal-entra; } .stage--bal .b2 { --s: -1; }
+.stage--bal:hover .app-logo path { animation: bal-toque .7s var(--ease); }
 @keyframes coin-sube { from { transform: scaleY(0); opacity: 0; } }
 @keyframes coin-baja { 45% { transform: scaleY(.78); } }
-@keyframes coin-guino { 0%, 40%, 58%, 100% { transform: scaleY(1); } 46%, 52% { transform: scaleY(.1); } }
-@keyframes coin-ladea { 0%, 38%, 62%, 100% { rotate: 0deg; } 46%, 54% { rotate: 7deg; } }
-@keyframes coin-sonrisa { 0%, 38%, 64%, 100% { stroke-dashoffset: 1; opacity: 0; } 40% { opacity: 1; stroke-dashoffset: 1; } 46%, 56% { stroke-dashoffset: 0; opacity: 1; } }
-/* Balance: las dos mitades de la B entran de lados opuestos y después se corren y se equilibran */
-.stage--bal .app-marca { width: 12%; }
-.stage--bal .b1, .stage--bal .b2 { animation: bal-entra .8s var(--ease) .15s backwards paused; }
-.stage--bal .b2 { --s: -1; }
-.stage--bal .app-marca .b1, .stage--bal .app-marca .b2 { animation: bal-entra .8s var(--ease) .25s backwards paused, bal-equilibra 6s ease-in-out 1.2s infinite paused; }
-.stage--bal.vivo .b1, .stage--bal.vivo .b2 { animation-play-state: running !important; }
-.stage--bal:hover .app-logo .b1, .stage--bal:hover .app-logo .b2 { animation: bal-toque .7s var(--ease); }
-@keyframes bal-entra { from { transform: translateX(calc(var(--s, 1) * -60%)); opacity: 0; } }
-@keyframes bal-toque { 45% { transform: translateX(calc(var(--s, 1) * 16%)); } }
-@keyframes bal-equilibra { 0%, 34%, 100% { transform: none; } 46% { transform: translateX(calc(var(--s, 1) * 20%)); } 60% { transform: translateX(calc(var(--s, 1) * -13%)); } 72% { transform: translateX(calc(var(--s, 1) * 5%)); } 82% { transform: none; } }
+@keyframes bal-entra { from { transform: translateX(calc(var(--s, 1) * -22%)); opacity: 0; } }
+@keyframes bal-toque { 45% { transform: translateX(calc(var(--s, 1) * 9%)); } }
 @media (max-width: 600px) {
-  .stage--app .frame-desk { left: 5%; top: 23%; width: 74%; }
+  .stage--app .frame-desk { top: 20.5%; width: 80%; }
   .app-logo { width: 32%; }
-  .app-marca { width: 12.5%; right: 6%; top: 6%; } .stage--bal .app-marca { width: 11.5%; }
 }
 
 /* Metegol: el producto adelante; atrás, chicos, los muñecos dibujados de la presentación */
@@ -1222,7 +1207,7 @@ html[lang="en"] .quote-tr { display: none; }
 @keyframes mt-juego { 0%, 12% { transform: translateX(-150px); } 45%, 55% { transform: translateX(150px); } 88%, 100% { transform: translateX(-30px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .stage-luz, .stage .frame-phone, .stage .frame-reel, .stage .frame-poster, .stage .bnc-forma, .mt-equipo, .stage--app rect, .stage--app path, .stage--app .app-marca { animation: none !important; }
+  .stage-luz, .stage .frame-phone, .stage .frame-reel, .stage .frame-poster, .stage .bnc-forma, .mt-equipo, .app-logo rect, .app-logo path { animation: none !important; }
 }
 /* tarjetas vivas:fin */
 
