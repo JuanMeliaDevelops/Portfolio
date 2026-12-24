@@ -194,7 +194,7 @@ const titleOf = html => decode(/<title[^>]*>([\s\S]*?)<\/title>/.exec(html)[1].t
    El hosting cachea /css y /js una semana: sin ?v= un navegador puede quedarse con el
    JS viejo y el HTML nuevo (botones que no responden). El ?v= es un hash del contenido. */
 const crypto = require('crypto');
-const ver = rel => crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, rel))).digest('hex').slice(0, 8);
+const ver = rel => crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8);
 const ASSET_VER = { '/css/styles.css': ver('css/styles.css'), '/css/laminas.css': ver('css/laminas.css'), '/js/main.js': ver('js/main.js') };
 const withVersions = html => html.replace(/(href|src)="(\/css\/styles\.css|\/css\/laminas\.css|\/js\/main\.js)(\?v=[\w]+)?"/g, (m, attr, url) => attr + '="' + url + '?v=' + ASSET_VER[url] + '"');
 
