@@ -1,6 +1,6 @@
 # Juani Melia — Product Designer · Creative Technologist
 
-> Product Designer y Creative Technologist. Diseña productos físicos, interfaces y sitios web, y los lleva a prototipos, planos y código. Termina la Licenciatura en Diseño en la Universidad de Palermo y desde 2021 diseña y desarrolla sitios y apps web con divadigitaldesign. Disponible para trabajar y abierto a propuestas laborales (2026).
+> Product Designer y Creative Technologist. Diseña productos físicos, interfaces y sitios web, y los lleva a prototipos, planos y código. Termina la Licenciatura en Diseño en la Universidad de Palermo y desde 2021 diseña y desarrolla sitios y apps web con divadigitaldesign. Disponible para trabajar y abierto a propuestas laborales (2027).
 
 - Sitio: https://bymeliadesign.com/ (English: https://bymeliadesign.com/en/)
 - Email: contact@bymeliadesign.com

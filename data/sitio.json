@@ -1,7 +1,7 @@
 {
   "_comment": "Fuente única de datos para agentes: tools/build-i18n.js arma con esto el JSON-LD, index.md, llms.txt y sitemap.xml; mcp.php y las herramientas WebMCP también lo leen. Si cambiás un proyecto en index.html, cambialo acá y corré node tools/build-i18n.js.",
   "site": "https://bymeliadesign.com",
-  "updated": "2026-12-23",
+  "updated": "2026-12-31",
   "person": {
     "name": "Juani Melia",
     "alternateName": "Juan Melia",
@@ -28,7 +28,7 @@
       "jobTitle": "Product Designer · Creative Technologist",
       "tagline": "Diseño productos físicos, interfaces y sitios web, y también los hago realidad.",
       "summary": "Product Designer y Creative Technologist. Diseña productos físicos, interfaces y sitios web, y los lleva a prototipos, planos y código. Termina la Licenciatura en Diseño en la Universidad de Palermo y desde 2021 diseña y desarrolla sitios y apps web con divadigitaldesign.",
-      "availability": "Disponible para trabajar y abierto a propuestas laborales (2026).",
+      "availability": "Disponible para trabajar y abierto a propuestas laborales (2027).",
       "services": [
         "Diseño y desarrollo de sitios web",
         "Apps web y productos digitales",
@@ -54,7 +54,7 @@
       "jobTitle": "Product Designer · Creative Technologist",
       "tagline": "I design physical products, interfaces and websites, and I make them real too.",
       "summary": "Product Designer and Creative Technologist. Designs physical products, interfaces and websites, and takes them to prototypes, drawings and code. Finishing a Bachelor’s in Design at Universidad de Palermo, and designing and building websites and web apps with divadigitaldesign since 2021.",
-      "availability": "Available for work and open to job offers (2026).",
+      "availability": "Available for work and open to job offers (2027).",
       "services": [
         "Website design and development",
         "Web apps and digital products",
