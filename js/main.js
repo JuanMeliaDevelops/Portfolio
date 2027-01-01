@@ -206,8 +206,31 @@
       if (dec && dec.state !== 'closed') dec.close();
     };
     const falla = e => { if (vivo) { parar(); alFallar(e); } };
-    const traer = url => fetch(url).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }).then(leerMp4);
     const espera = ms => new Promise(r => setTimeout(r, ms));
+    // Se empieza a dibujar con lo que ya bajó, sin esperar el archivo entero (el índice viene adelante)
+    const traer = async url => {
+      const r = await fetch(url);
+      if (!r.ok) throw Error(r.status);
+      const total = +r.headers.get('content-length');
+      if (!total || !r.body || r.headers.get('content-encoding')) return { ...leerMp4(await r.arrayBuffer()), hasta: async () => {} };
+      const datos = new Uint8Array(total), lector = r.body.getReader();
+      let hay = 0, error = null;
+      (async () => {
+        for (let p; !(p = await lector.read()).done; hay += p.value.length) {
+          if (!vivo) return lector.cancel();
+          datos.set(p.value, hay);
+        }
+        if (hay < total) throw Error('cortado');
+      })().catch(e => { error = e; });
+      const hasta = async fin => { while (vivo && hay < fin) { if (error) throw error; await espera(15); } };
+      const d = new DataView(datos.buffer);
+      for (let i = 0, listo = false; !listo && vivo; i += d.getUint32(i)) {
+        await hasta(i + 8);
+        listo = d.getUint32(i + 4) === 0x6d6f6f76;       // "moov"
+        await hasta(i + d.getUint32(i));
+      }
+      return { ...leerMp4(datos.buffer), hasta };
+    };
     const pinta = t => {
       if (!vivo) return;
       pedido = requestAnimationFrame(pinta);
@@ -233,6 +256,7 @@
         dec.configure(mp4.config);
         for (const c of mp4.cuadros) {
           while (vivo && cola.length + dec.decodeQueueSize > 8) await espera(15);
+          await mp4.hasta(c.datos.byteOffset + c.datos.length);
           if (!vivo) return;
           dec.decode(new EncodedVideoChunk({ type: c.clave ? 'key' : 'delta', timestamp: Math.round((base + c.n) * 33333), duration: 33333, data: c.datos }));
         }
@@ -278,7 +302,9 @@
       alGirar(() => { v = elegir(); endStill(); });
     } else {
       const av1 = intro.canPlayType('video/mp4; codecs="av01.0.08M.08"') === 'probably';
-      const src = part => archivo(part, av1 ? 'av1.mp4' : 'h264.mp4');
+      // HEVC: la mitad de peso con la misma calidad, para iPhone y iPad; solo está para las escenas verticales
+      const hevc = !av1 && intro.canPlayType('video/mp4; codecs="hvc1.1.6.L150.90"') === 'probably';
+      const src = part => archivo(part, (av1 ? 'av1' : hevc && part === 'loop' && v[0] !== 'd' ? 'hevc' : 'h264') + '.mp4');
 
       let vid = intro, cerca = true;        // el video que toca ahora, y si la portada está a la vista
       let enImagen = false;                 // el loop va como imagen animada, sin video
@@ -296,7 +322,8 @@
         if (vid === loop) return;
         frena(intro);
         vid = loop;
-        if (!loop.getAttribute('src')) loop.src = src('loop');
+        if (loop.getAttribute('src') !== src('loop')) loop.src = src('loop');
+        if (!loop.paused && loop.readyState > 2) loop.classList.add('on');   // ya venía andando desde el HTML
         sigue();
       };
       // No se pudo ver la intro: queda la escena ya iluminada y el loop entra apenas el navegador lo deje
@@ -342,7 +369,8 @@
       loop.addEventListener('playing', () => { loop.classList.add('on'); intro.remove(); });
 
       // Con "reducir movimiento" no va la intro (caída y cambio de luz), pero el péndulo sí: lo pidió Juani (1/1/2027)
-      if (reduceMotion) sinIntro();
+      // En vertical tampoco: se abre ya con la luz prendida y se baja un solo video corto
+      if (reduceMotion || v[0] !== 'd') sinIntro();
       else { intro.src = src('intro'); sigue(); }
       intro.addEventListener('playing', () => {
         intro.classList.add('on');
@@ -425,7 +453,7 @@
       W = r.width; H = r.height;
       hearts.width = Math.round(W * d); hearts.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
       // cada uno: x, y, tamaño del píxel y opacidad
-      list = W <= 760 ? [[R + 4, T + 34, 6, 1], [R + 26, T + 86, 3.4, .5], [l + 8, B - 26, 4.4, .8], [W - 40, H - 48, 4, .6]]
+      list = W <= 760 ? [[Math.min(R + 4, W - 30), T + 34, 6, 1], [Math.min(R + 26, W - 20), T + 86, 3.4, .5], [l + 8, B - 26, 4.4, .8], [W - 40, H - 48, 4, .6]]
         : W < 1100 ? [[l + 6, T + 34, 6, 1], [R - 6, B - 40, 4.4, .8], [l + 40, under + 60, 5, .7], [l + 84, under + 96, 3.4, .45]]
         : [[l + 4, T + 58, 10, 1], [R - 4, B - 92, 8, .9], [R + 34, B - 40, 4, .5]];
       if (W >= 1100) list.forEach(h => { const m = h[2] * 4 + 8; h[0] = Math.min(W - m, Math.max(m, h[0])); });   // enteros, sin cortarse contra el borde
@@ -435,7 +463,7 @@
       avoid = [...sec.querySelectorAll('.about-texto > .label, h1, .bio p, .facts, .about-foto .hero-actions')].map(box).concat([[l, T, R, B]]);
       // carriles por donde suben: [desde, hasta, cuántos, tamaño]
       const right = Math.max(...avoid.slice(0, -1).filter(q => q[1] < T + (B - T) * .6).map(q => q[2]));
-      fly = W <= 760 ? [[R + 14, W - 14, 2, 3]] : W < 1100 ? [[12, l - 12, 2, 2.6], [W - l + 12, W - 12, 2, 2.6]] : [[16, l - 16, 4, 4.4], [right + 34, W - 18, 7, 4.4]];
+      fly = W <= 760 ? [[Math.min(R + 14, W - 40), W - 14, 2, 3]] : W < 1100 ? [[12, l - 12, 2, 2.6], [W - l + 12, W - 12, 2, 2.6]] : [[16, l - 16, 4, 4.4], [right + 34, W - 18, 7, 4.4]];
     };
     const shape = (parts, x, y, u, color) => { const e = Math.round; ctx.fillStyle = color; parts.forEach(([a, b, w, h]) => ctx.fillRect(e(x + a * u), e(y + b * u), e(x + (a + w) * u) - e(x + a * u), e(y + (b + h) * u) - e(y + b * u))); };   // bordes en píxeles enteros
     const draw = () => {

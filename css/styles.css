@@ -771,7 +771,7 @@ a.diva:hover, a.diva:focus-visible { text-decoration-color: currentColor; }
 @media (max-width: 760px) {
   .about-hero { padding-bottom: 96px; }
   .about-hero .wrap { grid-template: "foto" auto "texto" auto "datos" auto / minmax(0, 1fr); row-gap: 32px; }
-  .about-foto { width: min(100%, 320px); } .about-hero .facts { margin-top: 0; }
+  .about-foto { width: min(100%, 400px); justify-self: center; } .about-hero .facts { margin-top: 0; }
 }
 /* En notebook todo se mide por el alto de la pantalla, para que foto, texto y datos entren sin bajar */
 @media (min-width: 1001px) and (max-height: 1000px) {
