@@ -145,6 +145,20 @@
   $$('.nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
+  /* ---------- Videos que se mueven solos ----------
+     El iPad y el iPhone los rechazan en modo de bajo consumo y los pausan al salir a otra app, sin
+     retomarlos. Acá queda anotado cuáles tendrían que estar andando: se reintentan al volver a la
+     página y con cada toque (con un toque, el modo de bajo consumo sí los deja). */
+  const andando = new Set();
+  const anda = v => { andando.add(v); return v.play(); };
+  const frena = v => { andando.delete(v); v.pause(); };
+  const retoma = () => {
+    if (!document.hidden) andando.forEach(v => { if (v.paused && !v.ended) v.play().catch(() => {}); });
+  };
+  ['touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, retoma, { capture: true, passive: true }));
+  document.addEventListener('visibilitychange', retoma);
+  addEventListener('pageshow', retoma);
+
   /* ---------- Hero: imagen fija → intro → loop; el texto aparece con la luz ---------- */
   const hero = $('.hero');
   if (hero) {
@@ -179,27 +193,63 @@
       const av1 = intro.canPlayType('video/mp4; codecs="av01.0.08M.08"') === 'probably';
       const src = part => `/assets/hero/hero-${part}-${v}.${av1 ? 'av1' : 'h264'}.mp4`;
 
+      let vid = intro, cerca = true;        // el video que toca ahora, y si la portada está a la vista
+      const sigue = () => {
+        if (!cerca) return;
+        anda(vid).catch(e => { if (/NotAllowed|NotSupported/.test(e.name)) sinIntro(); });
+      };
+      const alLoop = () => {
+        light();
+        if (vid === loop) return;
+        frena(intro);
+        vid = loop;
+        if (!loop.getAttribute('src')) loop.src = src('loop');
+        sigue();
+      };
+      // No se pudo ver la intro: queda la escena ya iluminada y el loop entra apenas el navegador lo deje
+      const sinIntro = () => {
+        if (vid === loop) return;
+        endStill();
+        intro.classList.remove('on');
+        alLoop();
+      };
+      loop.addEventListener('playing', () => { loop.classList.add('on'); intro.remove(); });
+
       intro.src = src('intro');
-      intro.play().catch(() => { endStill(); light(); });
+      sigue();
       intro.addEventListener('playing', () => {
         intro.classList.add('on');
         loop.src = src('loop');               // el loop se baja recién cuando arranca la intro
         loop.preload = 'auto';
       }, { once: true });
       intro.addEventListener('timeupdate', () => { if (intro.currentTime >= LAMP_ON) light(); });
-      intro.addEventListener('ended', () => {
-        light();
-        loop.play().then(() => { loop.classList.add('on'); intro.remove(); }).catch(() => {});
-      });
-      intro.addEventListener('error', () => { endStill(); light(); });
+      intro.addEventListener('ended', alLoop);
+      intro.addEventListener('error', sinIntro);
+      // Fuera de la vista no se decodifica: ese trabajo le queda al resto de la página
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(e => { cerca = e[e.length - 1].isIntersecting; cerca ? sigue() : frena(vid); }).observe(hero);
+      }
+      // Si el video queda colgado sin avisar: a los 3 s se reintenta y a los 8 s se deja la intro de lado
+      let antes = -1, quieto = 0;
+      setInterval(() => {
+        if (document.hidden || !cerca) return;
+        if (vid.currentTime !== antes) { antes = vid.currentTime; quieto = 0; return; }
+        quieto++;
+        if (quieto === 3) {
+          if (!vid.paused && vid.networkState !== 2) { if (vid === loop) endStill(); vid.load(); }   // 2 = todavía está bajando
+          sigue();
+        } else if (quieto === 8) sinIntro();
+      }, 1000);
       // Si giran la pantalla, sigue el loop en el encuadre de esa posición
       alGirar(() => {
-        const antes = v;
+        const previa = v;
         v = elegir(); light();
-        if (v === antes) return;
-        intro.pause(); intro.remove();
+        if (v === previa) return;
+        endStill();
+        frena(vid); intro.remove();
+        vid = loop;
         loop.src = src('loop');
-        loop.play().then(() => loop.classList.add('on')).catch(endStill);
+        sigue();
       });
       // Red lenta: si en 9 s no se prendió la luz, mostrar el texto igual
       setTimeout(light, 9000);
@@ -346,9 +396,9 @@
       if (e.isIntersecting) {
         // webm (VP9) pesa bastante menos; el mp4 queda para los navegadores que no lo reproducen
         if (!v.getAttribute('src')) v.src = v.dataset.srcWebm && v.canPlayType('video/webm; codecs="vp9"') ? v.dataset.srcWebm : v.dataset.src;
-        v.play().catch(() => {});
+        anda(v).catch(() => {});
       }
-      else v.pause();
+      else frena(v);
     }), { threshold: .4 });
     minis.forEach(v => io.observe(v));
   }
@@ -385,11 +435,11 @@
       clearTimeout(off); baja();
       disp.currentTime = 0;
       cu.classList.add('on');
-      disp.play().catch(() => {});
+      anda(disp).catch(() => {});
     };
     const apaga = () => {
       cu.classList.remove('on');
-      clearTimeout(off); off = setTimeout(() => disp.pause(), 400);   // termina de apagarse y recién ahí frena
+      clearTimeout(off); off = setTimeout(() => frena(disp), 400);   // termina de apagarse y recién ahí frena
     };
     disp.addEventListener('ended', () => { if (cu.classList.contains('on')) { disp.currentTime = INTERFAZ; disp.play().catch(() => {}); } });
     cu.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') prende(); });
