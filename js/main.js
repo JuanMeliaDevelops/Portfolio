@@ -288,7 +288,7 @@
     };
     let v = elegir();
     // ?v=2: recortes de celular y tablet vertical con el dispositivo centrado (1/1/2027)
-    const archivo = (parte, ext, cual = v) => `/assets/hero/hero-${parte}-${cual}.${ext}${cual[0] === 'd' ? '' : '?v=2'}`;
+    const archivo = (parte, ext, cual = v) => `/assets/hero/hero-${parte}-${cual}.${ext}?v=3`;
     const light = () => hero.classList.add('lit');
     const alGirar = fn => [cel, tablet].forEach(m => m.addEventListener('change', fn));
     const endStill = () => {
@@ -304,7 +304,7 @@
       const av1 = intro.canPlayType('video/mp4; codecs="av01.0.08M.08"') === 'probably';
       // HEVC: la mitad de peso con la misma calidad, para iPhone y iPad; solo está para las escenas verticales
       const hevc = !av1 && intro.canPlayType('video/mp4; codecs="hvc1.1.6.L150.90"') === 'probably';
-      const src = part => archivo(part, (av1 ? 'av1' : hevc && part === 'loop' && v[0] !== 'd' ? 'hevc' : 'h264') + '.mp4');
+      const src = part => archivo(part, (av1 ? 'av1' : hevc && v[0] !== 'd' ? 'hevc' : 'h264') + '.mp4');
 
       let vid = intro, cerca = true;        // el video que toca ahora, y si la portada está a la vista
       let enImagen = false;                 // el loop va como imagen animada, sin video
@@ -323,7 +323,6 @@
         frena(intro);
         vid = loop;
         if (loop.getAttribute('src') !== src('loop')) loop.src = src('loop');
-        if (!loop.paused && loop.readyState > 2) loop.classList.add('on');   // ya venía andando desde el HTML
         sigue();
       };
       // No se pudo ver la intro: queda la escena ya iluminada y el loop entra apenas el navegador lo deje
@@ -368,15 +367,17 @@
       };
       loop.addEventListener('playing', () => { loop.classList.add('on'); intro.remove(); });
 
-      // Con "reducir movimiento" no va la intro (caída y cambio de luz), pero el péndulo sí: lo pidió Juani (1/1/2027)
-      // En vertical tampoco: se abre ya con la luz prendida y se baja un solo video corto
-      if (reduceMotion || v[0] !== 'd') sinIntro();
-      else { intro.src = src('intro'); sigue(); }
-      intro.addEventListener('playing', () => {
+      // La caída va siempre, en todas las pantallas y también con "reducir movimiento": lo pidió Juani (1/1/2027)
+      const empezo = () => {
         intro.classList.add('on');
+        if (vid !== intro || loop.getAttribute('src')) return;
         loop.src = src('loop');               // el loop se baja recién cuando arranca la intro
         loop.preload = 'auto';
-      }, { once: true });
+      };
+      if (intro.getAttribute('src') !== src('intro')) intro.src = src('intro');   // ya viene pedida desde el HTML
+      intro.addEventListener('playing', empezo, { once: true });
+      if (!intro.paused && intro.readyState > 2) empezo();
+      intro.error ? sinIntro() : sigue();
       intro.addEventListener('timeupdate', () => { if (intro.currentTime >= LAMP_ON) light(); });
       intro.addEventListener('ended', alLoop);
       intro.addEventListener('error', sinIntro);
