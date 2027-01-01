@@ -159,6 +159,91 @@
   document.addEventListener('visibilitychange', retoma);
   addEventListener('pageshow', retoma);
 
+  /* ---------- Video sin <video> ----------
+     En modo de bajo consumo, el iPad y el iPhone no dejan arrancar ningún <video> sin un toque. Acá se
+     bajan los mismos mp4, se descomprimen cuadro por cuadro (WebCodecs) y se dibujan en un canvas, que no
+     tiene esa traba. Lee solo lo que hace falta de nuestros archivos: una pista H.264 a 30 cuadros fijos. */
+  const leerMp4 = buf => {
+    const d = new DataView(buf), b = new Uint8Array(buf);
+    const cajas = ([i, fin]) => {
+      const c = {};
+      for (let n; i + 8 <= fin && (n = d.getUint32(i)) >= 8; i += n) c[String.fromCharCode(...b.subarray(i + 4, i + 8))] = [i + 8, i + n];
+      return c;
+    };
+    const s = cajas(['moov', 'trak', 'mdia', 'minf', 'stbl'].reduce((r, t) => cajas(r)[t], [0, buf.byteLength]));
+    const u = (caja, k) => d.getUint32(s[caja][0] + 4 * k);
+    const ficha = s.stsd[0] + 8, avcC = cajas([ficha + 86, ficha + d.getUint32(ficha)]).avcC;
+    const paso = u('stts', 3), total = u('stsz', 2);
+    const orden = [];                                    // en qué lugar se muestra cada cuadro (vienen desordenados)
+    if (s.ctts) for (let e = 0; e < u('ctts', 1); e++) for (let k = u('ctts', 2 + 2 * e); k--;) orden.push(u('ctts', 3 + 2 * e));
+    const corrida = orden[0] || 0, clave = new Set();
+    if (s.stss) for (let k = 0; k < u('stss', 1); k++) clave.add(u('stss', 2 + k) - 1);
+    const cuadros = [];
+    for (let trozo = 1, regla = 0, i = 0; i < total; trozo++) {
+      if (regla + 1 < u('stsc', 1) && u('stsc', 2 + 3 * (regla + 1)) === trozo) regla++;
+      let pos = u('stco', 1 + trozo);
+      for (let k = u('stsc', 3 + 3 * regla); k-- && i < total; i++) {
+        const largo = u('stsz', 3 + i);
+        cuadros.push({ n: i + ((orden[i] || 0) - corrida) / paso, clave: !s.stss || clave.has(i), datos: b.subarray(pos, pos + largo) });
+        pos += largo;
+      }
+    }
+    return {
+      cuadros, ancho: d.getUint16(ficha + 32), alto: d.getUint16(ficha + 34),
+      config: {
+        codec: 'avc1.' + [1, 2, 3].map(k => b[avcC[0] + k].toString(16).padStart(2, '0')).join(''),
+        description: b.slice(...avcC), codedWidth: d.getUint16(ficha + 32), codedHeight: d.getUint16(ficha + 34),
+      },
+    };
+  };
+  // Pasa las partes en orden y repite la última sin corte. Devuelve la función para frenarlo
+  const enLienzo = (lienzo, partes, { visible, alMostrar, alFallar }) => {
+    const ctx = lienzo.getContext('2d', { alpha: false }), cola = [];
+    let vivo = true, dec = null, pedido = 0, reloj = 0, antes = 0, mostrado = -1;
+    const parar = () => {
+      vivo = false; cancelAnimationFrame(pedido);
+      cola.splice(0).forEach(f => f.close());
+      if (dec && dec.state !== 'closed') dec.close();
+    };
+    const falla = e => { if (vivo) { parar(); alFallar(e); } };
+    const traer = url => fetch(url).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }).then(leerMp4);
+    const espera = ms => new Promise(r => setTimeout(r, ms));
+    const pinta = t => {
+      if (!vivo) return;
+      pedido = requestAnimationFrame(pinta);
+      const dt = Math.min(t - antes, 100); antes = t;
+      if (!cola.length || !visible()) return;            // sin cuadros listos, el reloj espera
+      reloj += mostrado < 0 ? 0 : dt * .03;              // 30 cuadros por segundo
+      let f = null;
+      while (cola.length && Math.round(cola[0].timestamp / 33333) <= reloj + .01) { if (f) f.close(); f = cola.shift(); }
+      if (!f) return;
+      if (lienzo.width !== f.displayWidth) { lienzo.width = f.displayWidth; lienzo.height = f.displayHeight; }
+      ctx.drawImage(f, 0, 0, lienzo.width, lienzo.height);
+      mostrado = Math.round(f.timestamp / 33333); f.close();
+      alMostrar(mostrado);
+    };
+    (async () => {
+      const bajadas = [traer(partes[0])];
+      dec = new VideoDecoder({ output: f => vivo ? cola.push(f) : f.close(), error: falla });
+      for (let k = 0, base = 0; vivo; k++) {
+        const p = Math.min(k, partes.length - 1);
+        const mp4 = await bajadas[p];
+        if (!vivo) return;
+        if (p + 1 < partes.length && !bajadas[p + 1]) (bajadas[p + 1] = traer(partes[p + 1])).catch(() => {});
+        dec.configure(mp4.config);
+        for (const c of mp4.cuadros) {
+          while (vivo && cola.length + dec.decodeQueueSize > 8) await espera(15);
+          if (!vivo) return;
+          dec.decode(new EncodedVideoChunk({ type: c.clave ? 'key' : 'delta', timestamp: Math.round((base + c.n) * 33333), duration: 33333, data: c.datos }));
+        }
+        await dec.flush();
+        base += mp4.cuadros.length;
+      }
+    })().catch(falla);
+    pedido = requestAnimationFrame(pinta);
+    return parar;
+  };
+
   /* ---------- Hero: imagen fija → intro → loop; el texto aparece con la luz ---------- */
   const hero = $('.hero');
   if (hero) {
@@ -178,27 +263,30 @@
       return px > 1920 ? 'd1440' : px > 1280 ? 'd1080' : 'd720';
     };
     let v = elegir();
+    // ?v=2: recortes de celular y tablet vertical con el dispositivo centrado (1/1/2027)
+    const archivo = (parte, ext, cual = v) => `/assets/hero/hero-${parte}-${cual}.${ext}${cual[0] === 'd' ? '' : '?v=2'}`;
     const light = () => hero.classList.add('lit');
     const alGirar = fn => [cel, tablet].forEach(m => m.addEventListener('change', fn));
     const endStill = () => {
       $$('picture source', hero).forEach(s => s.remove());
       still.removeAttribute('srcset');
-      still.src = `/assets/hero/hero-end-${v}.webp`;
+      still.src = archivo('end', 'webp');
     };
 
-    if (lite || reduceMotion) {
+    if (lite) {
       endStill(); light();
       alGirar(() => { v = elegir(); endStill(); });
     } else {
       const av1 = intro.canPlayType('video/mp4; codecs="av01.0.08M.08"') === 'probably';
-      const src = part => `/assets/hero/hero-${part}-${v}.${av1 ? 'av1' : 'h264'}.mp4`;
+      const src = part => archivo(part, av1 ? 'av1.mp4' : 'h264.mp4');
 
       let vid = intro, cerca = true;        // el video que toca ahora, y si la portada está a la vista
       let enImagen = false;                 // el loop va como imagen animada, sin video
+      let parar = null, fallas = 0;         // los mismos videos dibujados en un canvas (ver "Video sin <video>")
       const sigue = () => {
-        if (!cerca || enImagen) return;
+        if (!cerca || enImagen || parar) return;
         anda(vid).catch(e => {
-          if (e.name === 'NotAllowedError') sinPermiso();
+          if (e.name === 'NotAllowedError') dibujar();
           else if (e.name === 'NotSupportedError') sinIntro();
           else setTimeout(retoma, 400);
         });
@@ -218,8 +306,24 @@
         intro.classList.remove('on');
         alLoop();
       };
-      // iPad y iPhone en modo de bajo consumo: no dejan andar ningún video, pero sí una imagen animada.
-      // Es el mismo loop en AVIF; si no carga, queda la escena fija y el loop entra con un toque
+      // iPad y iPhone en modo de bajo consumo: el video no arranca solo, así que se dibuja en un canvas
+      const suelta = el => { frena(el); el.classList.remove('on'); if (el.getAttribute('src')) { el.removeAttribute('src'); el.load(); } };
+      const dibujar = () => {
+        if (parar || enImagen) return;
+        if (!('VideoDecoder' in window) || fallas > 2) return sinPermiso();
+        const desdeIntro = vid === intro && intro.currentTime < .2 && !fallas;
+        if (!desdeIntro) { endStill(); light(); }
+        suelta(intro); suelta(loop); vid = loop;
+        const lienzo = $('canvas', hero) || loop.parentNode.appendChild(document.createElement('canvas'));
+        lienzo.setAttribute('aria-hidden', 'true');
+        parar = enLienzo(lienzo, (desdeIntro ? ['intro', 'loop'] : ['loop']).map(p => archivo(p, 'h264.mp4')), {
+          visible: () => cerca,
+          alMostrar: n => { lienzo.classList.add('on'); if (!desdeIntro || n >= LAMP_ON * 30) light(); },
+          alFallar: () => { parar = null; fallas++; lienzo.classList.remove('on'); endStill(); light(); setTimeout(dibujar, 300); },
+        });
+      };
+      // Último recurso: el mismo loop como imagen animada (AVIF). Si tampoco carga, queda la escena fija
+      // y el loop entra con un toque
       const sinPermiso = () => {
         endStill(); light();
         intro.classList.remove('on'); loop.classList.remove('on');
@@ -228,17 +332,18 @@
         andando.add(loop);
         const cual = v, img = new Image();
         img.onload = () => {
-          if (cual !== v || enImagen || loop.classList.contains('on')) return;
+          if (cual !== v || enImagen || parar || loop.classList.contains('on')) return;
           enImagen = true;
           andando.delete(loop);
           still.src = img.src;
         };
-        img.src = `/assets/hero/hero-loop-${v[0] === 'm' ? v : v[0] + '1080'}.avif`;   // m720, m1080, t1080 y d1080
+        img.src = archivo('loop', 'avif', v[0] === 'm' ? v : v[0] + '1080');   // m720, m1080, t1080 y d1080
       };
       loop.addEventListener('playing', () => { loop.classList.add('on'); intro.remove(); });
 
-      intro.src = src('intro');
-      sigue();
+      // Con "reducir movimiento" no va la intro (caída y cambio de luz), pero el péndulo sí: lo pidió Juani (1/1/2027)
+      if (reduceMotion) sinIntro();
+      else { intro.src = src('intro'); sigue(); }
       intro.addEventListener('playing', () => {
         intro.classList.add('on');
         loop.src = src('loop');               // el loop se baja recién cuando arranca la intro
@@ -251,16 +356,17 @@
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(e => { cerca = e[e.length - 1].isIntersecting; cerca ? sigue() : frena(vid); }).observe(hero);
       }
-      // Si el video queda colgado sin avisar: a los 3 s se reintenta y a los 8 s se deja la intro de lado
+      // Si el video queda colgado sin avisar: a los 3 s se reintenta y a los 6 s se dibuja en el canvas
       let antes = -1, quieto = 0;
       setInterval(() => {
-        if (document.hidden || !cerca || enImagen) return;
+        if (document.hidden || !cerca || enImagen || parar) return;
         if (vid.currentTime !== antes) { antes = vid.currentTime; quieto = 0; return; }
         quieto++;
+        if (quieto === 2 && vid.readyState > 2) return dibujar();   // ya bajó y no se mueve: no hay nada que esperar
         if (quieto === 3) {
           if (!vid.paused && vid.networkState !== 2) { if (vid === loop) endStill(); vid.load(); }   // 2 = todavía está bajando
           sigue();
-        } else if (quieto === 8) sinIntro();
+        } else if (quieto === 6) dibujar();
       }, 1000);
       // Si giran la pantalla, sigue el loop en el encuadre de esa posición
       alGirar(() => {
@@ -271,6 +377,7 @@
         enImagen = false;
         frena(vid); intro.remove();
         vid = loop;
+        if (parar) { parar(); parar = null; $('canvas', hero).classList.remove('on'); dibujar(); return; }
         loop.src = src('loop');
         sigue();
       });

@@ -153,12 +153,12 @@ ul { padding: 0; list-style: none; }
 /* ---------- Hero (render 3D) ---------- */
 /* Pared del render: #78727a en penumbra, ~#f5f1e9 en el haz del velador */
 .hero { position: relative; height: 100svh; min-height: 620px; overflow: hidden; background: #78727a; }
-.hero-media, .hero-media picture, .hero-media img, .hero-media video {
+.hero-media, .hero-media picture, .hero-media img, .hero-media video, .hero-media canvas {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: 50% 50%; display: block;
 }
-.hero-media video { opacity: 0; }
-.hero-media video.on { opacity: 1; }
+.hero-media video, .hero-media canvas { opacity: 0; }
+.hero-media video.on, .hero-media canvas.on { opacity: 1; }
 
 /* El texto cae dentro del haz de luz del velador */
 .hero-copy {
@@ -208,7 +208,7 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
 }
 /* Tablet en horizontal: el encuadre se corre para que el dispositivo no toque el borde */
 @media (min-width: 821px) and (max-aspect-ratio: 16/10) {
-  .hero-media img, .hero-media video { object-position: 18% 50%; }
+  .hero-media img, .hero-media video, .hero-media canvas { object-position: 18% 50%; }
   .hero-copy { left: 51%; width: 43vw; }
 }
 
@@ -243,7 +243,7 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
 @media (min-width: 601px) and (max-aspect-ratio: 1/1) {
   .hero { display: flex; flex-direction: column; min-height: 100svh; }
   .hero-media { flex: 1 1 auto; aspect-ratio: auto; min-height: 80vw; }
-  .hero-media img, .hero-media video { object-position: 50% 46%; }
+  .hero-media img, .hero-media video, .hero-media canvas { object-position: 50% 46%; }
   .hero-copy { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: clamp(28px, 5vw, 72px); padding-block: 30px 40px; }
   .hero-copy .label { grid-column: 1 / -1; margin-bottom: 14px; }
   .hero-copy h1 { grid-row: 2 / span 2; margin: 0; font-size: clamp(2rem, 5vw, 3.4rem); }
