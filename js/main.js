@@ -275,8 +275,9 @@
     const intro = $('.intro', hero);
     const loop = $('.loop', hero);
     const still = $('.hero-still', hero);
-    const cel = matchMedia('(max-width: 820px) and (min-height: 501px), (max-width: 600px)');
+    const cel = matchMedia('(max-width: 600px)');
     const tablet = matchMedia('(min-width: 601px) and (max-aspect-ratio: 1/1)');   // vertical: cámara propia, dispositivo centrado
+    const acostada = matchMedia('(min-width: 601px) and (min-height: 501px) and (min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 16/10)');   // tablet en horizontal: entra la lámpara
     const conn = navigator.connection || {};
     const lite = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
     // La variante más chica que no haya que estirar en esta pantalla (píxeles reales)
@@ -284,13 +285,14 @@
       const px = innerWidth * devicePixelRatio;
       if (tablet.matches) return px > 1200 ? 't1600' : 't1080';
       if (cel.matches) return px > 800 ? 'm1080' : 'm720';
+      if (acostada.matches) return px > 1300 ? 'h1860' : 'h1080';
       return px > 1920 ? 'd1440' : px > 1280 ? 'd1080' : 'd720';
     };
     let v = elegir();
     // ?v=2: recortes de celular y tablet vertical con el dispositivo centrado (1/1/2027)
     const archivo = (parte, ext, cual = v) => `/assets/hero/hero-${parte}-${cual}.${ext}?v=3`;
     const light = () => hero.classList.add('lit');
-    const alGirar = fn => [cel, tablet].forEach(m => m.addEventListener('change', fn));
+    const alGirar = fn => [cel, tablet, acostada].forEach(m => m.addEventListener('change', fn));
     const endStill = () => {
       $$('picture source', hero).forEach(s => s.remove());
       still.removeAttribute('srcset');
@@ -363,7 +365,7 @@
           andando.delete(loop);
           still.src = img.src;
         };
-        img.src = archivo('loop', 'avif', v[0] === 'm' ? v : v[0] + '1080');   // m720, m1080, t1080 y d1080
+        img.src = archivo('loop', 'avif', v[0] === 'm' ? v : v[0] + '1080');   // m720, m1080, t1080, h1080 y d1080
       };
       // Safari avisa "playing" un instante antes de mostrar el primer cuadro: la intro queda abajo, quieta en
       // su último cuadro, hasta que el loop se vea de verdad. Si no, parpadea la escena de fondo
