@@ -194,9 +194,14 @@
       const src = part => `/assets/hero/hero-${part}-${v}.${av1 ? 'av1' : 'h264'}.mp4`;
 
       let vid = intro, cerca = true;        // el video que toca ahora, y si la portada está a la vista
+      let enImagen = false;                 // el loop va como imagen animada, sin video
       const sigue = () => {
-        if (!cerca) return;
-        anda(vid).catch(e => { if (/NotAllowed|NotSupported/.test(e.name)) sinIntro(); });
+        if (!cerca || enImagen) return;
+        anda(vid).catch(e => {
+          if (e.name === 'NotAllowedError') sinPermiso();
+          else if (e.name === 'NotSupportedError') sinIntro();
+          else setTimeout(retoma, 400);
+        });
       };
       const alLoop = () => {
         light();
@@ -212,6 +217,23 @@
         endStill();
         intro.classList.remove('on');
         alLoop();
+      };
+      // iPad y iPhone en modo de bajo consumo: no dejan andar ningún video, pero sí una imagen animada.
+      // Es el mismo loop en AVIF; si no carga, queda la escena fija y el loop entra con un toque
+      const sinPermiso = () => {
+        endStill(); light();
+        intro.classList.remove('on'); loop.classList.remove('on');
+        if (vid === intro) { andando.delete(intro); vid = loop; }
+        if (!loop.getAttribute('src')) loop.src = src('loop');
+        andando.add(loop);
+        const cual = v, img = new Image();
+        img.onload = () => {
+          if (cual !== v || enImagen || loop.classList.contains('on')) return;
+          enImagen = true;
+          andando.delete(loop);
+          still.src = img.src;
+        };
+        img.src = `/assets/hero/hero-loop-${v[0] === 'm' ? v : v[0] + '1080'}.avif`;   // m720, m1080, t1080 y d1080
       };
       loop.addEventListener('playing', () => { loop.classList.add('on'); intro.remove(); });
 
@@ -232,7 +254,7 @@
       // Si el video queda colgado sin avisar: a los 3 s se reintenta y a los 8 s se deja la intro de lado
       let antes = -1, quieto = 0;
       setInterval(() => {
-        if (document.hidden || !cerca) return;
+        if (document.hidden || !cerca || enImagen) return;
         if (vid.currentTime !== antes) { antes = vid.currentTime; quieto = 0; return; }
         quieto++;
         if (quieto === 3) {
@@ -246,6 +268,7 @@
         v = elegir(); light();
         if (v === previa) return;
         endStill();
+        enImagen = false;
         frena(vid); intro.remove();
         vid = loop;
         loop.src = src('loop');
