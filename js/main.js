@@ -344,7 +344,7 @@
         lienzo.setAttribute('aria-hidden', 'true');
         parar = enLienzo(lienzo, (desdeIntro ? ['intro', 'loop'] : ['loop']).map(p => archivo(p, 'h264.mp4')), {
           visible: () => cerca,
-          alMostrar: n => { lienzo.classList.add('on'); if (!desdeIntro || n >= LAMP_ON * 30) light(); },
+          alMostrar: n => { lienzo.classList.add('on'); if (desdeIntro && n >= 36 && still.srcset) endStill(); if (!desdeIntro || n >= LAMP_ON * 30) light(); },
           alFallar: () => { parar = null; fallas++; lienzo.classList.remove('on'); endStill(); light(); setTimeout(dibujar, 300); },
         });
       };
@@ -365,7 +365,25 @@
         };
         img.src = archivo('loop', 'avif', v[0] === 'm' ? v : v[0] + '1080');   // m720, m1080, t1080 y d1080
       };
-      loop.addEventListener('playing', () => { loop.classList.add('on'); intro.remove(); });
+      // Safari avisa "playing" un instante antes de mostrar el primer cuadro: la intro queda abajo, quieta en
+      // su último cuadro, hasta que el loop se vea de verdad. Si no, parpadea la escena de fondo
+      loop.addEventListener('playing', () => {
+        if (vid !== loop) return;
+        let ya = false;
+        const entra = () => { if (ya) return; ya = true; loop.classList.add('on'); setTimeout(() => intro.remove(), 500); };
+        if (loop.requestVideoFrameCallback) loop.requestVideoFrameCallback(entra);
+        setTimeout(entra, 400);
+      });
+      // Con la caída ya en pantalla: abajo queda la escena final (es igual al primer cuadro del loop) y el loop
+      // se deja cargado y frenado en el principio, para entrar sin pausa
+      const prepara = () => {
+        if (intro.currentTime < 1.2) return;
+        intro.removeEventListener('timeupdate', prepara);
+        if (vid !== intro) return;
+        endStill();
+        loop.play().then(() => { if (vid === intro) { loop.pause(); loop.currentTime = 0; } }).catch(() => {});
+      };
+      intro.addEventListener('timeupdate', prepara);
 
       // La caída va siempre, en todas las pantallas y también con "reducir movimiento": lo pidió Juani (1/1/2027)
       const empezo = () => {
