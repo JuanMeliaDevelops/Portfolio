@@ -328,8 +328,7 @@ body:has(.hero):not(.menu-open) .header:not(.is-scrolled) .menu-btn span::before
 }
 .card-links a:hover, .card-links button:hover { border-color: var(--ink); }
 .card-links button { padding: 0 0 2px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; cursor: pointer; font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; line-height: inherit; transition: border-color .2s; }
-.card-links button::before { content: "▶ "; font-size: .6rem; }
-.card-links a::after { content: " ↗"; }
+.card-links a::after, .card-links button::after { content: " ↗"; }
 
 /* Escenario: fondo de color del proyecto + luz + grano, con las capturas encima */
 .stage {
@@ -522,7 +521,7 @@ a.btn--sm::after { content: "↗"; }
 .btn--ghost.btn--sm { border-color: var(--line); }
 .btn--ghost.btn--sm:hover { border-color: var(--ink); }
 .btn i { font-style: normal; font-family: var(--mono); font-size: .72rem; opacity: .6; }
-.case-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.case-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .case-beta { margin: 18px 0 0; padding: 2px 0 2px 16px; border-left: 2px solid var(--glow, var(--line)); max-width: 46ch; }
 .case-beta p { margin: 0; font-size: .92rem; color: var(--ink-2); text-wrap: pretty; }
 .case-beta .case-beta-t { margin-bottom: 4px; color: var(--ink); }

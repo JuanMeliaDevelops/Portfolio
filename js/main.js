@@ -773,7 +773,7 @@
     });
   }
 
-  /* Pantallas de una app: el botón "Ver presentación" abre su lista en el lightbox */
+  /* Pantallas de una app: el botón "Presentación" abre su lista en el lightbox */
   $$('[data-screens]').forEach(btn => {
     const strip = document.getElementById(btn.dataset.screens);
     if (!strip) return;
