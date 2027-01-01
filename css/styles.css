@@ -1042,6 +1042,9 @@ html[lang="en"] .quote-tr { display: none; }
 .kv-dedos figure { margin: 0; text-align: center; }
 .kv-dedos img { display: block; width: auto; height: calc(var(--u) * 620); margin: 0 auto; }
 .case-gallery .kv .kv-dedos figcaption { font-size: max(11px, calc(var(--u) * 22)); opacity: .85; margin-top: calc(var(--u) * 24); }
+.kv-versiones { margin-top: calc(var(--u) * 24); align-items: center; }
+.kv-versiones > div { align-self: center; }
+.kv-dedos.kv-versiones img { width: 92%; height: auto; }
 .kv-dedos + .kv-cambios { margin-top: calc(var(--u) * 24) !important; }
 .kv-cambios { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 24); margin-top: calc(var(--u) * 80) !important; }
 .kv-cambios li { background: #e6e4df; border-radius: calc(var(--u) * 20); padding: calc(var(--u) * 44); }
