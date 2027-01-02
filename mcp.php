@@ -74,7 +74,7 @@ function mcp_handle(array $m, array $data): ?array {
         'protocolVersion' => in_array($asked, MCP_VERSIONS, true) ? $asked : MCP_VERSIONS[0],
         'capabilities'    => ['tools' => ['listChanged' => false]],
         'serverInfo'      => SERVER_INFO,
-        'instructions'    => 'Public, read-only information about Juani Melia, a product designer and web developer in Buenos Aires, Argentina: profile, projects and how to get in touch. Every tool accepts lang "es" or "en".',
+        'instructions'    => 'Public, read-only information about Juani Melia, a product designer and creative technologist in Buenos Aires, Argentina: profile, projects and how to get in touch. Every tool accepts lang "es" or "en".',
       ]);
     case 'ping':
       return mcp_result($id, []);

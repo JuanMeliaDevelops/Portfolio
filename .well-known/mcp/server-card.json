@@ -3,7 +3,7 @@
   "name": "com.bymeliadesign/portfolio",
   "title": "Juani Melia — Portfolio",
   "version": "1.0.0",
-  "description": "Public, read-only information about Juani Melia, a product designer and web developer in Buenos Aires, Argentina: profile, projects and contact details, in English and Spanish.",
+  "description": "Public, read-only information about Juani Melia, a product designer and creative technologist in Buenos Aires, Argentina: profile, projects and contact details, in English and Spanish.",
   "websiteUrl": "https://bymeliadesign.com/",
   "repository": { "url": "https://github.com/JuanMeliaDevelops/Portfolio", "source": "github" },
   "icons": [{ "src": "https://bymeliadesign.com/assets/img/favicon-192.png", "mimeType": "image/png", "sizes": ["192x192"] }],

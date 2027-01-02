@@ -24,6 +24,7 @@ RewriteRule ^(en/)?sobreMi(\.html)?/?$ /$1about [R=301,L,NC]
 RewriteRule ^(en/)?terminos(\.html)?/?$ /$1terms [R=301,L,NC]
 RewriteRule ^(en/)?privacidad(\.html)?/?$ /$1privacy [R=301,L,NC]
 RewriteRule ^(en/)?contacto(\.html)?/?$ /$1contact [R=301,L,NC]
+RewriteRule ^(en/)?korva(\.html)?/?$ /$1aero [R=301,L,NC]
 
 # Redirigir solicitudes de .html a la URL sin la extensión
 RewriteCond %{THE_REQUEST} \s/([^.]+)\.html\s [NC]

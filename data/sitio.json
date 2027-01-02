@@ -1,7 +1,7 @@
 {
   "_comment": "Fuente única de datos para agentes: tools/build-i18n.js arma con esto el JSON-LD, index.md, llms.txt y sitemap.xml; mcp.php y las herramientas WebMCP también lo leen. Si cambiás un proyecto en index.html, cambialo acá y corré node tools/build-i18n.js.",
   "site": "https://bymeliadesign.com",
-  "updated": "2026-12-11",
+  "updated": "2026-12-31",
   "person": {
     "name": "Juani Melia",
     "alternateName": "Juan Melia",
@@ -25,10 +25,10 @@
       "en": "/cv/JuanMelia-CV-en.pdf"
     },
     "es": {
-      "jobTitle": "Diseñador de producto y desarrollador web",
-      "tagline": "Diseño productos y experiencias digitales.",
-      "summary": "Diseñador de producto de la Universidad de Palermo, terminando la Licenciatura en Diseño, y freelance web con divadigitaldesign. Diseña objetos, interfaces y sitios web, y también los desarrolla.",
-      "availability": "Disponible para trabajar y abierto a propuestas laborales (2026).",
+      "jobTitle": "Product Designer · Creative Technologist",
+      "tagline": "Diseño productos físicos, interfaces y sitios web, y también los hago realidad.",
+      "summary": "Product Designer y Creative Technologist. Diseña productos físicos, interfaces y sitios web, y los lleva a prototipos, planos y código. Termina la Licenciatura en Diseño en la Universidad de Palermo y desde 2021 diseña y desarrolla sitios y apps web con divadigitaldesign.",
+      "availability": "Disponible para trabajar y abierto a propuestas laborales (2027).",
       "services": [
         "Diseño y desarrollo de sitios web",
         "Apps web y productos digitales",
@@ -43,7 +43,6 @@
         "Desarrollo web",
         "Fusion 360",
         "KeyShot",
-        "Blender",
         "Figma",
         "HTML",
         "CSS",
@@ -52,10 +51,10 @@
       ]
     },
     "en": {
-      "jobTitle": "Product designer and web developer",
-      "tagline": "I design products and digital experiences.",
-      "summary": "Product designer from Universidad de Palermo, finishing a Bachelor’s in Design, and freelance web designer with divadigitaldesign. Designs objects, interfaces and websites, and builds them too.",
-      "availability": "Available for work and open to job offers (2026).",
+      "jobTitle": "Product Designer · Creative Technologist",
+      "tagline": "I design physical products, interfaces and websites, and I make them real too.",
+      "summary": "Product Designer and Creative Technologist. Designs physical products, interfaces and websites, and takes them to prototypes, drawings and code. Finishing a Bachelor’s in Design at Universidad de Palermo, and designing and building websites and web apps with divadigitaldesign since 2021.",
+      "availability": "Available for work and open to job offers (2027).",
       "services": [
         "Website design and development",
         "Web apps and digital products",
@@ -70,7 +69,6 @@
         "Web development",
         "Fusion 360",
         "KeyShot",
-        "Blender",
         "Figma",
         "HTML",
         "CSS",
@@ -108,6 +106,38 @@
       }
     },
     {
+      "id": "aero",
+      "featured": true,
+      "year": 2026,
+      "name": "Aero",
+      "type": {
+        "es": "Desarrollo de producto · Bicis de triatlón",
+        "en": "Product development · Triathlon bikes"
+      },
+      "url": "https://bymeliadesign.com/aero",
+      "image": "/assets/img/aero/card.webp",
+      "tags": {
+        "es": [
+          "Desarrollo de producto",
+          "Modelado 3D",
+          "Planos",
+          "Impresión 3D",
+          "Marca"
+        ],
+        "en": [
+          "Product development",
+          "3D modeling",
+          "Drawings",
+          "3D printing",
+          "Branding"
+        ]
+      },
+      "description": {
+        "es": "Tres accesorios para bicis de triatlón y contrarreloj: soporte de GPS, empuñadura y portabidón. Van en el manillar aero, donde se apoyan los brazos. Modelé las piezas, revisé que se puedan armar, hice los planos y les inventé una marca. Trabajo para un cliente, que se canceló; se muestra con una marca inventada.",
+        "en": "Three accessories for triathlon and time-trial bikes: GPS mount, grip and bottle holder. They go on the aero bar, where you rest your forearms. I modeled the parts, checked that they can be assembled, made the drawings and gave them a brand of their own. Client work that was canceled, shown under a made-up brand."
+      }
+    },
+    {
       "id": "balance",
       "year": 2026,
       "name": "Balance",
@@ -134,99 +164,39 @@
         ]
       },
       "description": {
-        "es": "App web de finanzas personales que diseñé y desarrollé de punta a punta, publicada y funcionando. Presupuesto del mes, gastos fijos que se marcan como pagados, varias cuentas y monedas sin conversiones, transferencias, notificaciones y carga de movimientos desde una foto o un resumen que lee una IA. Con login, modo oscuro y versión para celular.",
-        "en": "A personal-finance web app I designed and built end to end, live online. Monthly budget, fixed expenses you tick off as paid, several accounts and currencies with no conversions, transfers, notifications, and transactions imported from a photo or a statement that AI reads. With sign-in, dark mode and a mobile version."
+        "es": "App web de finanzas personales que diseñé y desarrollé de punta a punta. Está publicada en versión beta: usuarios reales la prueban y su feedback guía las mejoras de flujos, íconos y funciones. Presupuesto del mes, gastos fijos que se marcan como pagados, varias cuentas y monedas sin conversiones, transferencias, notificaciones y carga de movimientos desde una foto o un resumen que lee una IA. Con login, modo oscuro y versión para celular.",
+        "en": "A personal-finance web app I designed and built end to end. It is live as a beta: real users test it, and their feedback drives the improvements to flows, icons and features. Monthly budget, fixed expenses you tick off as paid, several accounts and currencies with no conversions, transfers, notifications, and transactions imported from a photo or a statement that AI reads. With sign-in, dark mode and a mobile version."
       },
       "featured": true
     },
     {
-      "id": "metegol-platinum",
+      "id": "lena-kemna",
       "featured": true,
-      "name": "Metegol Platinum",
+      "name": "Lena Kemna",
       "type": {
-        "es": "Diseño industrial · Producto físico",
-        "en": "Industrial design · Physical product"
+        "es": "Cliente · Póster, portadas y sitio web",
+        "en": "Client · Poster, covers & website"
       },
-      "url": "https://bymeliadesign.com/metegol",
-      "image": "/assets/img/metegol/general.webp",
+      "url": "https://bymeliadesign.com/lena-kemna",
+      "website": "https://www.lenakemna.com/",
+      "image": "/assets/img/shots/lena-desk.webp",
       "tags": {
         "es": [
-          "Diseño industrial",
-          "Modelado 3D",
-          "Planos técnicos",
-          "Chapa",
-          "Impresión 3D"
+          "Póster de cine",
+          "Redes sociales",
+          "Diseño web",
+          "Squarespace"
         ],
         "en": [
-          "Industrial design",
-          "3D modeling",
-          "Technical drawings",
-          "Sheet metal",
-          "3D printing"
+          "Film poster",
+          "Social media",
+          "Web design",
+          "Squarespace"
         ]
       },
       "description": {
-        "es": "Metegol de mesa compacto y premium con forma paraboloide, en chapa de acero de 2 mm. Lo diseñé del boceto a los archivos para el taller: modelo 3D, renders, despiece, planos, DXF para corte láser, 52 puntos de soldadura y 42 piezas para imprimir en 3D. Va camino a un prototipo real.",
-        "en": "A compact, premium tabletop foosball with a paraboloid shape, in 2 mm sheet steel. I designed it from sketch to workshop files: 3D model, renders, exploded views, drawings, laser-cut DXFs, 52 weld points and 42 parts to 3D-print. Now heading to a real prototype."
-      }
-    },
-    {
-      "id": "costube",
-      "name": "Costube",
-      "type": {
-        "es": "UX/UI · App mobile",
-        "en": "UX/UI · Mobile app"
-      },
-      "url": "https://bymeliadesign.com/costube",
-      "prototype": "https://www.figma.com/proto/eJztLEna0YfUboXNtRku6q/Costube?type=design&scaling=min-zoom&page-id=0%3A1&node-id=2-970&starting-point-node-id=2%3A970&hide-ui=1",
-      "image": "/assets/img/screens/costube/inicio.webp",
-      "description": {
-        "es": "App mobile para cosplayers: encontrar tutoriales por categoría, seguirlos paso a paso con la lista de materiales y subir los propios. Diseñé el flujo completo —onboarding, registro, búsqueda, tutorial, perfil y carga de contenido— y lo prototipé en Figma.",
-        "en": "A mobile app for cosplayers: find tutorials by category, follow them step by step with the list of materials, and upload your own. I designed the whole flow — onboarding, sign-up, search, tutorial, profile and uploading content — and prototyped it in Figma."
-      },
-      "tags": {
-        "es": [
-          "UX/UI",
-          "Flujo de usuario",
-          "Prototipo"
-        ],
-        "en": [
-          "UX/UI",
-          "User flow",
-          "Prototype"
-        ]
-      },
-      "featured": true
-    },
-    {
-      "id": "cajero-banelco",
-      "featured": true,
-      "name": {
-        "es": "Cajero Banelco",
-        "en": "Banelco ATM"
-      },
-      "type": {
-        "es": "UX/UI · Universidad de Palermo",
-        "en": "UX/UI · Universidad de Palermo"
-      },
-      "url": "https://bymeliadesign.com/banelco",
-      "prototype": "https://www.figma.com/proto/Zy103dJRJIK7uXpEfhhB6d/Dise%C3%B1o-interfaz-cajero-banco--Copy-?type=design&scaling=min-zoom&page-id=0%3A1&node-id=16-4&starting-point-node-id=16%3A4&hide-ui=1",
-      "image": "/assets/video/banelco-loop.webp",
-      "tags": {
-        "es": [
-          "UX/UI",
-          "Ergonomía",
-          "Prototipo"
-        ],
-        "en": [
-          "UX/UI",
-          "Ergonomics",
-          "Prototype"
-        ]
-      },
-      "description": {
-        "es": "Rediseño de la interfaz del cajero Banelco para depositar efectivo sin tarjeta: con DNI y CBU o alias, confirmando a quién va la plata antes de ingresar un billete. Trabajo final de Ergonomía I.",
-        "en": "A redesign of the Banelco ATM interface for depositing cash without a card: with your ID and the CBU or alias, confirming who the money goes to before you insert a single bill. Final project for Ergonomics I."
+        "es": "Trabajo con Lena Kemna —la primera surfista de olas gigantes de Alemania, apneísta y conferencista— como clienta fija. Diseñé el póster de su primera película, «LENA» (2025), con sus versiones para redes y YouTube, y las portadas de reels de «LENA × Women & The Wind». También diseñé y desarrollé su sitio en Squarespace, que sigo actualizando cuando lo necesita.",
+        "en": "I work with Lena Kemna — Germany’s first female big wave surfer, freediver and keynote speaker — as an ongoing client. I designed the poster for her first film, “LENA” (2025), with its versions for social media and YouTube, and the reel covers for “LENA × Women & The Wind”. I also designed and built her Squarespace website, which I keep updating whenever she needs."
       }
     },
     {
@@ -260,34 +230,64 @@
       }
     },
     {
-      "id": "lena-kemna",
+      "id": "metegol-platinum",
       "featured": true,
-      "name": "Lena Kemna",
+      "name": "Metegol Platinum",
       "type": {
-        "es": "Cliente · Póster, portadas y sitio web",
-        "en": "Client · Poster, covers & website"
+        "es": "Diseño industrial · Producto físico",
+        "en": "Industrial design · Physical product"
       },
-      "url": "https://bymeliadesign.com/lena-kemna",
-      "website": "https://www.lenakemna.com/",
-      "image": "/assets/img/shots/lena-desk.webp",
+      "url": "https://bymeliadesign.com/metegol",
+      "image": "/assets/img/metegol/general.webp",
       "tags": {
         "es": [
-          "Póster de cine",
-          "Redes sociales",
-          "Diseño web",
-          "Squarespace"
+          "Diseño industrial",
+          "Modelado 3D",
+          "Planos técnicos",
+          "Chapa",
+          "Impresión 3D"
         ],
         "en": [
-          "Film poster",
-          "Social media",
-          "Web design",
-          "Squarespace"
+          "Industrial design",
+          "3D modeling",
+          "Technical drawings",
+          "Sheet metal",
+          "3D printing"
         ]
       },
       "description": {
-        "es": "Trabajo con Lena Kemna —la primera surfista de olas gigantes de Alemania, apneísta y conferencista— como clienta fija. Diseñé el póster de su primera película, «LENA» (2025), con sus versiones para redes y YouTube, y las portadas de reels de «LENA × Women & The Wind». También diseñé y desarrollé su sitio en Squarespace, que sigo actualizando cuando lo necesita.",
-        "en": "I work with Lena Kemna — Germany’s first female big wave surfer, freediver and keynote speaker — as an ongoing client. I designed the poster for her first film, “LENA” (2025), with its versions for social media and YouTube, and the reel covers for “LENA × Women & The Wind”. I also designed and built her Squarespace website, which I keep updating whenever she needs."
+        "es": "Metegol de mesa compacto y premium con forma paraboloide, en chapa de acero de 2 mm. Empezó como un concepto de una sola pieza, inviable de fabricar, y lo rediseñé para el taller: modelo 3D, renders, despiece, planos, DXF para corte láser, 52 puntos de soldadura y 42 piezas para imprimir en 3D. Va camino a un prototipo real.",
+        "en": "A compact, premium tabletop foosball with a paraboloid shape, in 2 mm sheet steel. It started as a one-piece concept that couldn’t be made, so I rethought it for the workshop: 3D model, renders, exploded views, drawings, laser-cut DXFs, 52 weld points and 42 parts to 3D-print. Now heading to a real prototype."
       }
+    },
+    {
+      "id": "coinverter",
+      "year": 2026,
+      "name": "Coinverter",
+      "type": {
+        "es": "App web",
+        "en": "Web app"
+      },
+      "url": "https://coinverter.divadigitaldesign.com/",
+      "code": "https://github.com/JuanMeliaDevelops/Coinverter",
+      "image": "/assets/img/shots/coinverter-desk.webp",
+      "tags": {
+        "es": [
+          "UX/UI",
+          "Desarrollo",
+          "API"
+        ],
+        "en": [
+          "UX/UI",
+          "Development",
+          "API"
+        ]
+      },
+      "description": {
+        "es": "Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, blue, MEP, CCL, tarjeta y cripto), otras monedas e historial guardado. Lo diseñé y desarrollé desde cero.",
+        "en": "Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. I designed and built it from scratch."
+      },
+      "featured": true
     },
     {
       "id": "quintas-del-sol",
@@ -367,33 +367,90 @@
       }
     },
     {
-      "id": "coinverter",
-      "year": 2026,
-      "name": "Coinverter",
+      "id": "costube",
+      "name": "Costube",
       "type": {
-        "es": "App web",
-        "en": "Web app"
+        "es": "UX/UI · App mobile",
+        "en": "UX/UI · Mobile app"
       },
-      "url": "https://coinverter.divadigitaldesign.com/",
-      "code": "https://github.com/JuanMeliaDevelops/Coinverter",
-      "image": "/assets/img/shots/coinverter-desk.webp",
+      "url": "https://bymeliadesign.com/costube",
+      "prototype": "https://www.figma.com/proto/eJztLEna0YfUboXNtRku6q/Costube?type=design&scaling=min-zoom&page-id=0%3A1&node-id=2-970&starting-point-node-id=2%3A970&hide-ui=1",
+      "image": "/assets/img/screens/costube/inicio.webp",
+      "description": {
+        "es": "App mobile para cosplayers: encontrar tutoriales por categoría, seguirlos paso a paso con la lista de materiales y subir los propios. Con Carmen Niz hicimos en equipo todo el proceso de design thinking, de la investigación al prototipo en Figma y las pruebas; mi mayor foco fue el flujo, la interfaz y el prototipo.",
+        "en": "A mobile app for cosplayers: find tutorials by category, follow them step by step with the list of materials, and upload your own. Carmen Niz and I did the whole design thinking process as a team, from research to the Figma prototype and testing; I focused more on flow, interface and prototype."
+      },
       "tags": {
         "es": [
           "UX/UI",
-          "Desarrollo",
-          "API"
+          "Flujo de usuario",
+          "Prototipo"
         ],
         "en": [
           "UX/UI",
-          "Development",
-          "API"
+          "User flow",
+          "Prototype"
+        ]
+      },
+      "featured": true
+    },
+    {
+      "id": "cajero-banelco",
+      "featured": true,
+      "name": {
+        "es": "Cajero Banelco",
+        "en": "Banelco ATM"
+      },
+      "type": {
+        "es": "UX/UI · Universidad de Palermo",
+        "en": "UX/UI · Universidad de Palermo"
+      },
+      "url": "https://bymeliadesign.com/banelco",
+      "prototype": "https://www.figma.com/proto/Zy103dJRJIK7uXpEfhhB6d/Dise%C3%B1o-interfaz-cajero-banco--Copy-?type=design&scaling=min-zoom&page-id=0%3A1&node-id=16-4&starting-point-node-id=16%3A4&hide-ui=1",
+      "image": "/assets/video/banelco-loop.webp",
+      "tags": {
+        "es": [
+          "UX/UI",
+          "Ergonomía",
+          "Prototipo"
+        ],
+        "en": [
+          "UX/UI",
+          "Ergonomics",
+          "Prototype"
         ]
       },
       "description": {
-        "es": "Conversor de divisas con cotizaciones del dólar en Argentina en vivo (oficial, blue, MEP, CCL, tarjeta y cripto), otras monedas e historial guardado. Lo diseñé y desarrollé desde cero.",
-        "en": "Currency converter with live Argentine dollar rates (official, blue, MEP, CCL, card and crypto), plus other currencies and saved history. I designed and built it from scratch."
+        "es": "Rediseño de la interfaz del cajero Banelco para depositar efectivo sin tarjeta: con DNI y CBU o alias, confirmando a quién va la plata antes de ingresar un billete. Trabajo final de Ergonomía I.",
+        "en": "A redesign of the Banelco ATM interface for depositing cash without a card: with your ID and the CBU or alias, confirming who the money goes to before you insert a single bill. Final project for Ergonomics I."
+      }
+    },
+    {
+      "id": "emails",
+      "year": 2026,
+      "name": "Emails",
+      "type": {
+        "es": "Diseño de emails · HTML y CSS",
+        "en": "Email design · HTML and CSS"
       },
-      "featured": true
+      "url": "https://bymeliadesign.com/emails",
+      "image": "/assets/img/emails/og.jpg",
+      "tags": {
+        "es": [
+          "Diseño de emails",
+          "HTML/CSS",
+          "Responsive"
+        ],
+        "en": [
+          "Email design",
+          "HTML/CSS",
+          "Responsive"
+        ]
+      },
+      "description": {
+        "es": "Diseño y desarrollo de mails en HTML: los avisos automáticos de los formularios de mis sitios, en uso, y dos campañas de concepto para proyectos propios, CLEANUNIT_1 y Balance. Se ven bien en compu y celular y están armados para llegar a la bandeja de entrada.",
+        "en": "HTML email design and development: the automatic notices sent by the forms on my sites, in use, and two concept campaigns for my own projects, CLEANUNIT_1 and Balance. They look right on desktop and phones and are built to reach the inbox."
+      }
     },
     {
       "id": "dune-chair",

@@ -5,7 +5,7 @@
  *   node tools/build-i18n.js
  *
  * Se editan SOLO las páginas en español de la raíz (index.html, about.html, contact.html,
- * terms.html, privacy.html, banelco.html, costube.html, lena-kemna.html, cdh-series.html, perchero.html, metegol.html) y data/sitio.json. Los textos en inglés viven en los atributos data-en*.
+ * terms.html, privacy.html, banelco.html, costube.html, lena-kemna.html, cdh-series.html, perchero.html, metegol.html, aero.html, emails.html) y data/sitio.json. Los textos en inglés viven en los atributos data-en*.
  * El script:
  *   - inserta el JSON-LD de cada página entre <!-- jsonld:start --> y <!-- jsonld:end -->
  *     (reescribe las páginas en español; correrlo dos veces no cambia nada),
@@ -32,11 +32,13 @@ const PAGES = [
   { file: 'cdh-series.html', unlisted: true, es: '/cdh-series', en: '/en/cdh-series', kind: 'case', crumb: { es: 'Codhino Pro Series', en: 'Codhino Pro Series' }, og: '/assets/img/cdh/og.jpg' },
   { file: 'perchero.html', es: '/perchero', en: '/en/perchero', kind: 'case', crumb: { es: 'Perchero C03', en: 'C03 coat rack' }, og: '/assets/img/perchero/og.jpg' },
   { file: 'metegol.html', es: '/metegol', en: '/en/metegol', kind: 'case', crumb: { es: 'Metegol Platinum', en: 'Metegol Platinum' }, og: '/assets/img/metegol/og.jpg' },
-  { file: 'korva.html', unlisted: true, es: '/korva', en: '/en/korva', kind: 'case', crumb: { es: 'Korva', en: 'Korva' } },
-  { file: 'reloop.html', unlisted: true, es: '/reloop', en: '/en/reloop', kind: 'case', crumb: { es: 'Nike SB · ReLoop', en: 'Nike SB · ReLoop' } },
-  { file: 'recibidor.html', unlisted: true, es: '/recibidor', en: '/en/recibidor', kind: 'case', crumb: { es: 'Recibidor', en: 'Console table' } },
-  { file: 'bebedero.html', unlisted: true, es: '/bebedero', en: '/en/bebedero', kind: 'case', crumb: { es: 'Bebedero de plaza', en: 'Park drinking fountain' } },
-  { file: 'emails.html', unlisted: true, es: '/emails', en: '/en/emails', kind: 'case', crumb: { es: 'Emails', en: 'Emails' }, og: '/assets/img/emails/og.jpg' },
+  { file: 'aero.html', es: '/aero', en: '/en/aero', kind: 'case', crumb: { es: 'Aero', en: 'Aero' }, og: '/assets/img/aero/og.jpg' },
+  { file: 'emails.html', es: '/emails', en: '/en/emails', kind: 'case', crumb: { es: 'Emails', en: 'Emails' }, og: '/assets/img/emails/og.jpg' },
+  // Borradores de la rama design: sin indexar ni listar
+  { file: 'aero-2.html', unlisted: true, es: '/aero-2', en: '/en/aero-2', kind: 'case', crumb: { es: 'Aero', en: 'Aero' }, og: '/assets/img/aero-2/og.jpg' },
+  { file: 'reloop.html', unlisted: true, es: '/reloop', en: '/en/reloop', kind: 'case', crumb: { es: 'Nike SB · ReLoop', en: 'Nike SB · ReLoop' }, og: '/assets/img/reloop/carta.webp' },
+  { file: 'recibidor.html', unlisted: true, es: '/recibidor', en: '/en/recibidor', kind: 'case', crumb: { es: 'Recibidor', en: 'Console table' }, og: '/assets/img/recibidor/card.webp' },
+  { file: 'bebedero.html', unlisted: true, es: '/bebedero', en: '/en/bebedero', kind: 'case', crumb: { es: 'Bebedero de plaza', en: 'Park drinking fountain' }, og: '/assets/img/bebedero/card.webp' },
 ];
 
 const pick = (v, l) => (v && typeof v === 'object' && !Array.isArray(v) ? v[l] ?? v.es : v);
@@ -63,7 +65,7 @@ function graph(page, lang, title) {
   const business = {
     '@type': ['Organization', 'ProfessionalService'], '@id': S + '/#business',
     name: 'Juani Melia — ' + (lang === 'en' ? 'Product design & web development' : 'Diseño de productos y desarrollo web'),
-    url: home, logo: S + '/assets/img/favicon-192.png', image: S + '/assets/hero/og.jpg',
+    url: home, logo: S + '/assets/img/favicon-192.png', image: S + '/assets/hero/og.jpg?v=2',
     description: L.summary + ' ' + L.availability, email: P.email,
     founder: { '@id': S + '/#person' },
     address: { '@type': 'PostalAddress', addressLocality: P.city, addressCountry: P.country },
@@ -86,7 +88,7 @@ function graph(page, lang, title) {
     '@type': { about: 'ProfilePage', contact: 'ContactPage' }[page.kind] ?? 'WebPage', '@id': url + '#webpage', url, name: title,
     inLanguage: lang, isPartOf: { '@id': S + '/#website' },
     about: { '@id': S + '/#person' },
-    primaryImageOfPage: { '@type': 'ImageObject', url: S + (page.og ?? '/assets/hero/og.jpg'), width: 1200, height: 630 },
+    primaryImageOfPage: { '@type': 'ImageObject', url: S + (page.og ?? '/assets/hero/og.jpg?v=2'), width: 1200, height: 630 },
   };
   const nodes = [person, business, website, webpage];
   if (page.kind === 'about') webpage.mainEntity = { '@id': S + '/#person' };
@@ -197,9 +199,9 @@ const titleOf = html => decode(/<title[^>]*>([\s\S]*?)<\/title>/.exec(html)[1].t
    El hosting cachea /css y /js una semana: sin ?v= un navegador puede quedarse con el
    JS viejo y el HTML nuevo (botones que no responden). El ?v= es un hash del contenido. */
 const crypto = require('crypto');
-const ver = rel => crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, rel))).digest('hex').slice(0, 8);
-const ASSET_VER = { '/css/styles.css': ver('css/styles.css'), '/js/main.js': ver('js/main.js') };
-const withVersions = html => html.replace(/(href|src)="(\/css\/styles\.css|\/js\/main\.js)(\?v=[\w]+)?"/g, (m, attr, url) => attr + '="' + url + '?v=' + ASSET_VER[url] + '"');
+const ver = rel => crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8);
+const ASSET_VER = { '/css/styles.css': ver('css/styles.css'), '/css/laminas.css': ver('css/laminas.css'), '/js/main.js': ver('js/main.js') };
+const withVersions = html => html.replace(/(href|src)="(\/css\/styles\.css|\/css\/laminas\.css|\/js\/main\.js)(\?v=[\w]+)?"/g, (m, attr, url) => attr + '="' + url + '?v=' + ASSET_VER[url] + '"');
 
 /* ---------- Páginas ---------- */
 console.log('Páginas:');
@@ -220,8 +222,8 @@ for (const page of PAGES) {
 function markdown(lang) {
   const L = P[lang], en = lang === 'en', home = S + (en ? '/en/' : '/');
   const T = en
-    ? { site: 'Site', other: 'Español', email: 'Email', base: 'Based in', cv: 'CV', profiles: 'Profiles', services: 'Services', featured: 'Featured work', more: 'More projects', open: 'Link', code: 'Code', about: 'About', aboutTxt: 'Product designer from Universidad de Palermo, freelance web designer with divadigitaldesign. Outside of work: music, visual art, sports, video games and nature.', more2: 'More about me', contact: 'Contact', contactTxt: 'Write to ' + P.email + ' or use the form at', pages: 'Pages', terms: 'Terms of use', privacy: 'Privacy policy' }
-    : { site: 'Sitio', other: 'English', email: 'Email', base: 'Base', cv: 'CV', profiles: 'Perfiles', services: 'Servicios', featured: 'Trabajos destacados', more: 'Más proyectos', open: 'Link', code: 'Código', about: 'Sobre mí', aboutTxt: 'Diseñador de producto de la Universidad de Palermo, freelance web con divadigitaldesign. Fuera del trabajo: música, arte visual, deportes, videojuegos y naturaleza.', more2: 'Más sobre mí', contact: 'Contacto', contactTxt: 'Escribile a ' + P.email + ' o usá el formulario en', pages: 'Páginas', terms: 'Términos de uso', privacy: 'Política de privacidad' };
+    ? { site: 'Site', other: 'Español', email: 'Email', base: 'Based in', cv: 'Resume (CV)', profiles: 'Profiles', services: 'Services', featured: 'Featured work', more: 'More projects', open: 'Link', code: 'Code', about: 'About', aboutTxt: 'Product Designer and Creative Technologist, finishing a Bachelor’s in Design at Universidad de Palermo. Outside of work: music, visual art, sports, video games and nature.', more2: 'More about me', contact: 'Contact', contactTxt: 'Write to ' + P.email + ' or use the form at', pages: 'Pages', terms: 'Terms of use', privacy: 'Privacy policy' }
+    : { site: 'Sitio', other: 'English', email: 'Email', base: 'Base', cv: 'CV', profiles: 'Perfiles', services: 'Servicios', featured: 'Trabajos destacados', more: 'Más proyectos', open: 'Link', code: 'Código', about: 'Sobre mí', aboutTxt: 'Product Designer y Creative Technologist, terminando la Licenciatura en Diseño en la Universidad de Palermo. Fuera del trabajo: música, arte visual, deportes, videojuegos y naturaleza.', more2: 'Más sobre mí', contact: 'Contacto', contactTxt: 'Escribile a ' + P.email + ' o usá el formulario en', pages: 'Páginas', terms: 'Términos de uso', privacy: 'Política de privacidad' };
   const pre = en ? '/en' : '';
   const lines = [
     `# ${P.name} — ${L.jobTitle}`, '',
@@ -261,7 +263,7 @@ write('llms.txt', [
   `- [Home as Markdown](${S}/en/index.md): compact version for agents (Spanish: ${S}/index.md)`,
   `- [About](${S}/en/about): who ${P.name} is, studies and interests`,
   `- [Contact](${S}/en/contact): email, profiles and a link to the contact form (${S}/en/#contact)`,
-  `- [CV (PDF)](${S}${P.cv.en}): résumé in English (Spanish: ${S}${P.cv.es})`, '',
+  `- [Resume / CV (PDF)](${S}${P.cv.en}): in English (Spanish: ${S}${P.cv.es})`, '',
   '## Featured work', '',
   ...data.projects.filter(p => p.featured).map(p => `- [${pick(p.name, 'en')}](${p.url}): ${pick(p.type, 'en')}. ${pick(p.description, 'en')}`), '',
   '## Profiles', '',
