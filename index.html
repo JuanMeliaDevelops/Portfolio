@@ -475,7 +475,7 @@
   <link rel="preload" as="image" imagesrcset="/assets/hero/hero-start-h1080.webp?v=3 1220w, /assets/hero/hero-start-h1860.webp?v=3 2100w" imagesizes="100vw" media="(min-width: 601px) and (min-height: 501px) and (min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 16/10)" fetchpriority="high">
   <link rel="preload" as="image" imagesrcset="/assets/hero/hero-start-t1080.webp?v=3 1080w, /assets/hero/hero-start-t1600.webp?v=3 1528w" imagesizes="100vw" media="(min-width: 601px) and (max-aspect-ratio: 1/1)" fetchpriority="high">
   <link rel="preload" as="image" imagesrcset="/assets/hero/hero-start-m720.webp?v=3 720w, /assets/hero/hero-start-m1080.webp?v=3 1080w" imagesizes="100vw" media="(max-width: 600px)" fetchpriority="high">
-  <link rel="stylesheet" href="/css/styles.css?v=c12bd471">
+  <link rel="stylesheet" href="/css/styles.css?v=90749e63">
 
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-J5NZPCWP5F"></script>
@@ -487,7 +487,7 @@
   </script>
   <script>document.documentElement.classList.add("js")</script>
   <script src="/js/webmcp.js" defer></script>
-  <script src="/js/main.js?v=d3c8273f" defer></script>
+  <script src="/js/main.js?v=a601ec07" defer></script>
 </head>
 
 <body>
@@ -640,7 +640,7 @@
           <article class="case" id="balance" style="--stage:#0b1a2b; --glow:#1f7fd6">
             <div class="case-info">
               <p class="case-meta"><span>03</span><span data-en="Digital product · 2026">Producto digital · 2026</span></p>
-              <h3><a href="https://balance.divadigitaldesign.com/?demo" target="_blank" rel="noopener">Balance</a></h3>
+              <h3><a href="https://balance.divadigitaldesign.com/?demo" data-screens="screens-balance" aria-haspopup="dialog">Balance</a></h3>
               <p data-en="A personal-finance web app I designed and built end to end. Budget, fixed expenses, several accounts and currencies, and transactions added from a photo.">App web de finanzas personales que diseñé y desarrollé de punta a punta. Presupuesto, gastos fijos, varias cuentas y monedas, y carga de movimientos desde una foto.</p>
               <div class="case-beta">
                 <p class="case-beta-t"><b>Beta</b> <span data-en="In continuous testing">En testeo continuo</span></p>
@@ -652,7 +652,7 @@
                 <div class="card-links"><button type="button" data-screens="screens-balance" data-en="Case study">Presentación</button></div>
               </div>
               <p class="cta-note"><span data-en="No sign-up needed: it opens with sample data and nothing gets saved.">Sin crear cuenta: abre con datos de ejemplo y no se guarda nada.</span> <a href="https://balance.divadigitaldesign.com/" target="_blank" rel="noopener" data-en="Or open the real app ↗">O entrá a la app real ↗</a></p>
-              <div class="screens" id="screens-balance" hidden>
+              <div class="screens" id="screens-balance" data-demo="https://balance.divadigitaldesign.com/?demo" hidden>
                 <div class="screens-row">
                   <button class="screen" type="button" data-movil data-full="/assets/img/screens/balance/p1.webp?v=2" data-en-full="/assets/img/screens/balance/p1-en.webp?v=3"><img src="/assets/img/screens/balance/p1-t.webp" data-en-src="/assets/img/screens/balance/p1-en-t.webp?v=2" width="320" height="200" loading="lazy" alt="Sabés cuánto te queda: el presupuesto del mes, lo que ya gastaste y en qué se fue" data-en-alt="Know what’s left: this month’s budget, what you’ve spent and where it went"></button>
                   <button class="screen" type="button" data-movil data-full="/assets/img/screens/balance/p2.webp?v=2" data-en-full="/assets/img/screens/balance/p2-en.webp?v=3"><img src="/assets/img/screens/balance/p2-t.webp" data-en-src="/assets/img/screens/balance/p2-en-t.webp?v=2" width="320" height="200" loading="lazy" alt="Una foto y se carga solo: la IA lee el ticket o el resumen y arma los movimientos" data-en-alt="One photo, all logged: AI reads the receipt or statement and builds the transactions"></button>
@@ -661,7 +661,8 @@
                 </div>
               </div>
             </div>
-            <a class="stage stage--app stage--bal" href="https://balance.divadigitaldesign.com/?demo" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <!-- Abre la presentación, con "Probar la demo" abajo (js/main.js); sin JavaScript va a la demo -->
+            <a class="stage stage--app stage--bal" href="https://balance.divadigitaldesign.com/?demo" data-screens="screens-balance" tabindex="-1" aria-hidden="true">
               <span class="app-logo"><svg viewBox="0 0 354 398"><path class="b1" d="M8 0h239a93 93 0 0 1 0 186H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z"/><path class="b2" d="M8 212h253a93 93 0 0 1 0 186H116A116 116 0 0 1 0 282v-62a8 8 0 0 1 8-8z"/></svg><img src="/assets/img/marcas/balance-nombre.webp" width="418" height="55" loading="lazy" alt=""></span>
               <figure class="frame-desk"><i></i><img src="/assets/img/shots/balance-desk.webp" data-en-src="/assets/img/shots/balance-desk-en.webp" width="1600" height="1000" loading="lazy" alt=""></figure>
               <figure class="frame-phone"><img src="/assets/img/shots/balance-mob.webp" data-en-src="/assets/img/shots/balance-mob-en.webp" width="600" height="1298" loading="lazy" alt=""></figure>
@@ -922,6 +923,7 @@
     <button class="lb-btn lb-prev" type="button" aria-label="Anterior" data-en-aria-label="Previous">←</button>
     <button class="lb-btn lb-next" type="button" aria-label="Siguiente" data-en-aria-label="Next">→</button>
     <span class="lb-count"></span>
+    <a class="btn btn--sm lb-cta" href="https://balance.divadigitaldesign.com/?demo" target="_blank" rel="noopener" data-en="Try the demo">Probar la demo</a>
   </dialog>
 
   <footer class="footer">

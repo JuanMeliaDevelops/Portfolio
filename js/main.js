@@ -699,6 +699,7 @@
     const fig = $('figure', lb);
     const counter = $('.lb-count', lb);
     const cap = $('.lb-cap', lb);
+    const cta = $('.lb-cta', lb);
     let list = [], idx = 0;
 
     // las láminas con texto ([data-movil]) tienen una versión vertical, para que se lean en el celular
@@ -724,7 +725,11 @@
       if (next && next.dataset.type !== 'video') { const pre = new Image(); if (next.hasAttribute('data-movil')) pre.srcset = srcsetOf(fileOf(next)); pre.src = fileOf(next); }
     };
     const step = d => { idx = (idx + d + list.length) % list.length; render(); };
-    openLightbox = (items, el) => { list = items; idx = Math.max(0, items.indexOf(el)); render(); lb.showModal(); };
+    openLightbox = (items, el, demo) => {
+      lb.classList.toggle('con-cta', !!(cta && demo));   // la presentación de una app lleva abajo el botón para probarla
+      if (cta && demo) cta.href = demo;
+      list = items; idx = Math.max(0, items.indexOf(el)); render(); lb.showModal();
+    };
 
     $('.lb-close', lb).addEventListener('click', () => lb.close());
     $('.lb-prev', lb).addEventListener('click', () => step(-1));
@@ -773,12 +778,16 @@
     });
   }
 
-  /* Pantallas de una app: el botón "Presentación" abre su lista en el lightbox */
+  /* Presentación de una app: la abren el botón "Presentación", el título y la imagen de la tarjeta */
   $$('[data-screens]').forEach(btn => {
     const strip = document.getElementById(btn.dataset.screens);
     if (!strip) return;
     const items = $$('.screen', strip);
-    btn.addEventListener('click', () => openLightbox(items, items[0]));
+    btn.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;   // abrir en otra pestaña sigue llevando a la demo
+      e.preventDefault();
+      openLightbox(items, items[0], strip.dataset.demo);
+    });
   });
 
   /* Láminas de un caso (planos, manual): cada grupo [data-zoom] se abre en el lightbox */
