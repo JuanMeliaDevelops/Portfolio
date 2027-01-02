@@ -1480,6 +1480,12 @@ html[lang="en"] .quote-tr { display: none; }
 .a2-metodo p { font-size: max(13.5px, calc(var(--u) * 27)); line-height: 1.5; opacity: .8; max-width: 38em; }
 .a2-metodo p + p { margin-top: 1em; }
 .a2-metodo + .a2-metodo { margin-top: calc(var(--u) * 56); }
+.a2-estimado { margin-top: calc(var(--u) * 100); }
+.a2-estimado .a2-tiempo { margin-top: calc(var(--u) * 40); }
+.a2-estimado .a2-tiempo li { border-color: rgba(246, 245, 242, .28); padding: calc(var(--u) * 20) 0; }
+.a2-estimado .a2-tiempo i { height: calc(var(--u) * 32); }
+.a2-estimado .a2-tiempo strong, .a2-estimado .a2-tiempo .si strong { font-size: calc(var(--u) * 60); color: inherit; }
+.a2-estimado > p { font-size: max(13.5px, calc(var(--u) * 27)); line-height: 1.5; opacity: .8; max-width: 46em; margin-top: calc(var(--u) * 36); }
 .a2-claro li { border-color: rgba(20, 20, 20, .3); }
 .a2-lista { display: grid; grid-template-columns: 1fr 1fr; gap: 0 calc(var(--u) * 64); margin-top: calc(var(--u) * 64) !important; }
 .a2-lista li { border-top: 1px solid rgba(20, 20, 20, .3); padding-top: calc(var(--u) * 28); }
@@ -1571,7 +1577,7 @@ html[lang="en"] .quote-tr { display: none; }
   .a2-esc i { width: calc(var(--u) * 130); }
   .a2-esc { gap: 8px; }
   .a2-lista { row-gap: calc(var(--u) * 44); }
-  .a2-metodo p, .a2-lista p, .a2-pasos p { font-size: calc(var(--u) * 30); }
+  .a2-metodo p, .a2-lista p, .a2-pasos p, .a2-estimado > p { font-size: calc(var(--u) * 30); }
   .a2-tiempo li { grid-template-columns: 1fr; gap: calc(var(--u) * 18); }
   .a2-tiempo li b { font-size: calc(var(--u) * 34); }
   .a2-tiempo strong { font-size: calc(var(--u) * 64); }
