@@ -290,7 +290,7 @@
     };
     let v = elegir();
     // ?v=2: recortes de celular y tablet vertical con el dispositivo centrado (1/1/2027)
-    const archivo = (parte, ext, cual = v) => `/assets/hero/hero-${parte}-${cual}.${ext}?v=3`;
+    const archivo = (parte, ext, cual = v) => `/assets/hero/hero-${parte}-${cual}.${ext}?v=4`;
     const light = () => hero.classList.add('lit');
     const alGirar = fn => [cel, tablet, acostada].forEach(m => m.addEventListener('change', fn));
     const endStill = () => {

@@ -60,7 +60,7 @@ function graph(page, lang, title) {
   const business = {
     '@type': ['Organization', 'ProfessionalService'], '@id': S + '/#business',
     name: 'Juani Melia — ' + (lang === 'en' ? 'Product design & web development' : 'Diseño de productos y desarrollo web'),
-    url: home, logo: S + '/assets/img/favicon-192.png', image: S + '/assets/hero/og.jpg',
+    url: home, logo: S + '/assets/img/favicon-192.png', image: S + '/assets/hero/og.jpg?v=2',
     description: L.summary + ' ' + L.availability, email: P.email,
     founder: { '@id': S + '/#person' },
     address: { '@type': 'PostalAddress', addressLocality: P.city, addressCountry: P.country },
@@ -83,7 +83,7 @@ function graph(page, lang, title) {
     '@type': { about: 'ProfilePage', contact: 'ContactPage' }[page.kind] ?? 'WebPage', '@id': url + '#webpage', url, name: title,
     inLanguage: lang, isPartOf: { '@id': S + '/#website' },
     about: { '@id': S + '/#person' },
-    primaryImageOfPage: { '@type': 'ImageObject', url: S + (page.og ?? '/assets/hero/og.jpg'), width: 1200, height: 630 },
+    primaryImageOfPage: { '@type': 'ImageObject', url: S + (page.og ?? '/assets/hero/og.jpg?v=2'), width: 1200, height: 630 },
   };
   const nodes = [person, business, website, webpage];
   if (page.kind === 'about') webpage.mainEntity = { '@id': S + '/#person' };
